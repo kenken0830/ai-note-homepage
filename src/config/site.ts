@@ -56,6 +56,10 @@ export const siteConfig = {
   fallbackSiteUrl,
   noteUrl: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
   contactEmail: normalizePublicEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  youtubeChannels: [
+    { name: "届いてほしい言葉", url: "https://www.youtube.com/@届いてほしい言葉" },
+    { name: "みんなの感情部屋", url: "https://www.youtube.com/@みんなの感情部屋" },
+  ],
   links: {
     note: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
     zenn: normalizePublicEnv(process.env.NEXT_PUBLIC_ZENN_URL, "#"),
