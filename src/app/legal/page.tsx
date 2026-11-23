@@ -25,6 +25,7 @@ type PolicySection = {
   intro?: string;
   items?: string[];
   contact?: boolean;
+  gaOptOutLabel?: string;
 };
 
 type Policy = {
@@ -46,10 +47,13 @@ const policies: Policy[] = [
       {
         heading: "1. このサイトで集める情報",
         items: [
-          "アクセス解析: このサイトは Vercel Web Analytics を使っています。見たページ・参照元・おおよその地域・OS・ブラウザ・端末の種類などを、集計した数として集めます。個人を特定する情報や、別のサイトをまたいで人を追う情報は集めません。第三者のクッキーは使いません。訪問の区別は一時的な値で行い、24時間で消えます。",
+          "Google Analytics 4（GA4）: 計測が有効な場合、閲覧ページ、参照元、セッション、おおよその地域、ブラウザや端末の情報を Google に送ります。GA4 は訪問やセッションの区別にファーストパーティ Cookie（_ga など）を使います。",
+          "Vercel Web Analytics: 閲覧ページ、参照元、おおよその地域、OS、ブラウザ、端末の種類、一部のボタンや外部リンクのクリックを集計します。外部リンクのクリックでは遷移先の URL なども記録します。Cookie は使わず、訪問を区別する一時的な値は24時間で破棄されます。",
+          "計測を止めるには、ブラウザの設定でこのサイトの JavaScript を無効にすると、GA4 と Vercel Web Analytics の両方を停止できます。GA4 だけを止める場合は、対応ブラウザで Google 公式のアドオンを利用できます。",
           "短いリンク(/go/): 短いリンクが開かれた時は、日付・リンクの名前・回数だけを記録します。クッキー、IP アドレス、端末の情報は残しません。",
           "入力の書式: 会員登録・メールマガジンの登録・問い合わせの書式は、今はありません。",
         ],
+        gaOptOutLabel: "Google Analytics オプトアウト アドオン",
       },
       {
         heading: "2. SNS への投稿の道具で扱う情報",
@@ -71,8 +75,7 @@ const policies: Policy[] = [
       {
         heading: "4. 情報の削除",
         items: [
-          "このサイトと投稿の道具は、利用者の個人の情報を残していません。",
-          "それでも削除や確認を求める場合は、下の問い合わせからご連絡ください。確かめて、お返事します。",
+          "アクセス解析の情報について削除や確認を求める場合は、下の問い合わせからご連絡ください。確かめて、お返事します。",
         ],
       },
       { heading: "5. 問い合わせ", contact: true },
@@ -93,10 +96,13 @@ const policies: Policy[] = [
       {
         heading: "1. Information collected on this site",
         items: [
-          "Analytics: This site uses Vercel Web Analytics. It collects page views, referrer, approximate region, operating system, browser and device type, as aggregated counts only. It does not collect personal identifiers or anything that tracks people across sites. No third-party cookies are used. Visitors are distinguished by a temporary value that is discarded after 24 hours.",
+          "Google Analytics 4 (GA4): When enabled, GA4 sends page views, referrers, session data, approximate location, and browser and device information to Google. It uses first-party cookies such as _ga to distinguish visitors and sessions.",
+          "Vercel Web Analytics: We use anonymous statistics about page views, referrers, approximate region, operating system, browser, device type, and clicks on selected buttons and external links. Click events for external links can include the destination URL. Vercel uses a temporary value to distinguish visits and discards it after 24 hours. It uses no cookies.",
+          "To stop both GA4 and Vercel Web Analytics, disable JavaScript for this site in your browser settings. To stop GA4 alone, use Google's official opt-out add-on in a supported browser.",
           "Short links (/go/): when a short link is opened, only the date, the link name and the count are recorded. No cookies, IP addresses or device information are stored.",
           "Forms: there are currently no sign-up, newsletter or contact forms on this site.",
         ],
+        gaOptOutLabel: "Google Analytics Opt-out Browser Add-on",
       },
       {
         heading: "2. Information handled by the posting tool",
@@ -118,8 +124,7 @@ const policies: Policy[] = [
       {
         heading: "4. Data deletion",
         items: [
-          "This site and the posting tool do not store users' personal information.",
-          "If you still wish to request deletion or confirmation, please use the contact below. We will check and reply.",
+          "If you would like us to review or delete analytics data, please use the contact below. We will check and reply.",
         ],
       },
       { heading: "5. Contact", contact: true },
@@ -150,6 +155,17 @@ function PrivacyPolicy({ policy }: { policy: Policy }) {
               ))}
             </ul>
           ) : null}
+          {section.gaOptOutLabel ? (
+            <p className="mt-3 leading-7">
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                className="font-semibold text-stone-950 underline underline-offset-4"
+                rel="noopener"
+              >
+                {section.gaOptOutLabel}
+              </a>
+            </p>
+          ) : null}
           {section.contact ? (
             <p className="mt-3 leading-7 text-stone-700">
               {policy.contactBefore}
@@ -172,7 +188,7 @@ export default function LegalPage() {
       <PageHero
         eyebrow="Legal"
         title="正式化が必要な法務・広告・プライバシー方針。"
-        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
+        description="アクセス解析の取扱いは下のプライバシーポリシーをご覧ください。商品販売、広告リンク、メルマガ、フォーム連携は、必要な文書が承認されてから開始します。"
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
