@@ -76,7 +76,8 @@ const policies: Policy[] = [
       {
         heading: "4. 情報の削除",
         items: [
-          "アクセス解析の情報について削除や確認を求める場合は、下の問い合わせからご連絡ください。確かめて、お返事します。",
+          "このサイトと投稿の道具は、利用者の個人の情報を残していません。",
+          "それでも削除や確認を求める場合は、下の問い合わせからご連絡ください。確かめて、お返事します。",
         ],
       },
       { heading: "5. 問い合わせ", contact: true },
@@ -126,7 +127,8 @@ const policies: Policy[] = [
       {
         heading: "4. Data deletion",
         items: [
-          "If you would like us to review or delete analytics data, please use the contact below. We will check and reply.",
+          "This site and the posting tool do not store users' personal information.",
+          "If you still wish to request deletion or confirmation, please use the contact below. We will check and reply.",
         ],
       },
       { heading: "5. Contact", contact: true },
@@ -190,7 +192,7 @@ export default function LegalPage() {
       <PageHero
         eyebrow="Legal"
         title="正式化が必要な法務・広告・プライバシー方針。"
-        description="アクセス解析の取扱いは下のプライバシーポリシーをご覧ください。商品販売、広告リンク、メルマガ、フォーム連携は、必要な文書が承認されてから開始します。"
+        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">
