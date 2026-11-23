@@ -89,29 +89,8 @@ jobs:
           node scripts/publish-use-case-detail.mjs "$PAYLOAD_PATH"
 
       - name: Restrict touched files
-        run: |
-          allowed_re='^(src/data/aiUseCases\.ts|src/data/articleBacklog\.ts|src/data/updates\.ts)$'
-          forbidden_re='note_monetization|note_create_paid|note_publish_paid|note_create_free_manga_link|reports/publish_runs|ui-automation-hub|note_links\.json|next-env\.d\.ts'
-          changed=$(git status --porcelain | awk '{print $2}')
-          if [ -z "$changed" ]; then
-            echo "no file changes"
-            exit 0
-          fi
-          fail=0
-          while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            if echo "$f" | grep -qE "$forbidden_re"; then
-              echo "ERROR: forbidden path: $f"
-              fail=1
-            fi
-            if ! echo "$f" | grep -qE "$allowed_re"; then
-              echo "ERROR: unexpected path: $f"
-              fail=1
-            fi
-          done <<EOF
-          $changed
-          EOF
-          if [ "$fail" -ne 0 ]; then exit 1; fi
+        shell: bash
+        run: git status --porcelain -z --no-renames --untracked-files=all | node scripts/validate-use-case-publication-paths.mjs
 
       - name: Drop generated next-env.d.ts if any
         run: |
@@ -137,9 +116,17 @@ jobs:
         if: steps.diff.outputs.has_changes == 'true'
         run: npm run typecheck
 
+      - name: Validate publication ledger
+        if: steps.diff.outputs.has_changes == 'true'
+        run: npm run validate-revenue-routes
+
       - name: Run build
         if: steps.diff.outputs.has_changes == 'true'
         run: npm run build
+
+      - name: Validate built publication routes
+        if: steps.diff.outputs.has_changes == 'true'
+        run: npm run validate-revenue-routes -- --check-build
 
       - name: Commit and push
         if: steps.diff.outputs.has_changes == 'true'
@@ -151,7 +138,7 @@ jobs:
           date=$(date -u +%Y-%m-%d)
           branch="automation/auto-publish-${date}-${SLUG}"
           git checkout -b "$branch"
-          git add src/data/aiUseCases.ts src/data/articleBacklog.ts src/data/updates.ts
+          git add src/data/aiUseCases.ts src/data/articleBacklog.ts src/data/updates.ts src/data/revenuePublicationLedger.json
           git commit -m "feat(ai-use-cases): auto-publish $SLUG"
           git push -u origin "$branch"
           echo "BRANCH=$branch" >> "$GITHUB_ENV"
@@ -194,12 +181,19 @@ jobs:
           - /updates に公開記録が先頭追加される
           - 関連ページに /free /prompts /workflows /guides /ai-use-cases を含める
 
+          ## 公開名簿の差分
+
+          \`\`\`diff
+          $(git diff HEAD^ HEAD -- src/data/revenuePublicationLedger.json)
+          \`\`\`
+
           ## 検証
 
           - validate (auto-publish スクリプト内): payload schema チェック PASS(必須フィールド・slug kebab-case・editor.note.com/secrets 不在)
           - publish-use-case-detail.mjs apply: 成功
-          - Restrict touched files: src/data/{aiUseCases,articleBacklog,updates}.ts のみ
+          - Restrict touched files: src/data/{aiUseCases,articleBacklog,updates}.ts と src/data/revenuePublicationLedger.json のみ
           - npm run lint / typecheck / build: PASS
+          - D-213 の公開名簿と公開 slug の照合（ビルド前後）: PASS
           - next-env.d.ts は除外
 
           ## 安全境界

@@ -7,7 +7,8 @@
  * inputExample / outputExample / improvementPrompt / steps / checkPoints /
  * commonMistakes / noteAngle / relatedPages). Also flips the corresponding
  * articleBacklog entry status to `published`, and prepends an entry to
- * src/data/updates.ts.
+ * src/data/updates.ts. Records the slug and whether it has a revenue route in
+ * src/data/revenuePublicationLedger.json.
  *
  * Usage:
  *   node scripts/publish-use-case-detail.mjs <path/to/payload.json> [--dry-run]
@@ -33,7 +34,7 @@
  * Behavior:
  *   - 80-point quality is NOT enforced here; human review on the resulting PR is required.
  *   - Refuses if the slug is not yet present in aiUseCases.ts.
- *   - Refuses if the entry is already `status: "published"` (idempotent skip).
+ *   - Keeps existing published content and ledger rows on reapplication.
  *   - All required fields must be non-empty strings (or arrays).
  *
  * Exit codes:
@@ -43,6 +44,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseRevenueRouteRows } from "./revenue-route-rows.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +53,9 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const AI_USE_CASES_FILE = path.join(REPO_ROOT, "src/data/aiUseCases.ts");
 const ARTICLE_BACKLOG_FILE = path.join(REPO_ROOT, "src/data/articleBacklog.ts");
 const UPDATES_FILE = path.join(REPO_ROOT, "src/data/updates.ts");
+const REVENUE_ROUTES_FILE = path.join(REPO_ROOT, "src/data/revenueRoutes.ts");
+const PUBLICATION_LEDGER_PATH = "src/data/revenuePublicationLedger.json";
+const PUBLICATION_LEDGER_FILE = path.join(REPO_ROOT, PUBLICATION_LEDGER_PATH);
 
 const KEBAB_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const HREF_RE = /^\/[A-Za-z0-9/_-]*$/;
@@ -389,6 +394,46 @@ function applyToUpdates(payload, dryRun) {
   return { action: "added", file: "src/data/updates.ts" };
 }
 
+function preparePublicationLedger(slug) {
+  const ledger = JSON.parse(fs.readFileSync(PUBLICATION_LEDGER_FILE, "utf8"));
+  const published = ledger?.published;
+  if (
+    !published ||
+    typeof published !== "object" ||
+    Array.isArray(published) ||
+    Object.keys(ledger).length !== 1 ||
+    Object.entries(published).some(
+      ([key, required]) => !KEBAB_RE.test(key) || typeof required !== "boolean",
+    )
+  ) {
+    die(`invalid publication ledger: ${PUBLICATION_LEDGER_PATH}`);
+  }
+  if (Object.hasOwn(published, slug)) return null;
+
+  const routes = parseRevenueRouteRows(fs.readFileSync(REVENUE_ROUTES_FILE, "utf8"));
+  published[slug] = routes.some((route) => route.slug === slug);
+  return JSON.stringify(ledger, null, 2) + "\n";
+}
+
+function applyToPublicationLedger(content, dryRun) {
+  const file = PUBLICATION_LEDGER_PATH;
+  if (content === null) {
+    return { action: "skipped", reason: "publication ledger entry already present", file };
+  }
+  if (dryRun) return { action: "dry-run", file };
+
+  const tempDir = fs.mkdtempSync(path.join(path.dirname(PUBLICATION_LEDGER_FILE), ".ledger-"));
+  const tempFile = path.join(tempDir, "ledger.json");
+  try {
+    fs.writeFileSync(tempFile, content, "utf8");
+    fs.renameSync(tempFile, PUBLICATION_LEDGER_FILE);
+  } finally {
+    fs.rmSync(tempFile, { force: true });
+    fs.rmdirSync(tempDir);
+  }
+  return { action: "added", file };
+}
+
 function main(argv) {
   if (argv.length < 1) {
     console.error("Usage: publish-use-case-detail <payload.json> [--dry-run]");
@@ -397,10 +442,12 @@ function main(argv) {
   const filePath = argv[0];
   const dryRun = argv.includes("--dry-run");
   const payload = loadPayload(filePath);
+  const ledger = preparePublicationLedger(payload.slug);
   const results = {
     aiUseCases: applyToAiUseCases(payload, dryRun),
     articleBacklog: applyToArticleBacklog(payload, dryRun),
     updates: applyToUpdates(payload, dryRun),
+    publicationLedger: applyToPublicationLedger(ledger, dryRun),
   };
   console.log(JSON.stringify({ dry_run: dryRun, slug: payload.slug, results }, null, 2));
 }

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { parseRevenueRouteRows } from "./revenue-route-rows.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const productsSource = readFileSync(resolve(root, "src/data/products.ts"), "utf8");
@@ -23,10 +24,7 @@ const productIds = new Set(
   matches(productsSource, /\bid:\s*"([a-z0-9-]+)"/g).map((match) => match[1]),
 );
 
-const routeRows = matches(
-  routesSource,
-  /^\s*"([a-z0-9-]+)":\s*\{"funnel":\s*"([a-z_]+)",\s*"productId":\s*"([a-z0-9-]+)"/gm,
-).map((match) => ({ slug: match[1], funnel: match[2], productId: match[3] }));
+const routeRows = parseRevenueRouteRows(routesSource);
 
 function parseUseCases(source) {
   const rows = new Map();
