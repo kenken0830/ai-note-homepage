@@ -36,6 +36,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run validate-revenue-routes -- --check-build
 
   verify-production:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
