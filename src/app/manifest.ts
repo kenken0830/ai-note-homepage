@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 /**
- * Web App Manifest for AI Compass Journal.
+ * Web App Manifest for the site.
  *
  * Generated at /manifest.webmanifest. Allows the site to be installed
  * as a PWA on supported devices (iOS / Android / desktop) and improves
@@ -13,7 +13,7 @@ import { siteConfig } from "@/config/site";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
-    short_name: "AI Compass",
+    short_name: siteConfig.shortName,
     description: siteConfig.description,
     start_url: "/",
     display: "standalone",

@@ -3,13 +3,12 @@ import { CtaButton } from "@/components/CtaButton";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StorefrontGrid } from "@/components/StorefrontGrid";
+import { siteConfig } from "@/config/site";
 import { publishedAiUseCases } from "@/data/aiUseCaseRegistry";
 import { storefrontGroups } from "@/data/storefronts";
 
 export const metadata: Metadata = {
-  title: "仕事で使うAIの実践ガイド",
-  description:
-    "会議メモ、メール返信、週報など、仕事で使うAIの手順・プロンプト・確認ポイントを、やりたいことから探せます。",
+  description: siteConfig.description,
   alternates: {
     canonical: "/",
   },

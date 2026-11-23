@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "法務・ポリシー入口",
@@ -40,7 +41,7 @@ const policies: Policy[] = [
   {
     lang: "ja",
     title: "プライバシーポリシー",
-    lead: "AI Compass Journal(https://www.ai-compass-journal.com 、以下「このサイト」)の運営者は、このサイトと、運営者が自分の SNS アカウントに投稿するための道具で扱う情報について、次のとおり定めます。",
+    lead: `${siteConfig.name}(https://www.ai-compass-journal.com 、以下「このサイト」)の運営者は、このサイトと、運営者が自分の SNS アカウントに投稿するための道具で扱う情報について、次のとおり定めます。`,
     sections: [
       {
         heading: "1. このサイトで集める情報",
@@ -87,7 +88,7 @@ const policies: Policy[] = [
   {
     lang: "en",
     title: "Privacy Policy (English)",
-    lead: 'The operator of AI Compass Journal (https://www.ai-compass-journal.com, "this site") handles information as follows, both on this site and in the tool the operator uses to post to the operator\'s own social media accounts.',
+    lead: 'The operator of Tasmio AI (https://www.ai-compass-journal.com, "this site") handles information as follows, both on this site and in the tool the operator uses to post to the operator\'s own social media accounts.',
     sections: [
       {
         heading: "1. Information collected on this site",

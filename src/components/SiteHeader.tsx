@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { headerNavigation } from "@/data/navigation";
 import { CtaButton } from "@/components/CtaButton";
+import { siteConfig } from "@/config/site";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="whitespace-nowrap text-lg font-bold text-stone-950">
-            AI Compass Journal
+          <Link href="/" className="text-lg leading-tight font-bold text-stone-950">
+            {siteConfig.name}
           </Link>
           <div className="lg:hidden">
             <CtaButton href="/free" variant="primary" className="min-h-10 px-4 py-2">
