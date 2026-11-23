@@ -47,7 +47,8 @@ const policies: Policy[] = [
       {
         heading: "1. このサイトで集める情報",
         items: [
-          "Google Analytics 4（GA4）: 計測が有効な場合、閲覧ページ、参照元、セッション、おおよその地域、ブラウザや端末の情報を Google に送ります。GA4 は訪問やセッションの区別にファーストパーティ Cookie（_ga など）を使います。",
+          "Google Analytics 4（GA4）: 計測が有効な場合、閲覧ページ、参照元、セッション、ブラウザや端末の種類などの情報を Google に送ります。Google はアクセス時の IP アドレスからおおよその地域を推定します。GA4 は訪問やセッションの区別にファーストパーティ Cookie（_ga など）を使います。",
+          "GA4 の利用目的は、どのページがどれくらい閲覧されているかを把握し、サイトを改善することです。",
           "Vercel Web Analytics: 閲覧ページ、参照元、おおよその地域、OS、ブラウザ、端末の種類、一部のボタンや外部リンクのクリックを集計します。外部リンクのクリックでは遷移先の URL なども記録します。Cookie は使わず、訪問を区別する一時的な値は24時間で破棄されます。",
           "計測を止めるには、ブラウザの設定でこのサイトの JavaScript を無効にすると、GA4 と Vercel Web Analytics の両方を停止できます。GA4 だけを止める場合は、対応ブラウザで Google 公式のアドオンを利用できます。",
           "短いリンク(/go/): 短いリンクが開かれた時は、日付・リンクの名前・回数だけを記録します。クッキー、IP アドレス、端末の情報は残しません。",
@@ -96,7 +97,8 @@ const policies: Policy[] = [
       {
         heading: "1. Information collected on this site",
         items: [
-          "Google Analytics 4 (GA4): When enabled, GA4 sends page views, referrers, session data, approximate location, and browser and device information to Google. It uses first-party cookies such as _ga to distinguish visitors and sessions.",
+          "Google Analytics 4 (GA4): When enabled, GA4 sends information such as page views, referrers, session data, browser and device type to Google. Google estimates approximate location from the IP address used to access the site. GA4 uses first-party cookies such as _ga to distinguish visitors and sessions.",
+          "We use GA4 to understand which pages people view and how often, so we can improve the site.",
           "Vercel Web Analytics: We use anonymous statistics about page views, referrers, approximate region, operating system, browser, device type, and clicks on selected buttons and external links. Click events for external links can include the destination URL. Vercel uses a temporary value to distinguish visits and discards it after 24 hours. It uses no cookies.",
           "To stop both GA4 and Vercel Web Analytics, disable JavaScript for this site in your browser settings. To stop GA4 alone, use Google's official opt-out add-on in a supported browser.",
           "Short links (/go/): when a short link is opened, only the date, the link name and the count are recorded. No cookies, IP addresses or device information are stored.",
