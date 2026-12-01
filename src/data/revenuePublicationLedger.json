@@ -1,0 +1,24 @@
+{
+  "published": {
+    "ai-tool-principle-map": true,
+    "build-ai-agent-skill-file": true,
+    "choose-minimal-ai-stack": true,
+    "claude-code-vs-codex": false,
+    "explain-technical-terms": true,
+    "find-routine-automation": true,
+    "gemini-gems-notebooklm-knowledge": false,
+    "make-checklist": true,
+    "make-comparison-table": true,
+    "make-learning-plan": true,
+    "make-prompt-template": true,
+    "make-review-quiz": true,
+    "make-weekly-report": true,
+    "make-weekly-review": true,
+    "meeting-notes-to-minutes": true,
+    "notebooklm-research-compression": false,
+    "organize-reading-notes": true,
+    "rewrite-friendly-text": true,
+    "structure-note-article": true,
+    "write-email-reply": true
+  }
+}

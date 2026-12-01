@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
@@ -8,7 +9,7 @@ import { publicUpdates } from "@/data/updates";
 export const metadata: Metadata = {
   title: "更新情報",
   description:
-    "AI Compass Journalの公開状態、無料スターターキット、商品導線、SEO基本設定などの更新情報をまとめます。",
+    `${siteConfig.name}の公開状態、無料スターターキット、商品導線、SEO基本設定などの更新情報をまとめます。`,
   alternates: { canonical: "/updates" },
 };
 
@@ -17,7 +18,7 @@ export default function UpdatesPage() {
     <main>
       <PageHero
         eyebrow="Updates"
-        title="AI Compass Journalの更新情報。"
+        title={`${siteConfig.name}の更新情報`}
         description="今このサイトで利用できる公開コンテンツの変更を記録します。"
         primaryCta={{ label: "無料キットを見る", href: "/free" }}
         secondaryCta={{ label: "商品一覧へ", href: "/products" }}

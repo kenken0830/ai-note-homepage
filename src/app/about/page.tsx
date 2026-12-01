@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "運営者について",
   description:
-    "AI Compass Journal を運営している人と、このサイトの方針・安全境界を紹介します。",
+    `${siteConfig.name}を運営している人と、このサイトの方針・安全境界を紹介します。`,
   alternates: { canonical: "/about" },
 };
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="運営者と方針について。"
-        description="AI Compass Journal を運営している人と、このサイトを動かしているコンセプト・安全境界を整理しています。"
+        description={`${siteConfig.name}を運営している人と、このサイトの方針・安全境界を紹介します。`}
         primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases" }}
         secondaryCta={{ label: "無料キットを試す", href: "/free" }}
       />
@@ -100,7 +100,7 @@ export default function AboutPage() {
             運営・執筆：{siteConfig.operatorName}
           </h2>
           <p className="mt-4 leading-8 text-stone-600">
-            AI Compass Journal は、仕事や発信でAIを使うための手順、プロンプト、確認ポイントをまとめた実践ガイドです。
+            {siteConfig.name}は、仕事や発信でAIを使うための手順、プロンプト、確認ポイントをまとめた実践ガイドです。
             noteでは調査や実験の記録を発信し、このサイトでは読者が試し直せる手順を整理しています。
           </p>
           <p className="mt-4 leading-8 text-stone-600">

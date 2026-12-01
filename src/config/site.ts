@@ -40,19 +40,26 @@ function normalizeNoteUrl(value: string | null | undefined) {
   }
 }
 
+const siteName = "タスミオAI / Tasmio AI";
+
 export const siteConfig = {
-  name: "AI Compass Journal",
+  name: siteName,
+  shortName: "タスミオAI",
   operatorName: "D × MirAI",
   contactUrl: "https://note.com/life_to_ai/message",
-  title: "AI Compass Journal | 仕事で使うAI実践ガイド",
+  title: `${siteName} | 仕事で使うAI実践ガイド`,
   description:
-    "会議メモ、メール返信、週報など、仕事で使うAIの手順・プロンプト・確認ポイントを実践形式で紹介します。",
+    `${siteName}は、会議メモ、メール返信、週報など、仕事で使うAIの手順・プロンプト・確認ポイントを紹介します。`,
   ogDescription:
-    "やりたい仕事から、AIで進める手順と無料スターターキットを探せる実践ガイドです。",
+    `${siteName}で、やりたい仕事からAIで進める手順と無料スターターキットを探せます。`,
   siteUrl: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   fallbackSiteUrl,
   noteUrl: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
   contactEmail: normalizePublicEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  youtubeChannels: [
+    { name: "届いてほしい言葉", url: "https://www.youtube.com/@届いてほしい言葉" },
+    { name: "みんなの感情部屋", url: "https://www.youtube.com/@みんなの感情部屋" },
+  ],
   links: {
     note: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
     zenn: normalizePublicEnv(process.env.NEXT_PUBLIC_ZENN_URL, "#"),
@@ -71,6 +78,6 @@ export function getMailHref(email: string | undefined) {
     return undefined;
   }
 
-  const subject = encodeURIComponent("AI Compass Journalへの問い合わせ");
+  const subject = encodeURIComponent(`${siteConfig.shortName}への問い合わせ`);
   return `mailto:${email}?subject=${subject}`;
 }

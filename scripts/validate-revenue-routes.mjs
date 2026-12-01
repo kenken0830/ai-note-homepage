@@ -1,11 +1,16 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { parseRevenueRouteRows } from "./revenue-route-rows.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const productsSource = readFileSync(resolve(root, "src/data/products.ts"), "utf8");
 const routesSource = readFileSync(resolve(root, "src/data/revenueRoutes.ts"), "utf8");
 const useCasesSource = readFileSync(resolve(root, "src/data/aiUseCases.ts"), "utf8");
 const registrySource = readFileSync(resolve(root, "src/data/aiUseCaseRegistry.ts"), "utf8");
+const toolGuidesSource = readFileSync(resolve(root, "src/data/toolGuides.generated.ts"), "utf8");
+const publicationLedger = JSON.parse(
+  readFileSync(resolve(root, "src/data/revenuePublicationLedger.json"), "utf8"),
+);
 const sitemapSource = readFileSync(resolve(root, "src/app/sitemap.ts"), "utf8");
 const productPageSource = readFileSync(resolve(root, "src/app/products/page.tsx"), "utf8");
 const productCardSource = readFileSync(resolve(root, "src/components/ProductCard.tsx"), "utf8");
@@ -19,21 +24,18 @@ const productIds = new Set(
   matches(productsSource, /\bid:\s*"([a-z0-9-]+)"/g).map((match) => match[1]),
 );
 
-const routeRows = matches(
-  routesSource,
-  /^\s*"([a-z0-9-]+)":\s*\{"funnel":\s*"([a-z_]+)",\s*"productId":\s*"([a-z0-9-]+)"/gm,
-).map((match) => ({ slug: match[1], funnel: match[2], productId: match[3] }));
+const routeRows = parseRevenueRouteRows(routesSource);
 
 function parseUseCases(source) {
   const rows = new Map();
-  const idMatches = matches(source, /\bid:\s*"([a-z0-9-]+)"/g);
+  const idMatches = matches(source, /\bid"?:\s*"([a-z0-9-]+)"/g);
 
   for (let index = 0; index < idMatches.length; index += 1) {
     const match = idMatches[index];
     const next = idMatches[index + 1];
     const segment = source.slice(match.index, next?.index ?? source.length);
-    const slug = segment.match(/\bslug:\s*"([a-z0-9-]+)"/);
-    const status = segment.match(/\bstatus:\s*"([a-z]+)"/);
+    const slug = segment.match(/\bslug"?:\s*"([a-z0-9-]+)"/);
+    const status = segment.match(/\bstatus"?:\s*"([a-z]+)"/);
     if (slug && status) rows.set(match[1], { slug: slug[1], status: status[1] });
   }
 
@@ -45,18 +47,16 @@ for (const [id, useCase] of parseUseCases(registrySource)) {
   finalUseCases.set(id, useCase);
 }
 
-const allUseCaseSlugs = new Set(
-  [...finalUseCases.values()].map((useCase) => useCase.slug),
-);
+const siteUseCases = [...parseUseCases(toolGuidesSource).values(), ...finalUseCases.values()];
+const allUseCaseSlugs = new Set(siteUseCases.map((useCase) => useCase.slug));
 const publishedSlugs = new Set(
-  [...finalUseCases.values()]
+  siteUseCases
     .filter((useCase) => useCase.status === "published")
     .map((useCase) => useCase.slug),
 );
 
 const errors = [];
-// PR Cでcanonical payloadへ接続するまでの一時的な公開安全基準。
-const EXPECTED_PUBLISHED_USE_CASES = 17;
+const ledgerSlugs = new Set(Object.keys(publicationLedger.published));
 const NON_PUBLIC_SLUGS = new Set(["make-todo-list", "summarize-research-notes"]);
 const seenRoutes = new Set();
 const allowedFunnels = new Set([
@@ -75,14 +75,36 @@ for (const row of routeRows) {
   if (!allowedFunnels.has(row.funnel)) errors.push(`unknown funnel: ${row.slug} -> ${row.funnel}`);
 }
 
-for (const slug of publishedSlugs) {
-  if (!seenRoutes.has(slug)) errors.push(`published use case has no revenue route: ${slug}`);
+for (const [slug, needsRevenueRoute] of Object.entries(publicationLedger.published)) {
+  if (needsRevenueRoute && !seenRoutes.has(slug)) {
+    errors.push(`published use case has no revenue route: ${slug}`);
+  }
 }
 
-if (publishedSlugs.size !== EXPECTED_PUBLISHED_USE_CASES) {
-  errors.push(
-    `expected ${EXPECTED_PUBLISHED_USE_CASES} published use cases, found ${publishedSlugs.size}`,
+function comparePublishedSlugs(actual, label) {
+  if (actual.size !== ledgerSlugs.size) {
+    errors.push(`${label}: expected ${ledgerSlugs.size} published use cases from ledger, found ${actual.size}`);
+  }
+  for (const slug of ledgerSlugs) {
+    if (!actual.has(slug)) errors.push(`${label}: ledger slug missing from site: ${slug}`);
+  }
+  for (const slug of actual) {
+    if (!ledgerSlugs.has(slug)) errors.push(`${label}: site slug missing from ledger: ${slug}`);
+  }
+}
+
+comparePublishedSlugs(publishedSlugs, "registry");
+if (process.argv.includes("--check-build")) {
+  const manifest = JSON.parse(
+    readFileSync(resolve(root, ".next/prerender-manifest.json"), "utf8"),
   );
+  const builtSlugs = new Set(
+    Object.keys(manifest.routes).flatMap((path) => {
+      const slug = path.match(/^\/ai-use-cases\/([a-z0-9-]+)$/)?.[1];
+      return slug ? [slug] : [];
+    }),
+  );
+  comparePublishedSlugs(builtSlugs, "build");
 }
 for (const slug of NON_PUBLIC_SLUGS) {
   if (publishedSlugs.has(slug)) errors.push(`planned use case is public: ${slug}`);
@@ -92,7 +114,7 @@ if (publishedSlugs.has("explain-for-beginners")) {
 }
 
 const seenPublishedSlugs = new Set();
-for (const useCase of finalUseCases.values()) {
+for (const useCase of siteUseCases) {
   if (useCase.status !== "published") continue;
   if (seenPublishedSlugs.has(useCase.slug)) {
     errors.push(`duplicate published slug: ${useCase.slug}`);

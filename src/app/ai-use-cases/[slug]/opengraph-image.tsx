@@ -1,7 +1,9 @@
 import { ImageResponse } from "next/og";
 import { getAiUseCaseBySlug } from "@/data/aiUseCaseRegistry";
 
-export const alt = "AI Compass Journal — AI 活用の実践辞典";
+import { siteConfig } from "@/config/site";
+
+export const alt = `${siteConfig.name} — AI 活用の実践辞典`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +26,7 @@ export default async function OgImage({ params }: RouteProps) {
   const { slug } = await params;
   const useCase = getAiUseCaseBySlug(slug);
 
-  const title = useCase?.title ?? "AI Compass Journal";
+  const title = useCase?.title ?? siteConfig.name;
   const description =
     useCase?.description ?? "やりたいことから探す、AI 活用の実践辞典。";
   const category = useCase?.category ?? "AI 活用辞典";
@@ -65,7 +67,7 @@ export default async function OgImage({ params }: RouteProps) {
               letterSpacing: "-0.02em",
             }}
           >
-            AI Compass Journal
+            {siteConfig.name}
           </div>
           <div
             style={{

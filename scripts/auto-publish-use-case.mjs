@@ -295,7 +295,7 @@ function pickSlug(useCasesSrc, backlogSrc, contentAssetsSrc) {
 
 function buildPrompt({ useCase, backlog, rubric, checklist }) {
   return [
-    "あなたは AI Compass Journal の編集エージェントです。",
+    "あなたは タスミオAI / Tasmio AI の編集エージェントです。",
     "やりたいこと別の AI 活用ユースケース詳細ページを、80 点品質基準を満たす完成版手順として日本語で書きます。",
     "",
     "## 作業対象",

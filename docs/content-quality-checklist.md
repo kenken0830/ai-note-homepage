@@ -1,6 +1,6 @@
 # HP記事品質チェックリスト
 
-AI Compass JournalのHP記事は、noteの転載ではなく、再現できるAI活用手順として公開します。
+タスミオAI / Tasmio AI のHP記事は、noteの転載ではなく、再現できるAI活用手順として公開します。
 
 ## 各HP記事に必ず入れる項目
 

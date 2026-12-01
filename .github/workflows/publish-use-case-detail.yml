@@ -57,33 +57,13 @@ jobs:
           echo
 
       - name: Apply use case detail
+        shell: bash
         run: |
           node scripts/publish-use-case-detail.mjs "$PAYLOAD_PATH" | tee "$SUMMARY_PATH"
 
       - name: Restrict touched files
-        run: |
-          allowed_re='^(src/data/aiUseCases\.ts|src/data/articleBacklog\.ts|src/data/updates\.ts)$'
-          forbidden_re='note_monetization|note_create_paid|note_publish_paid|note_create_free_manga_link|reports/publish_runs|ui-automation-hub|note_links\.json|next-env\.d\.ts'
-          changed=$(git status --porcelain | awk '{print $2}')
-          if [ -z "$changed" ]; then
-            echo "no file changes (idempotent skip)"
-            exit 0
-          fi
-          fail=0
-          while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            if echo "$f" | grep -qE "$forbidden_re"; then
-              echo "ERROR: forbidden path changed: $f"
-              fail=1
-            fi
-            if ! echo "$f" | grep -qE "$allowed_re"; then
-              echo "ERROR: unexpected path changed: $f"
-              fail=1
-            fi
-          done <<EOF
-          $changed
-          EOF
-          if [ "$fail" -ne 0 ]; then exit 1; fi
+        shell: bash
+        run: git status --porcelain -z --no-renames --untracked-files=all | node scripts/validate-use-case-publication-paths.mjs
 
       - name: Drop generated next-env.d.ts if any
         run: |
@@ -108,9 +88,17 @@ jobs:
         if: steps.diff.outputs.has_changes == 'true'
         run: npm run typecheck
 
+      - name: Validate publication ledger
+        if: steps.diff.outputs.has_changes == 'true'
+        run: npm run validate-revenue-routes
+
       - name: Run build
         if: steps.diff.outputs.has_changes == 'true'
         run: npm run build
+
+      - name: Validate built publication routes
+        if: steps.diff.outputs.has_changes == 'true'
+        run: npm run validate-revenue-routes -- --check-build
 
       - name: Compute branch and slug
         if: steps.diff.outputs.has_changes == 'true'
@@ -131,7 +119,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add src/data/aiUseCases.ts src/data/articleBacklog.ts src/data/updates.ts
+          git add src/data/aiUseCases.ts src/data/articleBacklog.ts src/data/updates.ts src/data/revenuePublicationLedger.json
           git commit -m "feat(ai-use-cases): publish $SLUG detail page"
           git push -u origin "$BRANCH"
 
@@ -157,11 +145,18 @@ jobs:
 
           $(git diff --name-only HEAD~1)
 
+          ## 公開名簿の差分
+
+          \`\`\`diff
+          $(git diff HEAD^ HEAD -- src/data/revenuePublicationLedger.json)
+          \`\`\`
+
           ## 検証
 
           - publish-use-case-detail.mjs: PASS
           - npm run lint / typecheck / build: PASS
-          - 変更ファイルは src/data/{aiUseCases,articleBacklog,updates}.ts のみ
+          - D-213 の公開名簿と公開 slug の照合（ビルド前後）: PASS
+          - 変更ファイルは src/data/{aiUseCases,articleBacklog,updates}.ts と src/data/revenuePublicationLedger.json のみ
           - next-env.d.ts は除外
 
           ## 人間が確認すること

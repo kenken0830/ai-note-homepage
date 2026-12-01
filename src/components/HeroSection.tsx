@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="absolute inset-x-0 top-0 z-10 border-b border-stone-900/10 bg-white/70 backdrop-blur-md">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           <a href="#" className="text-lg font-bold text-stone-950">
-            AI Compass Journal
+            {siteConfig.name}
           </a>
           <div className="hidden items-center gap-7 text-sm font-semibold text-stone-700 md:flex">
             <a className="transition hover:text-teal-700" href="#about">
@@ -40,7 +40,7 @@ export function HeroSection() {
             AI note creator official
           </p>
           <h1 className="fade-up mt-5 text-5xl font-semibold leading-[1.05] text-stone-950 sm:text-6xl lg:text-7xl">
-            AI Compass Journal
+            {siteConfig.name}
           </h1>
           <p className="fade-up-delay mt-6 text-2xl font-medium leading-10 text-stone-900 sm:text-3xl">
             AIを、仕事と発信の実用知に変える。

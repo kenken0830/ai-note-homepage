@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "法務・ポリシー入口",
@@ -24,6 +25,7 @@ type PolicySection = {
   intro?: string;
   items?: string[];
   contact?: boolean;
+  gaOptOutLabel?: string;
 };
 
 type Policy = {
@@ -40,15 +42,19 @@ const policies: Policy[] = [
   {
     lang: "ja",
     title: "プライバシーポリシー",
-    lead: "AI Compass Journal(https://www.ai-compass-journal.com 、以下「このサイト」)の運営者は、このサイトと、運営者が自分の SNS アカウントに投稿するための道具で扱う情報について、次のとおり定めます。",
+    lead: `${siteConfig.name}(https://www.ai-compass-journal.com 、以下「このサイト」)の運営者は、このサイトと、運営者が自分の SNS アカウントに投稿するための道具で扱う情報について、次のとおり定めます。`,
     sections: [
       {
         heading: "1. このサイトで集める情報",
         items: [
-          "アクセス解析: このサイトは Vercel Web Analytics を使っています。見たページ・参照元・おおよその地域・OS・ブラウザ・端末の種類などを、集計した数として集めます。個人を特定する情報や、別のサイトをまたいで人を追う情報は集めません。第三者のクッキーは使いません。訪問の区別は一時的な値で行い、24時間で消えます。",
+          "Google Analytics 4（GA4）: 計測が有効な場合、閲覧ページ、参照元、セッション、ブラウザや端末の種類などの情報を Google に送ります。Google はアクセス時の IP アドレスからおおよその地域を推定します。GA4 は訪問やセッションの区別にファーストパーティ Cookie（_ga など）を使います。",
+          "GA4 の利用目的は、どのページがどれくらい閲覧されているかを把握し、サイトを改善することです。",
+          "Vercel Web Analytics: 閲覧ページ、参照元、おおよその地域、OS、ブラウザ、端末の種類、一部のボタンや外部リンクのクリックを集計します。外部リンクのクリックでは遷移先の URL なども記録します。Cookie は使わず、訪問を区別する一時的な値は24時間で破棄されます。",
+          "計測を止めるには、ブラウザの設定でこのサイトの JavaScript を無効にすると、GA4 と Vercel Web Analytics の両方を停止できます。GA4 だけを止める場合は、対応ブラウザで Google 公式のアドオンを利用できます。",
           "短いリンク(/go/): 短いリンクが開かれた時は、日付・リンクの名前・回数だけを記録します。クッキー、IP アドレス、端末の情報は残しません。",
           "入力の書式: 会員登録・メールマガジンの登録・問い合わせの書式は、今はありません。",
         ],
+        gaOptOutLabel: "Google Analytics オプトアウト アドオン",
       },
       {
         heading: "2. SNS への投稿の道具で扱う情報",
@@ -87,15 +93,19 @@ const policies: Policy[] = [
   {
     lang: "en",
     title: "Privacy Policy (English)",
-    lead: 'The operator of AI Compass Journal (https://www.ai-compass-journal.com, "this site") handles information as follows, both on this site and in the tool the operator uses to post to the operator\'s own social media accounts.',
+    lead: 'The operator of Tasmio AI (https://www.ai-compass-journal.com, "this site") handles information as follows, both on this site and in the tool the operator uses to post to the operator\'s own social media accounts.',
     sections: [
       {
         heading: "1. Information collected on this site",
         items: [
-          "Analytics: This site uses Vercel Web Analytics. It collects page views, referrer, approximate region, operating system, browser and device type, as aggregated counts only. It does not collect personal identifiers or anything that tracks people across sites. No third-party cookies are used. Visitors are distinguished by a temporary value that is discarded after 24 hours.",
+          "Google Analytics 4 (GA4): When enabled, GA4 sends information such as page views, referrers, session data, browser and device type to Google. Google estimates approximate location from the IP address used to access the site. GA4 uses first-party cookies such as _ga to distinguish visitors and sessions.",
+          "We use GA4 to understand which pages people view and how often, so we can improve the site.",
+          "Vercel Web Analytics: We use anonymous statistics about page views, referrers, approximate region, operating system, browser, device type, and clicks on selected buttons and external links. Click events for external links can include the destination URL. Vercel uses a temporary value to distinguish visits and discards it after 24 hours. It uses no cookies.",
+          "To stop both GA4 and Vercel Web Analytics, disable JavaScript for this site in your browser settings. To stop GA4 alone, use Google's official opt-out add-on in a supported browser.",
           "Short links (/go/): when a short link is opened, only the date, the link name and the count are recorded. No cookies, IP addresses or device information are stored.",
           "Forms: there are currently no sign-up, newsletter or contact forms on this site.",
         ],
+        gaOptOutLabel: "Google Analytics Opt-out Browser Add-on",
       },
       {
         heading: "2. Information handled by the posting tool",
@@ -148,6 +158,17 @@ function PrivacyPolicy({ policy }: { policy: Policy }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+          ) : null}
+          {section.gaOptOutLabel ? (
+            <p className="mt-3 leading-7">
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                className="font-semibold text-stone-950 underline underline-offset-4"
+                rel="noopener"
+              >
+                {section.gaOptOutLabel}
+              </a>
+            </p>
           ) : null}
           {section.contact ? (
             <p className="mt-3 leading-7 text-stone-700">

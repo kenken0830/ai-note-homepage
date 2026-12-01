@@ -44,6 +44,8 @@ note、Zenn、Medium、BOOTH、GitHub、X、YouTube、メルマガ、コミュ�
 
 商品や記事を追加するときは、対象のdataファイルへ1件追加します。ページ側は配列を読み込んで表示します。
 
+`/ai-use-cases/<slug>` の公開範囲を変えるときは、`src/data/revenuePublicationLedger.json` の `published` も更新します。キーは公開ページの slug、値は収益導線の要否です。既存の導線なし生成ガイドは `false` です。CI は記事データとビルドで生成されたページをこの台帳に照合します。
+
 ## 外部URLの差し替え方法
 
 外部URLは `src/config/site.ts` と環境変数から差し替えられます。

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
@@ -7,7 +8,7 @@ import { publicProducts } from "@/data/products";
 export const metadata: Metadata = {
   title: "商品一覧",
   description:
-    "現在利用できるAI Compass Journalの商品と無料キットを一覧できます。",
+    `現在利用できる${siteConfig.name}の商品と無料キットを一覧できます。`,
   alternates: { canonical: "/products" },
 };
 
@@ -18,7 +19,7 @@ export default function ProductsPage() {
     <main>
       <PageHero
         eyebrow="Products"
-        title="いま利用できる、AI Compass Journalの商品棚。"
+        title={`いま利用できる${siteConfig.name}の商品・無料キット`}
         description="公開済みで、実際に利用できる配布物だけを掲載します。"
         primaryCta={{ label: "無料キットから始める", href: "/free" }}
         secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases" }}

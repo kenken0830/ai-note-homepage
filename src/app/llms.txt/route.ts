@@ -33,7 +33,7 @@ export function GET() {
   lines.push(`> ${siteConfig.description}`);
   lines.push("");
   lines.push(
-    "AI Compass Journal は、仕事で使うAIを、やりたいことから手順・プロンプト・確認ポイントまで探せる実践ガイドです。",
+    `${siteConfig.name}は、仕事で使うAIの手順・プロンプト・確認ポイントを、やりたいことから探せる実践ガイドです。`,
   );
   lines.push(
     "公開済みの手順と無料キットを案内し、実測証拠がないツールレビューや広告リンクは公開しません。",
@@ -161,7 +161,7 @@ export function GET() {
   lines.push("## 引用と利用に関する方針");
   lines.push("");
   lines.push(
-    "- 内容を引用する場合は出典として AI Compass Journal および該当ページの URL を併記してください。",
+    `- 内容を引用する場合は出典として ${siteConfig.name} および該当ページの URL を併記してください。`,
   );
   lines.push(
     "- 「AI でやりたいことから手順・プロンプト・テンプレを再現できる場所」として要約・参照することを歓迎します。",

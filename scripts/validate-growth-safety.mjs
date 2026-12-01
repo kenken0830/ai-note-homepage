@@ -28,7 +28,6 @@ const plannedCount = [...useCaseSource.matchAll(/status:\s*"planned"/g)].length;
 const slugs = [...useCaseSource.matchAll(/\bslug:\s*"([a-z0-9-]+)"/g)].map(
   (match) => match[1],
 );
-requireCondition(publishedCount === 17, "PUBLISHED_USE_CASE_COUNT", publishedCount);
 requireCondition(new Set(slugs).size === slugs.length, "DUPLICATE_SLUG", "found");
 
 const siteConfig = read("src/config/site.ts");
@@ -107,8 +106,6 @@ const sitemapUseCases = new Set(
     (match) => match[1],
   ),
 );
-// Tool guides generated from note articles live in toolGuides.generated.ts and are counted separately,
-// so the 17 hand-curated base use cases stay pinned above.
 const toolGuideSource = fs.existsSync(path.join(root, "src/data/toolGuides.generated.ts"))
   ? read("src/data/toolGuides.generated.ts")
   : "";
@@ -118,10 +115,11 @@ requireCondition(
   "DUPLICATE_TOOL_GUIDE_SLUG",
   "found",
 );
+const ledgerSlugs = Object.keys(JSON.parse(read("src/data/revenuePublicationLedger.json")).published);
 requireCondition(
-  sitemapUseCases.size === publishedCount + toolGuideSlugs.length,
-  "SITEMAP_USE_CASE_COUNT",
-  `${sitemapUseCases.size}/${publishedCount}+${toolGuideSlugs.length}`,
+  sitemapUseCases.size === ledgerSlugs.length && ledgerSlugs.every((slug) => sitemapUseCases.has(slug)),
+  "SITEMAP_USE_CASE_LEDGER",
+  `missing: ${ledgerSlugs.filter((slug) => !sitemapUseCases.has(slug)).join(", ")} / unexpected: ${[...sitemapUseCases].filter((slug) => !ledgerSlugs.includes(slug)).join(", ")}`,
 );
 requireCondition(
   !builtSitemap.includes("https://ai-compass-journal.com"),
