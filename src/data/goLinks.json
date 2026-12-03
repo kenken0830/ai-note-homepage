@@ -70,6 +70,62 @@
       "store": "official",
       "video": "terms",
       "note": "ホームページの ElevenLabs のページの「公式の商用利用条件」。広告ではない普通のリンク(H1600)。"
+    },
+    "apt1k-booth-lta01": {
+      "to": "https://d-studio.booth.pm/items/8796708",
+      "kit": "apt1k",
+      "store": "booth",
+      "video": "lta01",
+      "sponsored": false,
+      "note": "Japanese Compact Apartment(1K)。Life to AI 本編の説明欄(12/9 以後の最初の回)。飛び先は BOOTH の商品ページ。"
+    },
+    "neonrbx-booth-lta02": {
+      "to": "https://d-studio.booth.pm/items/8513853",
+      "kit": "neonrbx",
+      "store": "booth",
+      "video": "lta02",
+      "sponsored": false,
+      "note": "ネオン ロブロックス ゲームキット Plus。Life to AI Shorts の説明欄(同じ回)。飛び先は BOOTH の商品ページ。"
+    },
+    "joa-booth-mo10": {
+      "to": "https://d-studio.booth.pm/items/8828447",
+      "kit": "joa",
+      "store": "booth",
+      "video": "mo10",
+      "sponsored": false,
+      "note": "JOA V2 温泉・旅館・路地 Unity版。もしも#10 の説明欄。飛び先は BOOTH の商品ページ。"
+    },
+    "apt1k-booth-bs01": {
+      "to": "https://d-studio.booth.pm/items/8796708",
+      "kit": "apt1k",
+      "store": "booth",
+      "video": "bs01",
+      "sponsored": false,
+      "note": "Japanese Compact Apartment(1K)。Bluesky 1本目(12/7 11:00 の案)。飛び先は BOOTH の商品ページ。"
+    },
+    "neonrbx-booth-bs02": {
+      "to": "https://d-studio.booth.pm/items/8513853",
+      "kit": "neonrbx",
+      "store": "booth",
+      "video": "bs02",
+      "sponsored": false,
+      "note": "ネオン ロブロックス ゲームキット Plus。Bluesky 2本目。飛び先は BOOTH の商品ページ。"
+    },
+    "joa-booth-bs03": {
+      "to": "https://d-studio.booth.pm/items/8828447",
+      "kit": "joa",
+      "store": "booth",
+      "video": "bs03",
+      "sponsored": false,
+      "note": "JOA V2 温泉・旅館・路地 Unity版。Bluesky 3本目。飛び先は BOOTH の商品ページ。"
+    },
+    "apt1k-booth-md01": {
+      "to": "https://d-studio.booth.pm/items/8796708",
+      "kit": "apt1k",
+      "store": "booth",
+      "video": "md01",
+      "sponsored": false,
+      "note": "Japanese Compact Apartment(1K)。Medium の英語記事(12/5 の案)。飛び先は BOOTH の商品ページ。"
     }
   }
 }
