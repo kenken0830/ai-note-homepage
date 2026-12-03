@@ -21,6 +21,7 @@ const ROUTE_CONFIG: Record<
   "/guides": { priority: 0.7, changeFrequency: "monthly" },
   "/tools/elevenlabs": { priority: 0.5, changeFrequency: "monthly" },
   "/tools/statistics-formula": { priority: 0.5, changeFrequency: "monthly" },
+  "/tools/payment-check": { priority: 0.5, changeFrequency: "monthly" },
   "/prompts": { priority: 0.7, changeFrequency: "monthly" },
   "/workflows": { priority: 0.7, changeFrequency: "monthly" },
   "/updates": { priority: 0.6, changeFrequency: "weekly" },
