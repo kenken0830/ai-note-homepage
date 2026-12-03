@@ -19,6 +19,7 @@ const ROUTE_CONFIG: Record<
   "/free": { priority: 0.8, changeFrequency: "monthly" },
   "/library": { priority: 0.8, changeFrequency: "weekly" },
   "/guides": { priority: 0.7, changeFrequency: "monthly" },
+  "/tools/elevenlabs": { priority: 0.5, changeFrequency: "monthly" },
   "/prompts": { priority: 0.7, changeFrequency: "monthly" },
   "/workflows": { priority: 0.7, changeFrequency: "monthly" },
   "/updates": { priority: 0.6, changeFrequency: "weekly" },
