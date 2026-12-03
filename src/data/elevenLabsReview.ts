@@ -1,7 +1,4 @@
 export const elevenLabsReview = {
-  officialUrl: "https://elevenlabs.io/",
-  pricingUrl: "https://elevenlabs.io/pricing",
-  commercialUseUrl: "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
   checkedDate: "2026年12月3日",
   plans: {
     free: { name: "Free", monthlyPrice: 0, monthlyCharacters: 10_000, commercialUse: "不可" },

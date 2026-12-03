@@ -49,6 +49,27 @@
       "store": "fab",
       "video": "sn03",
       "note": "Substack Notes 3本目(12/2)。飛び先は Fab の JSK のページ。"
+    },
+    "elevenlabs-official-top": {
+      "to": "https://elevenlabs.io/",
+      "kit": "elevenlabs",
+      "store": "official",
+      "video": "top",
+      "note": "ホームページの ElevenLabs のページの「公式サイト」。広告ではない普通のリンク(H1600)。"
+    },
+    "elevenlabs-official-pricing": {
+      "to": "https://elevenlabs.io/pricing",
+      "kit": "elevenlabs",
+      "store": "official",
+      "video": "pricing",
+      "note": "ホームページの ElevenLabs のページの「公式の料金表」。広告ではない普通のリンク(H1600)。"
+    },
+    "elevenlabs-official-terms": {
+      "to": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "kit": "elevenlabs",
+      "store": "official",
+      "video": "terms",
+      "note": "ホームページの ElevenLabs のページの「公式の商用利用条件」。広告ではない普通のリンク(H1600)。"
     }
   }
 }

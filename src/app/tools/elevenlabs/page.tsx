@@ -2,11 +2,19 @@ import type { Metadata } from "next";
 import { ExternalLink } from "@/components/ExternalLink";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
 
-const { officialUrl, pricingUrl, commercialUseUrl, checkedDate, plans, sample, exampleVideo } =
-  elevenLabsReview;
+const { checkedDate, plans, sample, exampleVideo } = elevenLabsReview;
 const { starter, creator, pro } = plans;
 const number = new Intl.NumberFormat("ja-JP");
 const linkClass = "font-semibold text-teal-800 underline underline-offset-4";
+
+// /go counts the click before it opens the official page.
+function CountedLink({ code, children }: { code: string; children: string }) {
+  return (
+    <a href={`/go/${code}`} target="_blank" rel="noopener noreferrer nofollow" className={linkClass}>
+      {children}
+    </a>
+  );
+}
 
 function videosPerMonth(monthlyCharacters: number, charactersPerVideo = sample.averageCharacters) {
   return Math.floor(monthlyCharacters / charactersPerVideo);
@@ -77,9 +85,9 @@ export default function ElevenLabsReviewPage() {
         </p>
         <p>値段は変わることがあるので、契約前に公式ページで確かめてください。</p>
         <p className="text-sm">
-          <ExternalLink href={pricingUrl} className={linkClass} medium="tool_review">公式の料金表</ExternalLink>
+          <CountedLink code="elevenlabs-official-pricing">公式の料金表</CountedLink>
           <span aria-hidden="true"> ／ </span>
-          <ExternalLink href={commercialUseUrl} className={linkClass} medium="tool_review">公式の商用利用条件</ExternalLink>
+          <CountedLink code="elevenlabs-official-terms">公式の商用利用条件</CountedLink>
           （{checkedDate}に確認）
         </p>
       </section>
@@ -139,7 +147,7 @@ export default function ElevenLabsReviewPage() {
       </section>
 
       <p className="border-t border-stone-200 pt-5">
-        <ExternalLink href={officialUrl} className={linkClass} medium="tool_review">ElevenLabs 公式サイト</ExternalLink>
+        <CountedLink code="elevenlabs-official-top">ElevenLabs 公式サイト</CountedLink>
       </p>
     </main>
   );

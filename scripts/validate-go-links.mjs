@@ -5,8 +5,8 @@ import path from "node:path";
 
 const file = path.join(process.cwd(), "src/data/goLinks.json");
 const table = JSON.parse(fs.readFileSync(file, "utf8"));
-const codePattern = /^[a-z0-9]+-(booth|unity|fab)-[a-z0-9]+$/;
-const storeHosts = [/^([a-z0-9-]+\.)?booth\.pm$/, /^assetstore\.unity\.com$/, /^(www\.)?fab\.com$/];
+const codePattern = /^[a-z0-9]+-(booth|unity|fab|official)-[a-z0-9]+$/;
+const storeHosts = [/^([a-z0-9-]+\.)?booth\.pm$/, /^assetstore\.unity\.com$/, /^(www\.)?fab\.com$/, /^elevenlabs\.io$/];
 const problems = [];
 
 function allowedDestination(to) {
@@ -24,13 +24,13 @@ const entries = Object.entries(table.links ?? {});
 if (entries.length === 0) problems.push("links is empty");
 
 for (const [code, link] of entries) {
-  if (!codePattern.test(code)) problems.push(`${code}: code must be <kit>-<booth|unity|fab>-<video>`);
+  if (!codePattern.test(code)) problems.push(`${code}: code must be <kit>-<booth|unity|fab|official>-<video>`);
   const [kit, store, video] = code.split("-");
   if (link.kit !== kit || link.store !== store || link.video !== video) {
     problems.push(`${code}: kit/store/video fields do not match the code`);
   }
   if (!allowedDestination(link.to)) {
-    problems.push(`${code}: destination must be a site path or an https BOOTH / Unity Asset Store / Fab URL`);
+    problems.push(`${code}: destination must be a site path or an https BOOTH / Unity Asset Store / Fab / ElevenLabs URL`);
   }
 }
 
