@@ -21,6 +21,7 @@ const title = titleParts.join("");
 export const metadata: Metadata = {
   title,
   description: `5分ほどの英語の解説動画を、ElevenLabsで月に何本作れるか。公開した${sample.videoCount}本の台本の字数から、プラン別の料金と本数の目安を紹介します。`,
+  alternates: { canonical: "/tools/elevenlabs" },
 };
 
 export default function ElevenLabsReviewPage() {
