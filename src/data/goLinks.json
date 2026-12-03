@@ -126,6 +126,27 @@
       "video": "md01",
       "sponsored": false,
       "note": "Japanese Compact Apartment(1K)。Medium の英語記事(12/5 の案)。飛び先は BOOTH の商品ページ。"
+    },
+    "statf-official-nt01": {
+      "to": "/tools/statistics-formula",
+      "kit": "statf",
+      "store": "official",
+      "video": "nt01",
+      "note": "note の無料記事『統計の式選び｜割合と加重平均を計算する2問』から。"
+    },
+    "statf-official-nt02": {
+      "to": "/tools/statistics-formula",
+      "kit": "statf",
+      "store": "official",
+      "video": "nt02",
+      "note": "note の無料記事『統計の式選び｜5人の待ち時間』(Python)から。"
+    },
+    "paychk-official-nt01": {
+      "to": "/tools/payment-check",
+      "kit": "paychk",
+      "store": "official",
+      "video": "nt01",
+      "note": "note の無料記事『入金欄の空白と0円を分ける』(2027-01-14)から。"
     }
   }
 }
