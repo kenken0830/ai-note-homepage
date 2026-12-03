@@ -55,6 +55,9 @@ export default function GuidesPage() {
                 </ul>
               </article>
             ))}
+            <CtaButton href="/tools/elevenlabs" variant="secondary" className="justify-self-start">
+              ElevenLabsの料金と作れる本数
+            </CtaButton>
           </div>
         </div>
       </Section>

@@ -203,7 +203,7 @@ export default function Home() {
               入力、出力、誤り、修正量、向く場面を記録し、証拠と人の確認が揃うまでツールレビューや広告リンクは公開しません。
             </p>
             <p className="mt-5 rounded-[8px] bg-white px-4 py-3 text-sm font-bold text-stone-600">
-              現在、公開中のツールレビューとアフィリエイトリンクはありません。
+              公開中のツールレビューは ElevenLabs の1本です。
             </p>
           </div>
           <div>
