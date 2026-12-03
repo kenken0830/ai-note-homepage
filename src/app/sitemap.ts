@@ -20,6 +20,7 @@ const ROUTE_CONFIG: Record<
   "/library": { priority: 0.8, changeFrequency: "weekly" },
   "/guides": { priority: 0.7, changeFrequency: "monthly" },
   "/tools/elevenlabs": { priority: 0.5, changeFrequency: "monthly" },
+  "/tools/meshy": { priority: 0.5, changeFrequency: "monthly" },
   "/tools/statistics-formula": { priority: 0.5, changeFrequency: "monthly" },
   "/tools/payment-check": { priority: 0.5, changeFrequency: "monthly" },
   "/prompts": { priority: 0.7, changeFrequency: "monthly" },
