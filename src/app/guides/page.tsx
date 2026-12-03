@@ -58,6 +58,12 @@ export default function GuidesPage() {
             <CtaButton href="/tools/elevenlabs" variant="secondary" className="justify-self-start">
               ElevenLabsの料金と作れる本数
             </CtaButton>
+            <CtaButton href="/tools/statistics-formula" variant="secondary" className="justify-self-start">
+              統計の式選び
+            </CtaButton>
+            <CtaButton href="/tools/payment-check" variant="secondary" className="justify-self-start">
+              入金チェック
+            </CtaButton>
           </div>
         </div>
       </Section>
