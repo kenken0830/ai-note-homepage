@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExternalLink } from "@/components/ExternalLink";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
 
 const { officialUrl, pricingUrl, commercialUseUrl, checkedDate, plans, sample, exampleVideo } =
@@ -76,9 +77,9 @@ export default function ElevenLabsReviewPage() {
         </p>
         <p>値段は変わることがあるので、契約前に公式ページで確かめてください。</p>
         <p className="text-sm">
-          <a href={pricingUrl} className={linkClass}>公式の料金表</a>
+          <ExternalLink href={pricingUrl} className={linkClass} medium="tool_review">公式の料金表</ExternalLink>
           <span aria-hidden="true"> ／ </span>
-          <a href={commercialUseUrl} className={linkClass}>公式の商用利用条件</a>
+          <ExternalLink href={commercialUseUrl} className={linkClass} medium="tool_review">公式の商用利用条件</ExternalLink>
           （{checkedDate}に確認）
         </p>
       </section>
@@ -116,7 +117,7 @@ export default function ElevenLabsReviewPage() {
       <section className="space-y-3" aria-labelledby="example-heading">
         <h2 id="example-heading" className="text-2xl font-semibold text-stone-950">実際に作った英語動画</h2>
         <p>
-          <a href={exampleVideo.url} className={linkClass}>{exampleVideo.title}</a>
+          <ExternalLink href={exampleVideo.url} className={linkClass} medium="tool_review">{exampleVideo.title}</ExternalLink>
           （{exampleVideo.duration}、台本{number.format(exampleVideo.characters)}字）
         </p>
       </section>
@@ -138,7 +139,7 @@ export default function ElevenLabsReviewPage() {
       </section>
 
       <p className="border-t border-stone-200 pt-5">
-        <a href={officialUrl} className={linkClass}>ElevenLabs 公式サイト</a>
+        <ExternalLink href={officialUrl} className={linkClass} medium="tool_review">ElevenLabs 公式サイト</ExternalLink>
       </p>
     </main>
   );
