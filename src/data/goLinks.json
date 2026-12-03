@@ -147,6 +147,13 @@
       "store": "official",
       "video": "nt01",
       "note": "note の無料記事『入金欄の空白と0円を分ける』(2027-01-14)から。"
+    },
+    "meshyg-official-nt01": {
+      "to": "/tools/meshy",
+      "kit": "meshyg",
+      "store": "official",
+      "video": "nt01",
+      "note": "note の無料記事『3D小物を作り始める前に「何ができたら合格か」を1行で書く』から。"
     }
   }
 }
