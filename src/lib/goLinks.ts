@@ -7,19 +7,20 @@ import goLinkTable from "@/data/goLinks.json";
 export type GoLink = {
   to: string;
   kit: string;
-  store: "booth" | "unity" | "fab";
+  store: "booth" | "unity" | "fab" | "official";
   video: string;
   note?: string;
 };
 
 const links = goLinkTable.links as Record<string, GoLink>;
 
-export const GO_CODE_PATTERN = /^[a-z0-9]+-(booth|unity|fab)-[a-z0-9]+$/;
+export const GO_CODE_PATTERN = /^[a-z0-9]+-(booth|unity|fab|official)-[a-z0-9]+$/;
 
 const allowedStoreHosts = [
   /^([a-z0-9-]+\.)?booth\.pm$/,
   /^assetstore\.unity\.com$/,
   /^(www\.)?fab\.com$/,
+  /^elevenlabs\.io$/,
 ];
 
 export function isAllowedGoDestination(to: string) {
