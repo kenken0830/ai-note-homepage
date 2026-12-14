@@ -54,7 +54,7 @@ jobs:
         run: |
           expected_sha="${INPUT_SHA:-${GITHUB_SHA}}"
           node scripts/verify-production-deployment.mjs \
-            --base-url=https://ai-compass-journal.com \
+            --base-url=https://www.ai-compass-journal.com \
             --expected-sha="$expected_sha" \
             --attempts=40 \
             --interval-ms=15000
