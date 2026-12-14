@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -145,12 +147,110 @@ requireCondition(
   "mismatch",
 );
 
-const builtPublicText = buildFiles
-  .filter((file) => /\.(?:html|rsc|body)$/.test(file))
-  .map((file) => fs.readFileSync(file, "utf8"))
-  .join("\n");
-for (const forbidden of [/px\.a8\.net/i, /s00000024524001/i, /rel="[^"]*sponsored/i]) {
-  requireCondition(!forbidden.test(builtPublicText), "BUILT_AFFILIATE_EXPOSURE", forbidden);
+// H1858 / H1859. Pin the decision independently of the editable article data.
+// Check server-rendered HTML as a DOM; Next also serializes the same link for hydration.
+const guide = "tools/elevenlabs";
+const disclosure = "当サイトはElevenLabsの独立したアフィリエイトです。紹介リンクから有料プランを契約すると、当サイトが紹介料を受け取ることがあります。";
+const notice = "広告　" + disclosure;
+const legalText = "現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事には紹介リンクがあり、記事冒頭とリンク直前に広告であることを表示しています。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。";
+const review = read("src/data/elevenLabsReview.ts");
+const approved = review.match(/referral:\s*\{\s*href:\s*"([^"]+)"/)?.[1] ?? "";
+const count = (text, part) => text.split(part).length - 1;
+function checkExposure(ok, detail) {
+  requireCondition(ok, "BUILT_AFFILIATE_EXPOSURE", detail);
+}
+checkExposure(
+  createHash("sha256").update(approved).digest("hex") === "039d51deeb9a2d3a84b14293922b71faf1a16febab37cc8ac0efcbf0df6d64b2",
+  "unapproved destination in source",
+);
+const host = new URL(approved).hostname;
+const pageSource = read("src/app/tools/elevenlabs/page.tsx");
+checkExposure(
+  count(publicSource.toLowerCase(), host) === 1 &&
+    count(publicSource.toLowerCase(), "sponsored") === 1 &&
+    count(pageSource, "sponsored") === 1 &&
+    count(pageSource, "elevenLabsReview.referral.href") === 1 &&
+    count(publicSource, "elevenLabsReview.referral.href") === 1 &&
+    count(pageSource, "elevenLabsReview.referral.disclosure") === 2 &&
+    count(publicSource, "elevenLabsReview.referral.disclosure") === 2 &&
+    count(publicSource, disclosure) === 1 && review.includes(disclosure) &&
+    read("src/app/legal/page.tsx").includes(legalText),
+  "article data, page or legal notice",
+);
+
+const builtApp = path.join(root, ".next", "server", "app");
+const pageHtml = guide + ".html";
+const approvedRel = "sponsored nofollow noopener noreferrer";
+const serializedLink = JSON.stringify({ href: approved, rel: approvedRel }).slice(1, -1);
+const payloads = new Set([
+  guide + ".rsc",
+  guide + ".segments/_full.segment.rsc",
+  guide + ".segments/" + guide + "/__PAGE__.segment.rsc",
+]);
+for (const file of buildFiles.filter((p) => /\.(?:html|rsc|body)$/.test(p))) {
+  const key = path.relative(builtApp, file).split(path.sep).join("/");
+  const text = fs.readFileSync(file, "utf8");
+  for (const forbidden of [/px\.a8\.net/i, /s00000024524001/i]) {
+    requireCondition(!forbidden.test(text), "BUILT_AFFILIATE_EXPOSURE", forbidden);
+  }
+  const copies = key === pageHtml ? 2 : payloads.has(key) ? 1 : 0;
+  checkExposure(
+    count(text.toLowerCase(), host) === copies &&
+      count(text, approved) === copies &&
+      count(text.toLowerCase(), "sponsored") === copies &&
+      count(text, disclosure) === copies * 2,
+    key,
+  );
+  if (copies) {
+    checkExposure(
+      count(text.replaceAll('\\"', '"'), serializedLink) === 1,
+      "serialized destination or attributes in " + key,
+    );
+  }
+}
+
+const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
+const document = parse(read(".next/server/app/" + pageHtml));
+const main = document.querySelector("main");
+const ad = main?.querySelector('aside[aria-label="紹介リンク"]');
+const intro = main?.querySelector("header > h1")?.nextElementSibling;
+const sponsor = ad?.querySelector("a");
+const lastNotice = sponsor?.previousElementSibling;
+const legal = parse(read(".next/server/app/legal.html"));
+checkExposure(
+  legal.querySelectorAll("p").filter((p) => p.textContent === legalText).length === 1,
+  "legal notice",
+);
+checkExposure(
+  ad && main.childNodes.at(-1) === ad &&
+    document.querySelectorAll('aside[aria-label="紹介リンク"]').length === 1 &&
+    ad.childNodes.length === 2 && sponsor && ad.childNodes[1] === sponsor &&
+    sponsor.getAttribute("href") === approved &&
+    sponsor.getAttribute("rel") === approvedRel &&
+    sponsor.getAttribute("aria-describedby") === "sponsor-info" &&
+    sponsor.textContent === "ElevenLabsを開く（紹介リンク）" &&
+    document.querySelectorAll("a").filter((a) => a.getAttribute("href") === approved).length === 1,
+  "one sponsored destination at end of guide",
+);
+const hidden = (node) => node.hasAttribute("hidden") ||
+  node.getAttribute("aria-hidden") === "true" ||
+  /(?:^|\s)(?:hidden|invisible|sr-only|opacity-0)(?:\s|$)/.test(node.getAttribute("class") ?? "") ||
+  /(?:display\s*:\s*none|visibility\s*:\s*hidden)/i.test(node.getAttribute("style") ?? "");
+checkExposure(
+  intro?.tagName === "P" && lastNotice?.tagName === "P" &&
+    lastNotice.id === "sponsor-info" &&
+    [intro, lastNotice].every((p) => p.textContent === notice) &&
+    ![main, intro.parentNode, intro, ad, lastNotice, sponsor].some(hidden) &&
+    document.querySelectorAll("p").filter((p) => p.textContent === notice).length === 2,
+  "disclosures after heading and before link",
+);
+for (const [code, label] of [["pricing", "公式の料金表"], ["terms", "公式の商用利用条件"], ["top", "ElevenLabs 公式サイト"]]) {
+  const links = main.querySelectorAll('a[href="/go/elevenlabs-official-' + code + '"]');
+  checkExposure(
+    links.length === 1 && links[0].textContent === label &&
+      (code !== "top" || links[0].parentNode === ad.previousElementSibling),
+    "counted official link " + code,
+  );
 }
 
 console.log(
@@ -160,7 +260,7 @@ console.log(
     plannedUseCaseCount: plannedCount,
     sitemapUseCaseCount: sitemapUseCases.size,
     canonicalOrigin,
-    liveAffiliateLinks: 0,
+    liveAffiliateLinks: 1,
     publicNottaReviews: 0,
   }),
 );
