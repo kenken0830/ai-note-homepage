@@ -46,6 +46,9 @@ export default function ElevenLabsReviewPage() {
             <span key={part} className="inline-block">{part}</span>
           ))}
         </h1>
+        <p className="border-l-4 border-teal-800 bg-teal-50 px-4 py-3 text-sm leading-6 text-stone-900">
+          <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
+        </p>
         <p className="text-base leading-8 sm:text-lg">
           5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。{sample.period}に公開した{sample.videoCount}本を測った目安です。
         </p>
@@ -149,6 +152,21 @@ export default function ElevenLabsReviewPage() {
       <p className="border-t border-stone-200 pt-5">
         <CountedLink code="elevenlabs-official-top">ElevenLabs 公式サイト</CountedLink>
       </p>
+
+      <aside aria-label="紹介リンク" className="space-y-3 rounded-xl border border-teal-800 bg-teal-50 p-5 text-stone-950">
+        <p id="sponsor-info" className="leading-7">
+          <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
+        </p>
+        <a
+          href={elevenLabsReview.referral.href}
+          rel="sponsored nofollow noopener noreferrer"
+          target="_blank"
+          aria-describedby="sponsor-info"
+          className="inline-block rounded-lg bg-teal-900 px-4 py-3 font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          ElevenLabsを開く（紹介リンク）
+        </a>
+      </aside>
     </main>
   );
 }

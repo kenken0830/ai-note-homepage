@@ -192,7 +192,7 @@ export default function LegalPage() {
       <PageHero
         eyebrow="Legal"
         title="正式化が必要な法務・広告・プライバシー方針。"
-        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
+        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事には紹介リンクがあり、記事冒頭とリンク直前に広告であることを表示しています。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">

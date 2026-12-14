@@ -1,4 +1,8 @@
 export const elevenLabsReview = {
+  referral: {
+    href: "https://try.elevenlabs.io/wxlai32ey5xl",
+    disclosure: "当サイトはElevenLabsの独立したアフィリエイトです。紹介リンクから有料プランを契約すると、当サイトが紹介料を受け取ることがあります。",
+  },
   checkedDate: "2026年12月3日",
   plans: {
     free: { name: "Free", monthlyPrice: 0, monthlyCharacters: 10_000, commercialUse: "不可" },
