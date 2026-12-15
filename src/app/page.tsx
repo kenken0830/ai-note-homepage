@@ -35,7 +35,7 @@ export default function Home() {
             <p className="editorial-hero-brand">タスミオAI</p>
             <h1><span>仕事で使うAIを、</span><br /><span>目的から探す。</span></h1>
             <p className="editorial-hero-description">
-              会議メモの整理から動画制作まで。10分野のツールと実践手順を紹介します。
+              会議メモの整理から動画制作まで。11分野のツールと実践手順を紹介します。
             </p>
             <div className="editorial-hero-actions">
               <EditorialLink href="/tools" className="editorial-button editorial-button-primary"

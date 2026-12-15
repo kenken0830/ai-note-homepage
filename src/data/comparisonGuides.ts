@@ -217,4 +217,20 @@ export const comparisonGuides: readonly ComparisonGuide[] = [
     },
     link: { href: "/ai-use-cases/make-learning-plan", label: { ja: "1週間の学習計画を作る", en: "Make a one-week learning plan (Japanese)" } },
   },
+  {
+    id: "automation",
+    title: { ja: "Factory OS・業務自動化", en: "Factory OS & automation" },
+    choices: {
+      ja: "受付から台帳転記、通知下書きまでを一つの業務として比較。分岐が多ければ実行履歴の読みやすさ、転記が多ければ連携先と処理件数を優先します。",
+      en: "Compare intake, logging and notification drafts as one job. Favor readable run histories for branching and connector support for repeated transfers.",
+    },
+    trial: {
+      ja: "テスト用台帳で転記直後に処理を中断し、同じ受付番号で再開。行を増やさず、未作成の下書きだけ補えるか確認します。",
+      en: "Stop after writing a test row, then resume with the same request ID. Recover the missing draft without adding another row.",
+    },
+    cost: {
+      ja: "仮に月100件、1件に対象アクション3回なら300アクション。実行数課金なら1件1実行で100実行。各社の単位で再処理分と保守時間を足します。",
+      en: "For 100 requests with three billable actions each, budget 300 actions or 100 runs at one run per request. Add retries and maintenance for each service.",
+    },
+  },
 ];
