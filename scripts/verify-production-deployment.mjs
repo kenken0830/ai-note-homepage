@@ -344,7 +344,46 @@ async function verifyOnce() {
   if (sitemapLocations.some((url) => !url.startsWith(`${canonicalOrigin}/`) && url !== canonicalOrigin)) {
     throw checkError("/sitemap.xml", "SITEMAP_CANONICAL_ORIGIN", canonicalOrigin, "mismatch_count>=1");
   }
-  for (const excludedPath of ["/en", "/newsletter", "/media", "/legal", "/experiments"]) {
+  const englishPages = ["/en", "/en/works", "/en/works/yorube"];
+  const englishLocations = sitemapLocations.filter((url) => url.startsWith(canonicalOrigin + "/en"));
+  if (englishLocations.length !== englishPages.length) {
+    throw checkError("/sitemap.xml", "SITEMAP_EN_COUNT", englishPages.length, englishLocations.length);
+  }
+  for (const route of englishPages) {
+    const url = canonicalOrigin + route;
+    if (!englishLocations.includes(url)) {
+      throw checkError("/sitemap.xml", "SITEMAP_EN_ROUTE", route, "missing");
+    }
+    const page = await requireStatus(route, 200, { redirect: "manual", checkId: "EN_HTTP" });
+    // The production runner has no npm install. Parse attributes independently of order and quoting.
+    const canonicalLinks = [];
+    let blockedByMeta = false;
+    const markup = page.text.replace(/<!--[\s\S]*?-->|<(script|style|title|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+    for (const tag of markup.matchAll(/<(link|meta)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+      const attrs = new Map();
+      for (const attr of tag[2].matchAll(/([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)) {
+        const key = attr[1].toLowerCase();
+        if (!attrs.has(key)) attrs.set(key, attr[2] ?? attr[3] ?? attr[4] ?? "");
+      }
+      if (tag[1].toLowerCase() === "link") {
+        if (attrs.get("rel")?.toLowerCase().split(/\s+/).includes("canonical")) {
+          canonicalLinks.push(attrs.get("href"));
+        }
+      } else if (/^(robots|googlebot)$/i.test(attrs.get("name")?.trim() ?? "") &&
+                 /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(attrs.get("content") ?? "")) {
+        blockedByMeta = true;
+      }
+    }
+    const validCanonical = canonicalLinks.length === 1 && canonicalLinks[0] === url;
+    if (!validCanonical) {
+      throw checkError(route, "EN_CANONICAL", url, "missing, duplicate or incorrect");
+    }
+    if (blockedByMeta ||
+        /\b(?:noindex|none)\b/i.test(page.response.headers.get("x-robots-tag") || "")) {
+      throw checkError(route, "EN_INDEXABLE", "indexable", "noindex");
+    }
+  }
+  for (const excludedPath of ["/newsletter", "/media", "/legal", "/experiments"]) {
     if (sitemapLocations.includes(`${canonicalOrigin}${excludedPath}`)) {
       throw checkError("/sitemap.xml", "SITEMAP_NONINDEX_ROUTE", "absent", excludedPath);
     }

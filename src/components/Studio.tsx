@@ -39,10 +39,14 @@ export function Studio({en=false,works=false}:{en?:boolean;works?:boolean}){
  <div><small>{say(j,e)}</small><h3>{say(jt,et)}</h3><p>{say(body,desc)}</p>
  <Link href={compare+"#"+field}>{say("制作ツールの条件を比較","Compare production tools")} →</Link></div>
  <Film id={id} title={say(jt,et)} en={en}/></article>)}
- {en?<VoiceLab en/>:<Link className="studioAction" href="/tools/elevenlabs">台本の長さから音声の使用量を見積もる →</Link>}</section>
+ {en && <VoiceLab en/>}
+ <p>{say("リンク先の記事には広告が含まれます。","Japanese guide · Contains an affiliate link.")}</p>
+ <Link className="studioAction" href="/tools/elevenlabs">{say("ElevenLabsで台本の使用量を試算する","Estimate ElevenLabs usage")} →</Link></section>
  <section id="tasks" className="studioSection"><small>04　/　HANDS ON</small><h2>{say("次は、自分で試す","Try it yourself")}</h2>
- <FactoryDemo en={en}/>{projects.map(([j,e,jt,et,url])=><a className="projectLine" key={url} href={url}><b>{say(j,e)}</b><span>{say(jt,et)} ↗</span></a>)}
- {en&&<MinutesLab en/>}
+ <FactoryDemo en={en}/>{projects.filter(item=>item[4]!=="/ai-use-cases/meeting-notes-to-minutes").map(([j,e,jt,et,url])=><a className="projectLine" key={url} href={url}><b>{say(j,e)}</b><span>{say(jt,et)} ↗</span></a>)}
+ <MinutesLab en={en}/>
+ <p>{say("リンク先の記事には広告が含まれます。","Japanese guide · Contains an affiliate link.")}</p>
+ <Link className="studioAction" href="/ai-use-cases/meeting-notes-to-minutes">{say("議事録の作り方とNottaの紹介を見る","Read the minutes guide and Notta overview")} →</Link>
  <div className="studioEnd"><Link className="studioAction" href={compare}>{say("11分野のツールと費用を比較","Compare costs across 11 fields")} →</Link>
  {!works&&<Link href={more}>{say("作品と販売先の一覧","Browse works and stores")} →</Link>}</div>
  </section></div>

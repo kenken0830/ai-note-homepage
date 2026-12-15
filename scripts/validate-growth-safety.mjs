@@ -74,7 +74,7 @@ requireCondition(
 
 const sitemapSource = read("src/app/sitemap.ts");
 requireCondition(sitemapSource.includes('"/about"'), "SITEMAP_ABOUT", "missing");
-for (const excluded of ["/en", "/newsletter", "/media", "/legal", "/experiments"]) {
+for (const excluded of ["/newsletter", "/media", "/legal", "/experiments"]) {
   requireCondition(
     !sitemapSource.includes(`"${excluded}":`),
     "SITEMAP_NOINDEX_ROUTE",
@@ -167,7 +167,38 @@ requireCondition(
   "SITEMAP_ABOUT",
   "built entry missing",
 );
-for (const excluded of ["/en", "/newsletter", "/media", "/legal", "/experiments"]) {
+const englishPages = ["/en", "/en/works", "/en/works/yorube"];
+const englishLocations = [...builtSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((match) => match[1]).filter((url) => url.startsWith(canonicalOrigin + "/en"));
+requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", "expected three English routes");
+for (const route of englishPages) {
+  const url = canonicalOrigin + route;
+  requireCondition(sitemapSource.includes('"' + route + '":') && englishLocations.includes(url), "SITEMAP_EN_ROUTE", route);
+  const html = read(".next/server/app" + route + ".html");
+  // The production runner has no npm install. Parse attributes independently of order and quoting.
+  const canonicalLinks = [];
+  let blockedByMeta = false;
+  const markup = html.replace(/<!--[\s\S]*?-->|<(script|style|title|textarea)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  for (const tag of markup.matchAll(/<(link|meta)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+    const attrs = new Map();
+    for (const attr of tag[2].matchAll(/([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)) {
+      const key = attr[1].toLowerCase();
+      if (!attrs.has(key)) attrs.set(key, attr[2] ?? attr[3] ?? attr[4] ?? "");
+    }
+    if (tag[1].toLowerCase() === "link") {
+      if (attrs.get("rel")?.toLowerCase().split(/\s+/).includes("canonical")) {
+        canonicalLinks.push(attrs.get("href"));
+      }
+    } else if (/^(robots|googlebot)$/i.test(attrs.get("name")?.trim() ?? "") &&
+               /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(attrs.get("content") ?? "")) {
+      blockedByMeta = true;
+    }
+  }
+  const validCanonical = canonicalLinks.length === 1 && canonicalLinks[0] === url;
+  requireCondition(validCanonical, "EN_CANONICAL", route);
+  requireCondition(!blockedByMeta, "EN_INDEXABLE", route);
+}
+for (const excluded of ["/newsletter", "/media", "/legal", "/experiments"]) {
   requireCondition(
     !builtSitemap.includes(`${canonicalOrigin}${excluded}`),
     "SITEMAP_NOINDEX_ROUTE",
