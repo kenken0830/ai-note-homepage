@@ -26,6 +26,8 @@ Prepare note/X drafts, UTM names, and posting checks. Human approval is required
 
 After approval and evidence: register exactly one human-approved destination, show clear PR disclosure, use `rel="sponsored noopener"`, record a controlled click event, merge/publish with human approval, submit the advertising page URL, and reconcile A8.net results.
 
+For the single U1 placement, follow the [U1 Notta placement requirements](AFFILIATE_OPERATING_POLICY.md#u1-notta-placement). Keep the original material 005 attributes and perform the approved offline checks before independent review. The public article URL may be submitted after production is verified.
+
 ## Phase G — Iteration
 
 Use 28-day Search Console and Analytics windows. Create a bounded change request, implement, review, and publish with human approval. Expand only themes with verified demand or conversion evidence.

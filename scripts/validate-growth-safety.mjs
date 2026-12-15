@@ -83,12 +83,46 @@ for (const excluded of ["/en", "/newsletter", "/media", "/legal", "/experiments"
 }
 
 const publicSourceFiles = walk(path.join(root, "src")).filter((file) =>
-  /\.(?:ts|tsx|js|jsx)$/.test(file),
+  /\.(?:ts|tsx|js|jsx|json|md|mdx|html|css)$/.test(file),
 );
-const publicSource = publicSourceFiles.map((file) => fs.readFileSync(file, "utf8")).join("\n");
+const publicSource = publicSourceFiles.filter((file) => /\.(?:ts|tsx|js|jsx)$/.test(file))
+  .map((file) => fs.readFileSync(file, "utf8")).join("\n");
+const nottaDataPath = "src/data/nottaAd.ts";
+const nottaPlacementPath = "src/app/ai-use-cases/[slug]/page.tsx";
+const nottaData = read(nottaDataPath).replaceAll("\r\n", "\n");
+const nottaPage = "ai-use-cases/meeting-notes-to-minutes";
+const nottaDisclosure = nottaData.match(/disclosure: "([^"]+)"/)?.[1] ?? "";
+const nottaCreative = nottaData.match(/html: `([^`]+)`/)?.[1] ?? "";
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+const affiliatePolicy = read("docs/contract/traffic-affiliate-growth-v1/AFFILIATE_OPERATING_POLICY.md");
+// Pin the reviewed placement independently of the editable data.
+requireCondition(
+  sha256(nottaData) === "e3370622f4c4002a7d00302fef6189154a060ab4ad613551272c71bf1e6e84d7" &&
+    sha256(nottaCreative) === "734a4cfc033b569ba2f352261e15fc1c1c9a775e3265e32af147266bf7c0852b" &&
+    sha256(nottaDisclosure) === "3bb3b51c839d0b6d0b6d591482f5472792f377d301e8f573df5ba19c41c3d005" &&
+    sha256(read(nottaPlacementPath).replaceAll("\r\n", "\n")) ===
+      "7b41c7514c8d79d548e1b2460f8ef36894fd39adafdc8b9c626803af22f7ce90" &&
+    affiliatePolicy.includes(`The approved placement applies only to \`/${nottaPage}\`.`) &&
+    affiliatePolicy.includes('material 005 HTML, including `rel="nofollow"`'),
+  "NOTTA_APPROVED_SOURCE",
+  "approved page, disclosure or creative changed",
+);
+const a8Material = /\b(?:[a-z0-9-]+\.)+a8\.net\b|\/\/a8\.net\b|\ba8mat\b|s00000024524001/i;
+const otherSources = publicSourceFiles
+  .filter((file) => file !== path.join(root, nottaDataPath))
+  .map((file) => fs.readFileSync(file, "utf8"))
+  .join("\n");
+const usesNottaDataOutsidePlacement = publicSourceFiles.some((file) =>
+  file !== path.join(root, nottaDataPath) && file !== path.join(root, nottaPlacementPath) &&
+  /\bnottaAd\b/.test(fs.readFileSync(file, "utf8")),
+);
+requireCondition(
+  !a8Material.test(otherSources) &&
+    !otherSources.includes(nottaDisclosure) && !usesNottaDataOutsidePlacement,
+  "PREAPPROVAL_AFFILIATE_EXPOSURE",
+  "Notta source outside the approved placement",
+);
 for (const forbidden of [
-  /px\.a8\.net/i,
-  /s00000024524001/i,
   /\/tools\/notta/i,
   /affiliate_click/i,
 ]) {
@@ -152,7 +186,9 @@ requireCondition(
 const guide = "tools/elevenlabs";
 const disclosure = "当サイトはElevenLabsの独立したアフィリエイトです。紹介リンクから有料プランを契約すると、当サイトが紹介料を受け取ることがあります。";
 const notice = "広告　" + disclosure;
-const legalText = "現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事には紹介リンクがあり、記事冒頭とリンク直前に広告であることを表示しています。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。";
+const legalText = "現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事と、Nottaを案内する議事録の記事では、記事冒頭とリンク直前に広告であることを表示しています。議事録の記事にはA8.netの広告リンクと計測画像があります。商品販売、新たな広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。";
+const legalA8Ja = "A8.netの広告計測: 議事録の記事を開くと、広告の計測画像を読み込むために閲覧者のブラウザがA8.netへ接続します。広告リンクを開いた場合もA8.netへ接続します。その際、IPアドレスなどの通信に伴う情報がA8.netに伝わります。";
+const legalA8En = "A8.net ad measurement: When you open the meeting-notes article, your browser contacts A8.net to load the ad measurement image. Opening the ad link also contacts A8.net. A8.net receives request information such as your IP address.";
 const review = read("src/data/elevenLabsReview.ts");
 const approved = review.match(/referral:\s*\{\s*href:\s*"([^"]+)"/)?.[1] ?? "";
 const count = (text, part) => text.split(part).length - 1;
@@ -174,7 +210,7 @@ checkExposure(
     count(pageSource, "elevenLabsReview.referral.disclosure") === 2 &&
     count(publicSource, "elevenLabsReview.referral.disclosure") === 2 &&
     count(publicSource, disclosure) === 1 && review.includes(disclosure) &&
-    read("src/app/legal/page.tsx").includes(legalText),
+    [legalText, legalA8Ja, legalA8En].every((text) => count(read("src/app/legal/page.tsx"), text) === 1),
   "article data, page or legal notice",
 );
 
@@ -187,11 +223,35 @@ const payloads = new Set([
   guide + ".segments/_full.segment.rsc",
   guide + ".segments/" + guide + "/__PAGE__.segment.rsc",
 ]);
+const nottaHtml = nottaPage + ".html";
+const nottaPayloads = new Set([
+  nottaPage + ".rsc",
+  nottaPage + ".segments/_full.segment.rsc",
+  nottaPage + ".segments/ai-use-cases/$d$slug/__PAGE__.segment.rsc",
+]);
+const nottaLink = nottaCreative.match(/href="([^"]+)"/)?.[1];
+const nottaPixel = nottaCreative.match(/src="([^"]+)"/)?.[1];
+checkExposure(nottaLink && nottaPixel, "missing approved Notta destinations");
+const foundNottaOutput = new Set();
+const serializedNottaCreative = JSON.stringify(nottaCreative);
 for (const file of buildFiles.filter((p) => /\.(?:html|rsc|body)$/.test(p))) {
   const key = path.relative(builtApp, file).split(path.sep).join("/");
   const text = fs.readFileSync(file, "utf8");
-  for (const forbidden of [/px\.a8\.net/i, /s00000024524001/i]) {
-    requireCondition(!forbidden.test(text), "BUILT_AFFILIATE_EXPOSURE", forbidden);
+  const nottaCopies = key === nottaHtml ? 2 : nottaPayloads.has(key) ? 1 : 0;
+  checkExposure(
+    count(text, nottaLink) === nottaCopies &&
+      count(text, nottaPixel) === nottaCopies &&
+      count(text, nottaDisclosure) === nottaCopies * 2 &&
+      !a8Material.test(text.replaceAll(nottaLink, "").replaceAll(nottaPixel, "")),
+    "Notta destinations or disclosure in " + key,
+  );
+  if (nottaCopies) {
+    const flight = key === nottaHtml
+      ? [...text.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)]
+        .map((match) => JSON.parse(match[1])).join("")
+      : text;
+    checkExposure(count(flight, serializedNottaCreative) === 1, "Notta creative changed in " + key);
+    foundNottaOutput.add(key);
   }
   const copies = key === pageHtml ? 2 : payloads.has(key) ? 1 : 0;
   checkExposure(
@@ -208,6 +268,7 @@ for (const file of buildFiles.filter((p) => /\.(?:html|rsc|body)$/.test(p))) {
     );
   }
 }
+checkExposure(foundNottaOutput.size === nottaPayloads.size + 1, "missing Notta build outputs");
 
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
 const document = parse(read(".next/server/app/" + pageHtml));
@@ -218,7 +279,10 @@ const sponsor = ad?.querySelector("a");
 const lastNotice = sponsor?.previousElementSibling;
 const legal = parse(read(".next/server/app/legal.html"));
 checkExposure(
-  legal.querySelectorAll("p").filter((p) => p.textContent === legalText).length === 1,
+  legal.querySelectorAll("p").filter((p) => p.textContent === legalText).length === 1 &&
+    [["ja", legalA8Ja], ["en", legalA8En]].every(([lang, text]) =>
+      legal.querySelectorAll(`article[lang="${lang}"] li`).filter((li) => li.textContent === text).length === 1,
+    ),
   "legal notice",
 );
 checkExposure(
@@ -232,7 +296,7 @@ checkExposure(
     document.querySelectorAll("a").filter((a) => a.getAttribute("href") === approved).length === 1,
   "one sponsored destination at end of guide",
 );
-const hidden = (node) => node.hasAttribute("hidden") ||
+const hidden = (node) => !node || node.hasAttribute("hidden") ||
   node.getAttribute("aria-hidden") === "true" ||
   /(?:^|\s)(?:hidden|invisible|sr-only|opacity-0)(?:\s|$)/.test(node.getAttribute("class") ?? "") ||
   /(?:display\s*:\s*none|visibility\s*:\s*hidden)/i.test(node.getAttribute("style") ?? "");
@@ -253,6 +317,32 @@ for (const [code, label] of [["pricing", "公式の料金表"], ["terms", "公�
   );
 }
 
+const renderedNotta = read(".next/server/app/" + nottaHtml);
+const nottaDocument = parse(renderedNotta);
+const nottaMain = nottaDocument.querySelector("main");
+const nottaIntro = nottaMain?.childNodes.find((node) => node.tagName);
+const nottaBoxes = nottaMain?.querySelectorAll('aside[aria-labelledby="notta-ad-heading"]');
+const nottaBox = nottaBoxes?.[0];
+const link = nottaBox?.querySelector("a");
+const pixel = nottaBox?.querySelector("img");
+const immediateNotice = link?.parentNode?.previousElementSibling;
+const isNottaNotice = (node) => node?.tagName === "P" &&
+  node.querySelector("strong")?.textContent === "広告" &&
+  node.textContent.replace(/^広告\s*/, "") === nottaDisclosure;
+checkExposure(
+  nottaBoxes?.length === 1 && nottaIntro?.tagName === "ASIDE" &&
+    isNottaNotice(nottaIntro.querySelector("p")) && isNottaNotice(immediateNotice) &&
+    nottaDocument.querySelectorAll("p").filter(isNottaNotice).length === 2 &&
+    ![nottaMain, nottaIntro, nottaIntro.querySelector("p"), nottaBox, immediateNotice, link].some(hidden) &&
+    link?.getAttribute("href") === nottaLink && link.getAttribute("rel") === "nofollow" &&
+    pixel?.getAttribute("src") === nottaPixel && pixel.getAttribute("width") === "1" &&
+    pixel.getAttribute("height") === "1" && pixel.getAttribute("alt") === "" &&
+    link.parentNode === pixel.parentNode &&
+    link.parentNode.childNodes.filter((node) => node.tagName).map((node) => node.tagName).join(",") === "A,IMG" &&
+    count(renderedNotta, nottaCreative) === 1,
+  "Notta creative and visible disclosures in the approved article",
+);
+
 console.log(
   JSON.stringify({
     finalStatus: "GROWTH_SAFETY_VALIDATED",
@@ -260,7 +350,8 @@ console.log(
     plannedUseCaseCount: plannedCount,
     sitemapUseCaseCount: sitemapUseCases.size,
     canonicalOrigin,
-    liveAffiliateLinks: 1,
+    liveAffiliateLinks: 2,
+    approvedNottaPlacements: 1,
     publicNottaReviews: 0,
   }),
 );
