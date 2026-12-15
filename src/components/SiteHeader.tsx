@@ -18,13 +18,13 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
     return (
       <li key={purpose}>
         <EditorialLink
-          href={purpose === "tools" ? tools : destination.href}
+          href={purpose === "tools" ? tools : english && purpose==="works" ? "/en/works" : destination.href}
           aria-current={pathname === destination.href || pathname.startsWith(destination.href + "/") ? "page" : undefined}
           purpose={purpose}
           placement="site_header"
           onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
         >
-          {destination[language]}
+          {destination[language]}{english && purpose!=="tools" && purpose!=="works" ? " (JA)" : ""}
         </EditorialLink>
       </li>
     );
@@ -48,7 +48,7 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
             {english ? "日本語" : "English"}
           </EditorialLink>
           <EditorialLink href="/free" purpose="free" placement="site_header" className="editorial-compact-button">
-            {editorialDestinations.free[language]}
+            {english?"Kit (JA)":editorialDestinations.free.ja}
           </EditorialLink>
         </div>
         <details key={pathname + language} className="editorial-mobile-nav">
@@ -62,7 +62,7 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
               <li className="editorial-menu-free">
                 <EditorialLink href="/free" purpose="free" placement="site_header"
                   onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}>
-                  {editorialDestinations.free[language]}
+                  {english?"Kit (JA)":editorialDestinations.free.ja}
                 </EditorialLink>
               </li>
             </ul>

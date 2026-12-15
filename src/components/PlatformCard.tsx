@@ -28,7 +28,7 @@ export function PlatformCard({ platform }: PlatformCardProps) {
       </div>
       <div className="flex flex-wrap gap-3 text-sm font-bold">
         <Link href={platform.homepagePath} className="text-teal-700 hover:text-teal-900">
-          本店内で見る
+          関連ページを開く
         </Link>
         <ExternalLink
           href={platform.url}

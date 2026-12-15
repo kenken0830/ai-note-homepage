@@ -1,5 +1,7 @@
 "use client";
 
+import {studioAction} from "@/components/StudioEvent";
+import lessons from "@/data/lessons.json";
 import { useState } from "react";
 import { comparisonGuides, type GuideLanguage } from "@/data/comparisonGuides";
 import { fields } from "@/data/comparisonLibrary";
@@ -60,6 +62,7 @@ export function Matrix({id,language}: Props & {id: string}) {
   const per = ja ? unit+"あたり" : "Per "+unit;
   const headings = ja ? ["候補・公式資料","向いている作業","料金・利用枠","見落としやすい点"] : ["Official source","Best suited to","Pricing basis","Check before choosing"];
   function download() {
+    studioAction("compare_export",id,!ja);
     const csv = [[...headings,ja?"課題":"Task",ja?"通貨":"Currency",...labels,per,"URL"],
       ...field.candidates.map((c,i)=>[c.name,...c[language],exercise,currency,...rows[i],unitCost(rows[i]),c.url])]
       .map(row=>row.map(v=>'"'+v.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(",")).join("\r\n");
@@ -70,6 +73,11 @@ export function Matrix({id,language}: Props & {id: string}) {
     setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   }
   return <div className="my-5">
+    <details className="my-5 border-y border-slate-300 py-4">
+      <summary className="cursor-pointer font-bold text-teal-800">{ja?"試料を使って、契約前に試す":"Try a sample before subscribing"}</summary>
+      <dl>{(lessons as Record<string,Record<string,string[]>>)[id][language].map((text,n)=><div className="mt-4" key={n}><dt className="font-semibold">{(ja?["何が変わる？","練習用の試料","試す手順","失敗しやすい場面","支払う前の確認","よくある質問"]:["Expected change","Sample","Steps","When to skip it","Before paying","FAQ"])[n]}</dt><dd className={n===1?"whitespace-pre-wrap bg-slate-100 p-3":"whitespace-pre-line leading-7"}>{text}</dd></div>)}</dl>
+      <a className={link+" mt-4 inline-flex py-3"} href={((ja?"":"/en")+"/works")+(({voice:"#voice-demo",video:"#screen",music:"#sound","3d":"/yorube",automation:"#tasks"} as Record<string,string>)[id]??"#tasks")}>{ja?"制作例を確かめる":"Explore studio examples"} →</a>
+    </details>
     <div className="overflow-hidden rounded-lg border border-slate-300 bg-white">
       <div aria-hidden className="hidden bg-[#153660] px-4 py-3 text-sm font-semibold text-white md:grid md:grid-cols-[1fr_1.2fr_1fr_1.7fr] md:gap-4">{headings.map(h=><span key={h}>{h}</span>)}</div>
       {field.candidates.map(c=><div key={c.name} className="grid gap-2 border-b border-slate-200 p-4 last:border-0 even:bg-slate-50 md:grid-cols-[1fr_1.2fr_1fr_1.7fr] md:gap-4">
@@ -88,6 +96,7 @@ export function Matrix({id,language}: Props & {id: string}) {
           {labels.map((label,j)=><label className="text-sm" key={label}>{label}
             <input className={input} type="number" min={0} step={j===3?1:"any"} value={rows[i][j]} onChange={e=>{
               const value=e.target.value;
+              studioAction("compare_edit",id,!ja);
               setRows(prev=>prev.map((r,k)=>k!==i?r:r.map((v,l)=>l===j?value:v)));
             }}/>
           </label>)}

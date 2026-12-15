@@ -27,13 +27,13 @@ export default function ProductsPage() {
         primaryCta={{ label: "無料キットから始める", href: "/free", trackingId: "products_hero_free", eventName: "free_kit_click" }}
         secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases", trackingId: "products_hero_cases" }}
       />
-      <RelatedDestinations destinations={["tools", "works", "consulting"]} placement="products_related" />
+      <RelatedDestinations destinations={["tools", "works", "cases"]} placement="products_related" />
       {featuredStoreProduct ? (
         <Section className="editorial-section">
           <div className="editorial-section-heading">
             <div>
               <h2>{featuredStoreProduct.title}</h2>
-              <p>{featuredStoreProduct.description}</p>
+              <p>FBX 291本で、床や棚、商品小物を組み合わせるコンビニ内装キット。完成シーンや当たり判定は付属しません。</p><a className="text-teal-800 underline" href="/works/yorube">配置を試して収録範囲を確認する →</a>
             </div>
             <CtaButton href={featuredStoreProduct.href} purpose="product_purchase"
               trackingId={"product_" + featuredStoreProduct.id}>

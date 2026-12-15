@@ -1,0 +1,65 @@
+.studio{color:#101d33;line-height:1.88;overflow-wrap:anywhere;font-size:1rem}
+.studio p,.tryLab p{margin:1em 0;max-width:63ch;text-wrap:pretty}
+.studio h1,.studio h2,.studio h3,.tryLab h2{font-weight:700;letter-spacing:-.035em;line-height:1.35;text-wrap:balance}
+.studio h2,.tryLab h2{font-size:clamp(1.5rem,3vw,2.4rem)}
+.studio h3{font-size:clamp(1.3rem,2.3vw,2rem)}
+.studio h1{font-size:clamp(2.5rem,6vw,6rem)}
+.studio small,.stageText p:first-child{font:600 .8rem/1.6 system-ui;letter-spacing:.12em;display:block;margin:0 0 1rem}
+.studio a:not(.studioAction),.film a{color:#184bb3;text-decoration:underline;text-underline-offset:.3em;font-weight:600}
+.stage{min-height:clamp(480px,44vw,730px);display:grid;align-items:center;position:relative;background:#16151e;color:#fff;isolation:isolate;overflow:hidden}
+.stage img{position:absolute;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 28%);z-index:-1}
+.stageText{width:min(88%,1180px);margin:auto;padding:4rem 0}
+.stageText h1{font-size:clamp(3.1rem,6.6vw,7.4rem);line-height:1.1;letter-spacing:-.065em}
+.stageText h2{font-size:clamp(1rem,1.55vw,1.5rem);margin:1.8rem 0 .5rem;max-width:34vw}
+.stageText p{color:#dfdbef;margin:.4rem 0 2rem}
+.studioAction,.planBar button,.tryLab button{color:white;background:#1747ae;display:inline-flex;justify-content:center;align-items:center;border-radius:6px;min-height:48px;padding:.75rem 1.25rem;font-weight:650;cursor:pointer;line-height:1.5}
+.stage .studioAction,.planBar button{background:white;color:#151b31}
+.studioAction:hover,.tryLab button:hover,.planBar button:hover{background:#d4e6ff;color:#101d33}
+.studioNav,.studioPair,.studioSection,.tryLab{width:min(88%,1120px);margin:auto}
+.studioNav,.studioEnd,.planBar{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2rem;padding:1.5rem 0;justify-content:space-between}
+.studioNav a,.projectLine,.film a{min-height:44px;display:flex;align-items:center}
+.studioPair,.studioSection{padding:clamp(2rem,5vw,5rem) 0;border-top:1px solid #ccd3df}
+.studioPair{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
+.studioPair>*{min-width:0}
+.studioPair details{background:#f2f4fa;padding:1rem}
+.studioPair summary{font-weight:bold;cursor:pointer;padding:.9rem}
+.studio .studioSection .studioPair,.studio .tryLab{width:100%;margin-top:2rem}
+.studioSection ol{list-style:decimal;margin:1.2rem 0 1.2rem 1.5rem}
+.studioSection li{margin:.8em 0}
+.projectLine{padding:1.3rem 0;border-bottom:1px solid #ccd3df;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.projectLine b{color:#142138}
+.tryLab{background:#edf4ff;color:#152340;border-left:4px solid #204ba7;padding:clamp(1rem,4vw,2rem);max-width:52rem;margin:2rem auto}
+.tryLab label{display:block;margin-top:1rem;font-weight:bold}
+.tryLab input,.planBar input{display:block;width:100%;height:44px;accent-color:#2157c5}
+.tryLab output{font-size:1.7rem;font-weight:700}
+.film iframe,.film button{width:100%;aspect-ratio:16/9;border:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:#101a33;color:white;cursor:pointer}
+.film button span{font-size:2rem;color:#c5d9ff}
+.film button small{margin:.5rem 1rem;letter-spacing:normal}
+.planLab{background:#141a2c;color:white;padding:1.2rem;overflow:hidden}
+.planViewport{height:clamp(255px,25vw,350px);display:grid;place-items:center;perspective:1000px}
+.shopFloor{width:min(76%,282px);aspect-ratio:1;position:relative;transform-style:preserve-3d;background:repeating-linear-gradient(90deg,#91bbcc54 0 1px,transparent 1px 10%),repeating-linear-gradient(#91bbcc54 0 1px,#29415a 1px 10%);border:2px solid #87c4e2}
+.shopBlock,.shopBlock>*{position:absolute;transform-style:preserve-3d;display:block}
+.shopBlock i{background:#7191af;bottom:0;width:100%;transform-origin:bottom}
+.shopBlock b{background:#577e96;height:100%;left:0;transform-origin:left}
+.shopBlock b+b{transform-origin:right}
+.shopBlock span{background:#b9ddf2;inset:0}
+.kind6 i,.kind5 i{background:#b58759}
+.kind6 b,.kind5 b{background:repeating-linear-gradient(#e0ac7b 0 8px,#b38b74 8px 10px)}
+.kind6 span,.kind5 span{background:#ffdaa0}
+.planBar{padding:0;gap:.6rem}
+.planBar label{flex:1 1 150px}
+.planBar input{accent-color:#b9e1ff}
+.planLab p{font-size:.88rem;color:#e0e8ff}
+@media(prefers-reduced-motion:no-preference){.shopFloor{transition:transform .12s ease-out}.studioAction{transition:background .18s}}
+@media(max-width:760px){
+ .studioPair{grid-template-columns:1fr;gap:1.5rem}
+ .stage{display:flex;flex-direction:column;min-height:0}
+ .stageText{padding:1.6rem 0 2rem}
+ .stageText h2{max-width:100%;margin-top:.9rem}
+ .stageText p{margin-bottom:1.2rem;font-size:.92rem}
+ .stage img{position:static;width:100%;height:min(62vw,38svh);object-position:50% 35%;mask-image:linear-gradient(to top,transparent,#000 14%)}
+ .studioNav{gap:.3rem 1.2rem;justify-content:flex-start;font-size:.92rem}
+ .studioPair .tryLab{width:100%}
+ .projectLine{display:grid;gap:.35rem}
+}
+@media(min-width:761px) and (max-width:1050px){.stage img{width:60%}.stageText h2{max-width:37vw}.stageText p{max-width:33vw}}

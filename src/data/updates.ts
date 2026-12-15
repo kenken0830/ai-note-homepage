@@ -274,7 +274,7 @@ const publishedUseCaseHrefs = new Set(
 );
 
 const internalUpdatePattern =
-  /Codex|Skills|PR\s*#?\d+|automationRate|Phase\s*\d|自動改善PR|実装しました/i;
+  /HP化|自動投稿プロジェクト|Backlog|スラッグ|handoff|ContentAsset|準備中|未接続|Codex|Skills|PR\s*#?\d+|automationRate|Phase\s*\d|自動改善PR|実装しました/i;
 
 export const publicUpdates = updates.filter((item) => {
   if (

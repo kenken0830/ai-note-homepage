@@ -1,3 +1,4 @@
+import {VoiceLab,Film} from "@/components/StudioLab";
 import { ReferralClickTracker } from "@/components/ReferralClickTracker";
 import type { Metadata } from "next";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -54,6 +55,7 @@ export default function ElevenLabsReviewPage() {
           5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。{sample.period}に公開した{sample.videoCount}本を測った目安です。
         </p>
       </header>
+ <Film id="QCksGOy2TxY" title={exampleVideo.title}/><VoiceLab/>
 
       <section className="space-y-3" aria-labelledby="plans-heading">
         <h2 id="plans-heading" className="text-2xl font-semibold text-stone-950">プラン別の料金と作れる本数</h2>

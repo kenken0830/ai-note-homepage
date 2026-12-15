@@ -1,0 +1,200 @@
+{
+  "voice": {
+    "ja": [
+      "聞きやすそうな声を選んでも、時刻・場所・数量が一つでも伝わらなければ案内は使えません。同じ台本を聞いた5人について、3項目をすべて書けた人数と、台本1本を採用するまでの読み直し回数を記録します。",
+      "台本：午後3時に、B棚へ12個運んでください。\n回答欄：時刻［　］　棚［　］　個数［　］\n採点用：午後3時／B棚／12個",
+      "1. 同じ文を手元で2通り録音し、再生音量をそろえます。\n2. 台本を見せず、同じ5人に再生順を入れ替えて聞いてもらい、3項目を記入してもらいます。\n3. 全問正解の人数と聞き違いのあった語を記録し、その語の言い方だけ変えて再確認します。 語句と採点キーは固定し、発音や間だけを変えます。",
+      "再生音量や台本も変えると、何が聞き取りやすさに効いたか分かりません。本人の許諾がない声の再現や、公開条件を確認できない音声にはこの方法を使っても公開できません。",
+      "手元の録音と回答欄で無料の基準を作れます。有料音声を選ぶのは、公開・商用条件と対象の声を確かめ、文字・トークン・クレジットなどの課金単位で読み直しを含む費用を測り、自分の録音より明確な利点が出たときです。",
+      "Q. 語尾だけ聞きづらい場合も台本全体を録り直しますか？\nA. まず該当する文だけ差し替え、前後の音量と間をそろえて、聞き取り結果と追加の手間を確かめます。"
+    ],
+    "en": [
+      "A voice can sound pleasant and still lose a time, location or quantity. Track how many of five listeners get all three details right and how many retakes it takes to accept one script.",
+      "Script: Move 12 units to shelf B at 3 p.m.\nAnswer sheet: Time [ ]  Shelf [ ]  Quantity [ ]\nAnswer key: 3 p.m. / B / 12 units",
+      "1. Record the same line two ways with the equipment you already have, then match playback levels.\n2. Ask the same five listeners to fill in the three fields without seeing the script. Vary the order in which they hear the takes.\n3. Count fully correct answers, note the words people missed, then adjust only pronunciation or pauses. Keep the script and answer key fixed for the retest.",
+      "Changing the script or playback level between takes makes the result hard to interpret. Get permission before imitating someone's voice, and verify publication rights before releasing a recording.",
+      "Build a free baseline with your own recordings and the answer sheet. Pay for a voice only after checking publication and commercial rights, measuring how retakes affect character, token or credit costs, and finding a clear benefit over your baseline.",
+      "Q: Should I redo the whole script if only one line ending is hard to hear?\nA: Replace that line first, match its level and pauses to the surrounding audio, then recheck intelligibility and extra editing effort."
+    ]
+  },
+  "video": {
+    "ja": [
+      "1回見ただけでは自然な店舗映像でも、ループの境目で看板が変わると公開素材に使いにくくなります。10秒の素材を3回つなぎ、2か所の継ぎ目で看板と商品の輪郭を確かめます。",
+      "看板の文字：青空商店 OPEN 10:00\n素材：自分で撮った10秒の店舗風映像、または自分で書いた看板の静止画を10秒置いた映像\n確認欄：10秒の継ぎ目［文字／輪郭］　20秒の継ぎ目［文字／輪郭］",
+      "1. 手元の編集ソフトで10秒の素材を同じ設定のまま3回並べます。\n2. 10秒と20秒の直前・直後を止めて、看板の文字と商品の輪郭を照らし合わせます。\n3. 動きが跳ねる箇所は開始と終了の構図を寄せ、書き出した動画でも同じ2か所を確認します。",
+      "看板の文字が別の語に変わる、商品が途切れる、背景と被写体の色が継ぎ目で跳ねる場合は、そのままループに向きません。商品名を正確に保つ必要がある場面では、文字を別のレイヤーに置ける編集を検討します。",
+      "手元の静止画と既存編集ソフトだけで構成と書き出しを試せます。生成枠や有料編集機能を選ぶのは、必要な長さ・形式・権利を満たし、採用した秒数あたりの試行回数と修正時間を比較できた後です。",
+      "Q. 継ぎ目にフェードをかければ合格ですか？\nA. フェード中も文字が読め、書き出し後の映像の両方の継ぎ目で商品が同じ形に見えることを確認します。"
+    ],
+    "en": [
+      "A shop shot may look fine once, yet become unusable when the sign changes at the loop point. Repeat one ten-second shot three times and check the sign and product edges at both cuts.",
+      "Sign text: BLUE SKY SHOP — OPEN 10:00\nSource: A ten-second shop-style clip you shot, or a ten-second hold on a sign you made\nCheck: 10-second cut [text / edges]  20-second cut [text / edges]",
+      "1. Place the same ten-second shot three times on one timeline without changing its settings.\n2. Pause on either side of the 10- and 20-second cuts. Compare the sign text and product edges.\n3. If movement jumps, bring the start and end framing closer together. Check both cuts again in the exported file.",
+      "A loop needs repair if words change, part of the product disappears, or the background shifts abruptly in color. If brand text must stay exact, try keeping it on a separate editing layer.",
+      "An owned still image and your existing editor are enough to test the sequence and export for free. Compare attempts and repair time per usable second before buying generation credits or editing features, and check duration, export format and rights.",
+      "Q: Does adding a crossfade make the loop pass?\nA: Check that the sign stays legible during the fade and that the product keeps its shape at both cuts in the exported file."
+    ]
+  },
+  "development": {
+    "ja": [
+      "在庫の空欄とゼロが同じ表示になると、未確認の商品まで在庫切れに見えます。入力・保存・再読込で三つの結果が保たれる修正だけを採用します。",
+      "[{\"input\":\"\",\"expected\":\"未入力\"},{\"input\":0,\"expected\":\"0個\"},{\"input\":1,\"expected\":\"1個\"}]",
+      "1. 作業用コピーに3入力の期待値を書き、修正前にどの項目が失敗するか数えます。\n2. 空欄をゼロへ変換する箇所を探し、表示や保存に関係する最小の範囲を修正します。\n3. 各値を保存してからページを再読込し、表示と保存値を照合します。最後に変更ファイルを確認します。",
+      "空欄を0に変換したり、0を偽として未入力に置き換えたりすると失敗します。既存データの空欄が何を意味するか曖昧な場合は、表示の修正と保存データの移行を分けて仕様を確かめます。",
+      "無償のエディターと既存テストで手作業の基準を取れます。AI補助を契約するなら、採用できた修正あたりの作業時間とレビュー後の手戻りを比べ、利用者数と利用枠に対して短縮効果があるかを判断します。",
+      "Q. 最初の表示が正しければ終わりですか？\nA. 保存形式が空欄を0へ変えていることがあるため、再読込後にも3件を照合します。"
+    ],
+    "en": [
+      "If blank inventory and zero stock look the same, unchecked items can appear sold out. Accept a fix only when all three states survive input, saving and reload.",
+      "[{\"input\":\"\",\"expected\":\"Not entered\"},{\"input\":0,\"expected\":\"0 units\"},{\"input\":1,\"expected\":\"1 unit\"}]",
+      "1. Write down the three expected results in a working copy and see which ones fail before the fix.\n2. Find where blank becomes zero and make the smallest change to the display or save logic.\n3. Save each value, reload and check both the label and the stored value, then review the files changed.",
+      "Coercing blank to zero or treating zero as missing breaks the exercise. If the meaning of blank in old data is unclear, establish the intended behavior before migrating stored values.",
+      "Set a manual baseline with a free editor and the existing tests. Consider paying for AI assistance if accepted fixes take less time after review and rework, and the savings justify the seats and usage allowance.",
+      "Q: Can I stop once the initial display is correct?\nA: Saving may still convert blank to zero. Reload and check all three cases again."
+    ]
+  },
+  "gpu": {
+    "ja": [
+      "GPUの時間単価が安くても、欠けたフレームや再実行、残したディスクで完成品が高くなることがあります。同じ24フレームを2回処理し、欠損のない完成セット単位で判断します。",
+      "処理条件：frame_0001〜frame_0024／同じ解像度・設定・入力\n記録：試行,入力転送,起動待ち,処理,出力回収,停止まで,計算資源の請求,保存・転送の請求,欠損番号\n試行1,,,,,,,,\n試行2,,,,,,,,",
+      "1. 手元の処理か既存の出力で、連番24点の見本と合格条件を固定します。\n2. 同じ入力と設定で2回分を記録し、起動から停止までを処理時間や転送と分けます。\n3. 1〜24番が重複なく開ける試行だけを数え、実測請求がある場合は失敗試行を含めた計算資源・保存・転送の費用も含めて完成セット数で割ります。 金額不明、または完成が0件なら単価は未確認とします。",
+      "1件欠けている、同じフレームが2回ある、出力を回収できない場合は完成数に入りません。機密素材を置けない環境、出力先へのアクセスや停止手順が確認できない環境ではクラウドで試しません。",
+      "既存の連番を書き出し一覧と突き合わせれば、クラウドを借りずに合格判定を試せます。有料GPUを選ぶのは、完全なセットあたりの総費用と納期を比較し、課金が止まる条件と残す保存領域を確認したときです。",
+      "Q. 2回目だけ速い結果を見積もりに使えますか？\nA. 初回起動と続けて処理する場合を分けて書き、実際の使い方に合う内訳で見積もります。"
+    ],
+    "en": [
+      "A low GPU hourly rate can still lead to expensive work if frames are missing, jobs must be rerun, or disks keep billing. Process the same 24 frames twice and compare the cost per complete set.",
+      "Job: frame_0001 through frame_0024 / same resolution, settings and input\nLog: run,input transfer,startup wait,processing,output retrieval,time to shutdown,compute charge,storage and transfer charges,missing frames\nRun 1,,,,,,,,\nRun 2,,,,,,,,",
+      "1. Use a local job or an existing export to establish a 24-frame reference and acceptance criteria.\n2. Log two runs with the same inputs and settings. Record startup, shutdown, processing and transfer separately.\n3. Count only runs with one readable file per frame from 1 to 24. If you have verified charges, divide the total including compute, storage and transfer for successful and failed runs by the number of complete sets. Leave unit cost unknown if any charge is missing or no set passes.",
+      "A missing or duplicate frame, or an output you cannot retrieve, makes the set incomplete. Skip the cloud trial if you cannot store confidential material there, access the output or verify shutdown.",
+      "Test the acceptance check for free against an existing sequence without renting a cloud GPU. Pay for GPU time once you can compare cost and delivery time per complete set and verify when billing ends and which storage remains.",
+      "Q: Can I base the estimate on the faster second run?\nA: Separate cold startup from repeat runs and estimate the mix your work actually needs."
+    ]
+  },
+  "3d": {
+    "ja": [
+      "椅子の形がよく見えても、別のシーンへ移すと大きさが合わず、脚が浮くことがあります。座面高45cmの椅子を読み込み、座面の差が1cm以内で全脚が床に接するかを見ます。",
+      "椅子の検査仕様：メートル単位／床 Z=0／座面上面 Z=0.45m／座面の幅0.40m・奥行0.40m／脚4本\n判定欄：座面高［　］m　床に接する脚［　］本　背面と材質［　］",
+      "1. 手元の3Dソフトで、箱を座面と4本の脚に見立てて検査仕様どおりの見本を作ります。\n2. 使う形式で書き出し、空のシーンへ読み込んで、座面高と脚の接地を測ります。\n3. 背面・材質・縮尺を確認し、直す箇所と手修正にかかった時間を記録します。",
+      "正面が良くても背面に穴がある、テクスチャが欠ける、1本だけ脚が浮く場合は用途に合いません。寸法公差や構造の保証が必要な部品は、見た目の比較だけで採用しません。",
+      "箱だけの見本で、無料で縮尺と接地を確かめられます。生成・既製素材に支払うのは、必要な形式やダウンロード条件、用途に合うライセンスを確認し、書き出しや修正も含む使える素材1点の費用を比べた後です。",
+      "Q. 読み込み後に椅子が100倍大きければ作り直しますか？\nA. まず書き出しと読み込みの単位を合わせ、空のシーンに再読込してから座面と脚を測り直します。"
+    ],
+    "en": [
+      "A chair can look right and still import at the wrong size or float above the floor. Import a chair with a 45 cm seat. Check whether the seat is within 1 cm of target and all four legs touch the floor.",
+      "Chair spec: metres / floor Z=0 / top of seat Z=0.45 m / seat 0.40 m wide and 0.40 m deep / four legs\nCheck: Seat height [ ] m  Legs touching floor [ ]  Back and materials [ ]",
+      "1. Use boxes for the seat and four legs in your 3D editor to make a reference from the spec.\n2. Export in the format you need and import into an empty scene. Measure the seat and check floor contact.\n3. Inspect the back, materials and scale. Log what needs fixing and how long manual repair takes.",
+      "A convincing front view can hide holes, missing textures or a floating leg. Use dimensional and structural verification for parts whose fit or strength needs to be guaranteed.",
+      "A box model lets you test units and floor contact for free. Pay for generated or ready-made assets once you have checked format, download conditions and licensing, then compared cost per usable asset including export and repair.",
+      "Q: If the imported chair is 100 times too large, should I rebuild it?\nA: Align export and import units first, then import into an empty scene and measure the seat and floor contact again."
+    ]
+  },
+  "hosting": {
+    "ja": [
+      "初年度の料金だけでは、更新後に作品サイトを維持できるか分かりません。月4回更新・月1万表示を24か月という試算条件で、運用月あたりの総額を出します。",
+      "試算条件：期間24か月／月4回公開／月10000表示\n費用記入欄（すべて同一通貨）：初期［　］、契約・更新合計［　］、ドメイン［　］、追加使用量［　］、バックアップ［　］\n実質月額＝費用記入欄の合計÷24",
+      "1. 静的な作品ページと動く検索の有無を決め、閲覧とプレビュー、デプロイを分けます。\n2. 検討プランごとに更新、ドメイン、転送、動的処理、バックアップの見積もりを書きます。プラン内の分は二重に足しません。\n3. 24か月分を合計して24で割り、上限を超えた月の動作と移行に必要なものも確認します。",
+      "ページ表示数だけでは画像の転送量やFunctionsの呼出数は出せません。商用利用やアクセス制御、復元手順が確認できないプランで公開判断をしません。",
+      "手元の静的プレビューと費用表で、公開せずに構成と予算を検討できます。独自ドメイン、商用利用、動的処理、バックアップなどの必要条件に合わせ、更新込みの月額を比較して払う機能を選びます。",
+      "Q. 2年目の更新料が未公表ならどう計算しますか？\nA. 未確認欄を残し、確定した費用の小計だけ出します。更新料を0円と見なして比較しません。"
+    ],
+    "en": [
+      "A low first-year price tells you little about ongoing portfolio costs. Estimate cost per operating month for a sample workload of four deploys and 10,000 views per month over 24 months.",
+      "Scenario: 24 months / 4 deploys per month / 10,000 views per month\nCosts in one currency: setup [ ], plan and renewals [ ], domain [ ], overages [ ], backups [ ]\nEffective monthly cost = sum of cost fields / 24",
+      "1. List static pages and any dynamic search. Separate public views, previews and deploys.\n2. For each plan, write down renewals, domain, transfer, dynamic requests and backups. Avoid counting items already included in the plan twice.\n3. Add the 24-month costs and divide by 24. Check what happens if you hit a limit and what you need to migrate.",
+      "Page views alone do not tell you image transfer volume or function invocations. Verify commercial use, access control and restoration before choosing a plan for a public site.",
+      "Use a local static preview and the cost worksheet for free without deploying. Pay for required features such as a custom domain, commercial use, dynamic requests or backups after comparing costs including renewals.",
+      "Q: What if the second-year renewal price is unavailable?\nA: Leave it unknown and report the subtotal you can confirm. A missing renewal price should not count as zero."
+    ]
+  },
+  "transcription": {
+    "ja": [
+      "文字起こしが自然でも、担当・締切・訂正後の数量が違うと議事録として使えません。架空の会議から決定事項1行を作り、人が聞き直して修正する時間まで記録します。",
+      "司会：担当は青木さん。金曜までに10個お願いします。\n司会：すみません、10個ではなく12個です。担当と期限は変わりません。\n出力：担当［　］／期限［　］／数量［　］\n採点用：青木／金曜／12個",
+      "1. 架空の台詞を自分で録るか、文字のまま手で議事録を作ります。\n2. 最終決定を担当・期限・数量の1行にして、録音または台詞の該当箇所と照合します。\n3. 録音を使った場合は待ち時間と修正時間を分け、書き出しにも訂正前の10個が決定事項として残っていないか確かめます。",
+      "古い数量が決定欄に残る、話者と担当を取り違える、金曜の具体的な日付を根拠なしで補うと失敗です。参加者の同意や録音の取扱条件がない会議は外部ツールへ渡しません。",
+      "架空の台詞と手作業で、決定欄の精度と修正時間の基準を取れます。有料化は月間の分数だけで決めず、1件あたりの上限、ファイル枠、修正後の書き出し、データ取扱条件まで確認します。",
+      "Q. 『金曜』をカレンダーの日付に変えてよいですか？\nA. 会議の日付や時差が分かるときだけ変えます。情報が足りなければ『金曜・日付未確認』とします。"
+    ],
+    "en": [
+      "A fluent transcript is still unsuitable for minutes if it gets the owner, deadline or corrected quantity wrong. Turn a mock meeting into one decision row and track the time someone spends checking and correcting it.",
+      "Chair: Alex owns this. Please deliver ten by Friday.\nChair: Correction: twelve, not ten. The owner and deadline stay the same.\nOutput: Owner [ ] / Due [ ] / Quantity [ ]\nAnswer key: Alex / Friday / 12",
+      "1. Record yourself reading the mock lines, or write the minutes directly from the text as a manual baseline.\n2. Put the final owner, due date and quantity in one row and compare it with the relevant part of the source.\n3. If you use the recording, log waiting time separately from correction time. Check that the export does not present ten as the final quantity.",
+      "The result fails if it keeps the old quantity, confuses the speaker with the owner or invents a date for Friday. Keep real meetings out of external tools until consent and data handling conditions are confirmed.",
+      "Use the mock text and manual notes to establish accuracy and correction effort for free. Before paying, check per-session limits, file quotas, export after correction and data handling as well as total monthly minutes.",
+      "Q: Can I turn 'Friday' into a calendar date?\nA: Do so only when the meeting date and time-zone context are clear. Otherwise record 'Friday, date unconfirmed'."
+    ]
+  },
+  "music": {
+    "ja": [
+      "音量を上げた音源が良く聞こえても、曲として歌が聴き取りやすくなったとは限りません。自分が扱えるサビ20秒を2機種で聴き、両方で歌が埋もれる秒を記録します。",
+      "比較票：音源A［元のミックス］／音源B［調整案］／同じサビ20秒\n機種1［　］　歌が埋もれる秒［　］　刺さる音［　］\n機種2［　］　歌が埋もれる秒［　］　刺さる音［　］\n両方で起きた箇所［　］",
+      "1. 元ファイルを残し、同じサビ20秒をA・Bとして用意して再生音量をそろえます。\n2. 2機種で順番を入れ替えて聴き、歌が埋もれる秒と歯擦音の気になる箇所を記録します。\n3. 両方で同じ箇所が気になるなら元のミックスに戻って見直し、最終ファイルでも隣の曲から続けて聴きます。",
+      "曲順で低音やボーカルが急に変わる場合は、単体の好みだけで決めません。参照曲を外部サービスへ渡したり公開したりする権利が不明な場合は、自作・許諾済み音源を使います。",
+      "既存の編集ソフトと手元の2機種で無料の聴き比べができます。有料マスタリングを選ぶときは、必要な書き出し形式、契約やダウンロード条件、完成曲あたりの修正工数を見て決めます。",
+      "Q. マスタリングだけで歌の埋もれは直せますか？\nA. 同じ秒で歌と伴奏が重なる場合は、元のミックスで歌や伴奏のバランスを先に調整して比べます。"
+    ],
+    "en": [
+      "A louder master may sound better without making the vocal clearer. Listen to the same 20-second chorus on two devices and log where vocals disappear on both.",
+      "Listening sheet: A [original mix] / B [adjusted version] / same 20-second chorus\nDevice 1 [ ]  Vocal masked at [ ]  Harsh sounds [ ]\nDevice 2 [ ]  Vocal masked at [ ]  Harsh sounds [ ]\nBoth devices [ ]",
+      "1. Keep the original file, prepare the same 20 seconds in A and B, and match perceived playback levels.\n2. Swap the order on the two devices and note timestamps for masked vocals or harsh sibilance.\n3. If the same spot fails on both, revisit the original mix. Listen to the final export in sequence with the neighboring track.",
+      "A track can sound good alone and still cause abrupt bass or vocal jumps in sequence. Use your own or licensed audio if you have not cleared a reference track for upload or publication.",
+      "Compare for free with your current editor and two playback devices. Pay for mastering when the export format and download terms suit your release and the time spent per finished track justifies it.",
+      "Q: Can mastering alone recover a buried vocal?\nA: If the voice and backing clash at the same timestamp, try changing their balance in the original mix first and compare again."
+    ]
+  },
+  "equipment": {
+    "ja": [
+      "別のマイクを買う前に、机の振動や置き方で声がどこまで変わるかを試せます。「右」と「7箱」が両方聞こえるテイクを3条件で数えます。",
+      "台詞：右の棚に7箱置いてください。\nA：机に設置、打鍵なし\nB：机に設置、同じ位置で打鍵あり\nC：机の振動を伝えにくい支持、Bと同じ打鍵\n採点欄：右［　］　7箱［　］　打鍵音［　］　語尾［　］",
+      "1. 同じマイクで、口との距離・角度・入力設定を固定して3条件を録ります。\n2. 条件名を伏せ、同じ音量で聞いて位置・数量・打鍵音の聴こえ方を記録します。\n3. B・Cを比較して支持方法の効果を確かめ、必要なら同じ方法で加工なしと加工ありを比較します。",
+      "別の部屋や入力ゲインのままで比べると、買い替えや支持方法の効果が分かりません。USB機器とXLR機器は必要な入力機器が異なるため、接続が確認できない組み合わせを購入候補に入れません。",
+      "手元の録音機器で、置き方と部屋の影響を無料で比べられます。マイクやアームを買うのは、採用できるテイクが増え、必要なケーブルや入力機器を含めた総額に見合うと判断できた段階です。",
+      "Q. ノイズ除去を強めれば買い替えを避けられますか？\nA. 加工ありと加工なしを聴き、打鍵音が減っても語尾まで欠ける場合は距離や支持を先に見直します。"
+    ],
+    "en": [
+      "Before buying a microphone, check how much desk vibration and placement affect the recording. Count takes in which both 'right' and 'seven boxes' are audible across three setups.",
+      "Line: Put seven boxes on the shelf on the right.\nA: Desk mount, no typing\nB: Desk mount, typing at the same position\nC: Support isolated from the desk, same typing as B\nScore: Right [ ]  Seven boxes [ ]  Keyboard noise [ ]  Word endings [ ]",
+      "1. Use the same microphone and keep mouth distance, angle and input settings fixed across the three takes.\n2. Hide the setup labels, match playback levels and note whether you can hear the location, quantity and keyboard.\n3. Compare B with C to test the mounting change. If needed, compare unprocessed and processed recordings separately.",
+      "Changing rooms or input gain makes it hard to tell what the microphone or mount improved. USB and XLR setups need different inputs, so check compatibility before budgeting for either.",
+      "Use your current gear to test placement and room effects for free. Buy a microphone or arm when it improves your usable take count enough to justify the total cost including cables and any required interface.",
+      "Q: Can stronger noise reduction save me from replacing the mic?\nA: Compare processed and unprocessed takes. If typing gets quieter but word endings disappear, adjust placement or support first."
+    ]
+  },
+  "education": {
+    "ja": [
+      "講座を見終えても、別の素材で操作を再現できるかは別です。別の10秒動画に字幕2枚を入れ、見本を開き直した回数と書き出し結果を記録します。",
+      "1\n00:00:01,000 --> 00:00:04,000\n準備できました\n\n2\n00:00:06,000 --> 00:00:09,000\n次へ進みます",
+      "1. 字幕を置く手順を、手元の編集ソフトに合う無料のヘルプや講座の見本で確認します。\n2. 別の10秒動画に、上のSRTを読み込むか、字幕2枚を同じ時刻に手動で作ります。つまずいて解説を開くたびに記録します。\n3. 書き出しを再生し、字幕の開始・終了時刻と読みやすさを確かめ、翌日に別素材でも同じ操作を試します。",
+      "編集画面だけで字幕が見える場合は、書き出し設定や字幕ファイルの扱いを確認します。ソフトの版が違う、課題や評価の条件が不明、練習時間を確保できない場合は受講を急ぎません。",
+      "無料ヘルプと手元の短いクリップで再現力を試せます。同じ箇所でつまずき続ける場合に、対象のソフト版、課題、添削、修了証の条件を確認し、必要な項目がある講座へ支払うか判断します。",
+      "Q. 見本を何度も開き直したら失敗ですか？\nA. 開き直した操作を次の練習課題にします。次回、別素材で同じ操作を自力で再現できるかを見ます。"
+    ],
+    "en": [
+      "Finishing a course does not show whether you can repeat the skill on different footage. Add two captions to a new ten-second clip and record how often you reopen the lesson and what the export shows.",
+      "1\n00:00:01,000 --> 00:00:04,000\nReady to start\n\n2\n00:00:06,000 --> 00:00:09,000\nLet’s move on",
+      "1. Check a free help page or sample lesson for adding subtitles in your version of the editor.\n2. Use a different ten-second clip. Import the SRT above or recreate the two caption timings manually. Count each time you reopen the instructions.\n3. Play the export and check start times, end times and readability. Repeat on another clip the next day.",
+      "If captions show in the editor only, review export settings and how the subtitle file is handled. Put off buying a course if it targets the wrong software version, has unclear assignments or will leave you no time to practice.",
+      "Test transfer for free with the help pages and a short clip you own. If you keep getting stuck, check the course version, exercises, feedback and certificate requirements, then pay only for the parts you need.",
+      "Q: Have I failed if I reopen the lesson several times?\nA: Turn the step you looked up into your next exercise, then check whether you can repeat it unaided on different footage."
+    ]
+  },
+  "automation": {
+    "ja": [
+      "同じ依頼が再到着しても、台帳や通知下書きは1件ずつにしたいものです。架空受付A・B・Bを使い、台帳2行・通知下書き2件・外部送信0件を合格にします。",
+      "request_id,subject\nA,見本画像の確認\nB,資料の確認\nB,資料の確認\n期待値：台帳A・B／通知下書きA・B／外部送信0件",
+      "1. 外部接続や送信を使わず、ローカルの表に架空受付3行を貼ります。\n2. 受付IDをキーに初回だけ台帳行と通知下書きを作り、2回目のBは重複として記録します。\n3. 同じ3行をもう一度処理し、台帳2行と下書き2件のまま、送信も追加作成も0件と照合します。",
+      "行番号をキーにすると再読込で二重登録します。途中で失敗した場合にどの段まで保存できたか分からない場合は、台帳と下書きを個別に読み戻せるようにしてから自動化します。",
+      "手元の表で重複防止を無料で試せます。n8nの実行数、Zapierの課金対象アクション、Makeのクレジットは重複・再処理を含めて利用枠と照合します。同じ期間・受付件数・通貨で各プランの支出を求め、完了した一意の受付ID数で割って比較します。完了ゼロや金額不明なら計算は保留します。",
+      "Q. 台帳を書いた直後に処理が止まったらどうしますか？\nA. 同じIDの台帳と下書きを個別に照合し、足りない下書きだけを作ります。送信結果が不明な場合は再送しません。"
+    ],
+    "en": [
+      "A repeated request should leave one ledger row and one notification draft. For mock requests A, B and B, the target is two records, two drafts and zero external sends.",
+      "request_id,subject\nA,Review sample image\nB,Review document\nB,Review document\nExpected: records A and B / drafts A and B / zero external sends",
+      "1. Paste the three mock rows into a local sheet with external connectors and sending disabled.\n2. Use the request ID as the key. Create a record and a draft only the first time you see each ID. Log the second B as a duplicate.\n3. Process the same rows again. Verify two ledger rows, two drafts, no new records or drafts, and zero sends.",
+      "Using the row number as the key can create duplicates on reload. If you cannot tell what survived an interrupted run, make ledger rows and drafts independently readable before automating.",
+      "Test deduplication in a local sheet for free. Count retries and duplicates toward plan usage for n8n executions, Zapier billable actions and Make credits. Price each plan for the same period, request volume and currency, then divide spend by the number of distinct completed request IDs. Leave unit cost unknown for zero completions or missing charges.",
+      "Q: What if the run stops just after writing the ledger?\nA: Look up the ledger row and draft separately using the same ID. Create only the missing draft. If delivery is uncertain, verify its status before any further send."
+    ]
+  }
+}

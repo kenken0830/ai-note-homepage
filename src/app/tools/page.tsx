@@ -1,3 +1,4 @@
+import {MinutesLab} from "@/components/StudioLab";
 import { Finder, Matrix } from "./Comparison";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -153,6 +154,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
                   {guide.evidence[language]}
                 </p>
               )}
+              {guide.id==="transcription" && <MinutesLab en={language==="en"}/>}
               {guide.link && (
                 <Link href={guide.link.href} className={`mt-3 inline-block py-2 text-sm ${blueLink}`}>
                   {guide.link.label[language]}

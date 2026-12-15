@@ -11,22 +11,22 @@ export const dStudioProductLines = [
   {
     name: "Cyber Quantum Signal Amplifier",
     kind: "Sci-fi hero prop",
-    status: "Unity package validated locally",
+    status: "Check the store listing for supported Unity versions",
   },
   {
     name: "Cyber Companion NPC Pack",
     kind: "Cyber character collection",
-    status: "Existing D-Studio catalog product",
+    status: "Check the character pack contents before purchase",
   },
   {
     name: "Modular Industrial Doors & Airlocks",
     kind: "Modular environment kit",
-    status: "Verified local product line",
+    status: "Confirm availability and file formats at the store",
   },
   {
     name: "Medical Lab Equipment Props",
     kind: "Laboratory environment props",
-    status: "Verified local product line",
+    status: "Confirm availability and file formats at the store",
   },
 ] as const;
 
