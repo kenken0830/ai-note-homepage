@@ -38,18 +38,19 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "ja_JP",
     type: "website",
+    images: [{ url: "/studio-hero.webp", width: 1942, height: 809 }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.ogDescription,
+    images: ["/studio-hero.webp"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0a09" },
+    { color: "#ffffff" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -64,13 +65,13 @@ export default function RootLayout({
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
   return (
-    <html lang="ja">
+      <html lang="ja" suppressHydrationWarning>
       <head>
         <JsonLd data={[buildWebSiteSchema(), buildOrganizationSchema()]} />
       </head>
       <body>
         <SiteHeader />
-        {children}
+        <div id="main-content" tabIndex={-1}>{children}</div>
         <SiteFooter />
         <Analytics />
         {measurementId && /^G-[A-Z0-9]+$/.test(measurementId) ? (

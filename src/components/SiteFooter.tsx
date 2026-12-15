@@ -1,37 +1,77 @@
-import Link from "next/link";
-import { footerNavigation } from "@/data/navigation";
-import { siteConfig } from "@/config/site";
+"use client";
 
-export function SiteFooter() {
+import { Suspense } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { EditorialLink } from "@/components/EditorialLink";
+import { siteConfig } from "@/config/site";
+import { editorialDestinations, editorialLocale, footerDestinations, footerReferences } from "@/data/editorialNavigation";
+
+function Footer({ pathname, queryLanguage }: { pathname: string; queryLanguage: string | null }) {
+  const { language, tools, switchTo } = editorialLocale(pathname, queryLanguage);
+  const english = language === "en";
+
   return (
-    <footer className="bg-stone-950 px-5 py-12 text-white sm:px-8">
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+    <footer className="editorial-footer" lang={language}>
+      <div className="editorial-shell editorial-footer-grid">
         <div>
-          <p className="text-xl font-bold">{siteConfig.name}</p>
-          <p className="mt-3 max-w-lg leading-7 text-stone-300">
-            仕事で使うAIの手順、プロンプト、確認ポイントを、やりたいことから探せる実践ガイドです。
+          <p className="editorial-brand">Tasmio<span> AI</span></p>
+          <p className="editorial-footer-description">
+            {english ? "Practical guides, tool comparisons, and resources for everyday work." :
+              "仕事で使うAIの手順、ツール比較、配布素材をまとめています。"}
           </p>
-          <nav aria-label="運営YouTubeチャンネル" className="mt-5">
-            <p className="text-sm font-semibold">運営YouTubeチャンネル</p>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-stone-300">
+          <nav aria-label={english ? "YouTube channels" : "運営YouTubeチャンネル"} className="editorial-footer-channels">
+            <p>YouTube</p>
+            <ul>
               {siteConfig.youtubeChannels.map(({ name, url }) => (
-                <li key={url}>
-                  <a href={url} target="_blank" rel="noopener" className="underline hover:text-teal-200">
-                    {name}
-                  </a>
-                </li>
+                <li key={url}><a href={url} lang="ja" target="_blank" rel="noopener noreferrer">{name}</a></li>
               ))}
             </ul>
           </nav>
         </div>
-        <nav className="grid grid-cols-2 gap-3 text-sm font-semibold text-stone-300 sm:grid-cols-3">
-          {footerNavigation.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-teal-200">
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label={english ? "Footer navigation" : "フッターナビゲーション"} className="editorial-footer-nav">
+          <ul>
+            {footerDestinations.map((purpose) => (
+              <li key={purpose}>
+                <EditorialLink href={purpose === "tools" ? tools : editorialDestinations[purpose].href}
+                  purpose={purpose} placement="site_footer">
+                  {editorialDestinations[purpose][language]}
+                </EditorialLink>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {footerReferences.map((item) => (
+              <li key={item.href}>
+                <EditorialLink href={item.href} purpose={item.href.slice(1)} placement="site_footer">
+                  {item[language]}
+                </EditorialLink>
+              </li>
+            ))}
+            <li>
+              <EditorialLink href={switchTo} hrefLang={english ? "ja" : "en"}
+                lang={english ? "ja" : "en"} purpose="language" placement="site_footer">
+                {english ? "日本語" : "English"}
+              </EditorialLink>
+            </li>
+          </ul>
         </nav>
       </div>
     </footer>
+  );
+}
+
+function FooterWithLanguage({ pathname }: { pathname: string }) {
+  const search = useSearchParams();
+  return <Footer pathname={pathname} queryLanguage={search.get("lang")} />;
+}
+
+export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname !== "/tools") return <Footer pathname={pathname} queryLanguage={null} />;
+
+  return (
+    <Suspense fallback={<Footer pathname={pathname} queryLanguage={null} />}>
+      <FooterWithLanguage pathname={pathname} />
+    </Suspense>
   );
 }

@@ -46,7 +46,9 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
       <div className="mt-7">
         {isInternal ? (
-          <CtaButton href={product.purchaseUrl} variant="secondary" className="w-full">
+          <CtaButton href={product.purchaseUrl} variant="secondary" className="w-full"
+            trackingId={"product_" + product.id} purpose={product.id === "free-starter-kit" ? "free" : "product_purchase"}
+            eventName={product.id === "free-starter-kit" ? "free_kit_click" : "cta_click"}>
             {product.ctaLabel}
           </CtaButton>
         ) : (

@@ -1,0 +1,57 @@
+export const editorialDestinations = {
+  start: {
+    href: "/start", ja: "はじめての方へ", en: "Start here",
+    description: "手順を読み、無料キットでAI活用を試す。",
+  },
+  tools: {
+    href: "/tools", ja: "AIツール比較", en: "Compare AI tools",
+    description: "文章・音声・動画など、10分野の選び方を調べる。",
+  },
+  products: {
+    href: "/products", ja: "商品", en: "Products",
+    description: "無料キット、買い切りのテンプレート、配布素材を探す。",
+  },
+  works: {
+    href: "/works", ja: "作品と販売先", en: "Works & stores",
+    description: "記事、作品、3D素材の公開先と販売先を見る。",
+  },
+  consulting: {
+    href: "/consulting", ja: "ご依頼", en: "Commission inquiries",
+    description: "個別相談と導入支援の受付状況を確認する。",
+  },
+  media: {
+    href: "/media", ja: "メディア", en: "Media",
+    description: "運営する読み物と動画チャンネルを探す。",
+  },
+  updates: {
+    href: "/updates", ja: "更新情報", en: "Updates",
+    description: "新着記事とサイトの更新を確認する。",
+  },
+  cases: { href: "/ai-use-cases", ja: "AIでできること", en: "Use cases", description: "" },
+  free: { href: "/free", ja: "無料キット", en: "Free kit", description: "" },
+} as const;
+
+export type EditorialDestination = keyof typeof editorialDestinations;
+
+export const mainDestinations = ["start", "tools", "products", "works", "consulting"] as const;
+export const footerDestinations = [...mainDestinations, "media", "updates", "cases"] as const;
+
+export const footerReferences = [
+  { href: "/workflows", ja: "ワークフロー", en: "Workflows" },
+  { href: "/guides", ja: "ガイド", en: "Guides" },
+  { href: "/prompts", ja: "プロンプト", en: "Prompts" },
+  { href: "/library", ja: "記事一覧", en: "Library" },
+  { href: "/about", ja: "運営・検証方針", en: "About & editorial policy" },
+  { href: "/legal", ja: "法務・ポリシー", en: "Legal & policies" },
+] as const;
+
+export function editorialLocale(pathname: string, queryLanguage: string | null) {
+  const onTools = pathname === "/tools";
+  const language = /^\/en(?:\/|$)/.test(pathname) || (onTools && queryLanguage === "en") ? "en" : "ja";
+  return {
+    language,
+    home: language === "en" ? "/en" : "/",
+    tools: language === "en" ? "/tools?lang=en" : "/tools",
+    switchTo: onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
+  } as const;
+}

@@ -1,3 +1,4 @@
+import { ReferralClickTracker } from "@/components/ReferralClickTracker";
 import type { Metadata } from "next";
 import { ExternalLink } from "@/components/ExternalLink";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
@@ -153,6 +154,7 @@ export default function ElevenLabsReviewPage() {
         <CountedLink code="elevenlabs-official-top">ElevenLabs 公式サイト</CountedLink>
       </p>
 
+      <ReferralClickTracker />
       <aside aria-label="紹介リンク" className="space-y-3 rounded-xl border border-teal-800 bg-teal-50 p-5 text-stone-950">
         <p id="sponsor-info" className="leading-7">
           <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
@@ -163,6 +165,7 @@ export default function ElevenLabsReviewPage() {
           target="_blank"
           aria-describedby="sponsor-info"
           className="inline-block rounded-lg bg-teal-900 px-4 py-3 font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+          data-elevenlabs-referral=""
         >
           ElevenLabsを開く（紹介リンク）
         </a>

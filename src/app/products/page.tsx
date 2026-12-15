@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
+import { RelatedDestinations } from "@/components/RelatedDestinations";
 import { publicProducts } from "@/data/products";
+import { featuredStoreProduct } from "@/data/featuredStoreProduct";
 
 export const metadata: Metadata = {
   title: "商品一覧",
@@ -19,11 +22,26 @@ export default function ProductsPage() {
     <main>
       <PageHero
         eyebrow="Products"
-        title={`いま利用できる${siteConfig.name}の商品・無料キット`}
-        description="公開済みで、実際に利用できる配布物だけを掲載します。"
-        primaryCta={{ label: "無料キットから始める", href: "/free" }}
-        secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases" }}
+        title="商品と無料キット"
+        description="仕事で使える無料キットと、BOOTHで販売中の3D素材。各商品に配布先と販売先を掲載しています。"
+        primaryCta={{ label: "無料キットから始める", href: "/free", trackingId: "products_hero_free", eventName: "free_kit_click" }}
+        secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases", trackingId: "products_hero_cases" }}
       />
+      <RelatedDestinations destinations={["tools", "works", "consulting"]} placement="products_related" />
+      {featuredStoreProduct ? (
+        <Section className="editorial-section">
+          <div className="editorial-section-heading">
+            <div>
+              <h2>{featuredStoreProduct.title}</h2>
+              <p>{featuredStoreProduct.description}</p>
+            </div>
+            <CtaButton href={featuredStoreProduct.href} purpose="product_purchase"
+              trackingId={"product_" + featuredStoreProduct.id}>
+              よるべマートをBOOTHで見る
+            </CtaButton>
+          </div>
+        </Section>
+      ) : null}
       {categories.map((category, index) => {
         const categoryProducts = publicProducts.filter(
           (product) => product.type === category,
