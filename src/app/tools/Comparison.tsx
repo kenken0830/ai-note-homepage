@@ -1,6 +1,7 @@
 "use client";
 
 import {studioAction} from "@/components/StudioEvent";
+import {MinutesLab} from "@/components/StudioLab";
 import lessons from "@/data/lessons.json";
 import { useState } from "react";
 import { comparisonGuides, type GuideLanguage } from "@/data/comparisonGuides";
@@ -52,6 +53,34 @@ function unitCost(values: string[]) {
   return Number.isFinite(result) ? String(result) : "";
 }
 
+function PracticeGuide({id,language}:Props & {id:string}) {
+  if (id !== "voice" && id !== "transcription") return null;
+  const guide = comparisonGuides.find(g => g.id === id)?.link;
+  if (!guide) return null;
+  const ja = language === "ja";
+  const voice = id === "voice";
+  const title = voice
+    ? (ja ? "月に何本、ナレーションを作れる？" : "How many scripts fit your monthly plan?")
+    : (ja ? "録音から議事録を作る前に" : "Before you turn a recording into minutes");
+  const description = voice
+    ? (ja ? "公開動画の台本を例に、文字数と本数から必要な使用量を試算。プランごとの上限や商用利用の条件も確認できます。" : "Use a published video script to estimate usage by length and volume. Check plan limits and commercial use terms.")
+    : (ja ? "短い会議なら、まず手元のメモで試せます。録音の文字起こしが必要な場合は、参加者の同意とデータの扱いを確認しましょう。" : "For a short meeting, try your notes first. Before transcribing audio, check consent and how recordings will be handled.");
+  const action = voice
+    ? (ja ? "ElevenLabsの使用量を試算する" : "Estimate ElevenLabs usage")
+    : (ja ? "議事録の作り方とNottaの紹介を見る" : "Read the minutes guide and Notta overview");
+  return <aside aria-label={title} className="mb-6 rounded-xl border border-slate-300 bg-white p-4 sm:p-6">
+    <h3 className="text-xl font-bold text-slate-950">{title}</h3>
+    <p className="mt-2 max-w-prose leading-7">{description}</p>
+    {!voice && <MinutesLab en={!ja}/>}
+    <p className="mt-4 mb-2 text-sm leading-6 text-slate-700">
+      {ja ? "リンク先の記事には広告が含まれます。" : "Japanese guide · Contains an affiliate link."}
+    </p>
+    <a href={guide.href} className="inline-flex min-h-12 items-center gap-3 rounded-lg bg-[#1747ae] px-5 py-3 font-semibold text-white hover:bg-[#102f75] focus-visible:outline-2 focus-visible:outline-offset-4">
+      {action}<span aria-hidden="true">→</span>
+    </a>
+  </aside>;
+}
+
 export function Matrix({id,language}: Props & {id: string}) {
   const field = fields[id];
   const ja = language === "ja";
@@ -86,6 +115,7 @@ export function Matrix({id,language}: Props & {id: string}) {
       </div>)}
     </div>
     <div className="my-4 border-l-4 border-teal-700 bg-teal-50 px-4 py-3 leading-7"><strong className="mr-3 text-teal-900">{ja?"共通テスト例":"Sample test"}</strong>{exercise}</div>
+    <PracticeGuide id={id} language={language}/>
     <details className="rounded-lg border border-slate-300 bg-white px-4">
       <summary className="cursor-pointer py-4 font-semibold text-[#164ba0]">{ja?"3候補の費用を試算・比較表をCSVで保存":"Estimate costs and download this comparison as CSV"}</summary>
       <p className="mb-3 text-sm leading-6">{ja?"同じ期間・通貨で、失敗分も含めた支出を入力。単価＝（支出＋作業分数÷60×時給）÷採用数。作業費を含めない場合は分数と時給に0を入力。未入力・採用ゼロは算出しません。入力は再読み込みで消えます。":"Use the same period and currency. Include failed attempts. Unit cost = (spend + minutes / 60 × hourly rate) / accepted units. Enter zero minutes and rate to omit labor. Missing inputs or zero accepted units give no estimate. Reloading clears entries."}</p>
