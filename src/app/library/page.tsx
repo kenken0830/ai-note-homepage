@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleCard } from "@/components/ArticleCard";
+
 import { Badge } from "@/components/Badge";
 import { ExternalLink } from "@/components/ExternalLink";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { articles } from "@/data/articles";
+import {publishedAiUseCases} from "@/data/aiUseCaseRegistry";
 import { publishedContentAssets } from "@/data/contentAssets";
 import { notePosts } from "@/data/notePosts";
 import type { ContentAsset, ContentAssetType } from "@/types/content";
@@ -53,7 +53,7 @@ function isExternalUrl(url: string) {
 export const metadata: Metadata = {
   title: "記事ライブラリ",
   description:
-    "note、Zenn、Medium、自サイト記事を横断して、source、tag、funnelStage、relatedProductIdsで管理する記事ハブです。",
+    "note、Zenn、Medium、自サイト記事を横断して、会議や週報に使える手順を探せます。",
   alternates: { canonical: "/library" },
 };
 
@@ -62,42 +62,30 @@ export default function LibraryPage() {
     <main>
       <PageHero
         eyebrow="Library"
-        title="媒体ではなく、目的から記事を探す。"
-        description="note / Zenn / Medium / 自サイト記事を横断し、読者の段階と関連商品で案内します。"
+        title="目的から記事を探す"
+        description="会議や週報、作業の記録に役立つ使い方を選べます。"
         primaryCta={{ label: "無料キットを見る", href: "/free" }}
         secondaryCta={{ label: "商品一覧へ", href: "/products" }}
       />
       <Section>
-        <div className="mb-8 flex flex-wrap gap-2">
-          {["discover", "learn", "download", "nurture", "buy"].map(
-            (stage) => (
-              <Badge key={stage} tone="stone">
-                {stage}
-              </Badge>
-            ),
-          )}
-        </div>
+        
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
+          {publishedAiUseCases.filter(a=>["meeting-notes-to-minutes","make-weekly-report","make-prompt-template"].includes(a.slug)).map(a=><a key={a.slug} className="underline text-teal-800" href={"/ai-use-cases/"+a.slug}>{a.title}</a>)}
         </div>
       </Section>
       <Section tone="soft">
         <div className="mb-8 max-w-3xl">
           <Badge tone="stone">note実験ログ</Badge>
           <h2 className="mt-4 text-3xl font-bold tracking-normal text-stone-950">
-            自動投稿されたnoteから、HP化候補を受け取る。
+            制作で試したことを読む
           </h2>
           <p className="mt-4 text-sm leading-7 text-stone-600">
-            別プロジェクトで公開済みになったnoteのURL、タイトル、要約、タグ、HP化候補情報だけを受け取り、
-            ホームページ側では整理と導線化だけを行います。
+            試した手順とつまずいた点を、関連するガイドと合わせて読めます。
           </p>
         </div>
         {notePosts.length === 0 ? (
           <div className="rounded-[8px] border border-dashed border-stone-300 bg-white p-6 text-sm leading-7 text-stone-600">
-            note自動投稿プロジェクトから公開済みnote URLを連携すると、ここに表示されます。
-            このサイトからnote投稿、下書き編集、公開操作は行いません。
+            <Link href="/ai-use-cases">公開中の実践ガイドを探す</Link>
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -122,9 +110,7 @@ export default function LibraryPage() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge>note</Badge>
-                      <Badge tone={post.homepageCandidate ? "dark" : "stone"}>
-                        {post.homepageCandidate ? "HP化候補" : "実験ログ"}
-                      </Badge>
+                      
                     </div>
                     <time className="mt-4 block text-sm text-stone-500" dateTime={post.publishedAt}>
                       {new Intl.DateTimeFormat("ja-JP", {
@@ -137,11 +123,7 @@ export default function LibraryPage() {
                       {post.title}
                     </h3>
                     <p className="mt-3 text-sm leading-7 text-stone-600">{post.summary}</p>
-                    {post.homepageAngle ? (
-                      <p className="mt-4 rounded-[8px] bg-teal-50 p-3 text-xs font-bold leading-6 text-teal-800">
-                        HP化候補: {post.homepageAngle}
-                      </p>
-                    ) : null}
+                    
                     <div className="mt-5 flex flex-wrap gap-2">
                       {post.tags.map((tag) => (
                         <span key={tag} className="text-xs font-bold text-teal-700">
@@ -184,19 +166,17 @@ export default function LibraryPage() {
       </Section>
       <Section>
         <div className="mb-8 max-w-3xl">
-          <Badge tone="stone">コンテンツエコシステム</Badge>
+          <Badge tone="stone">テーマ別</Badge>
           <h2 className="mt-4 text-3xl font-bold tracking-normal text-stone-950">
-            テーマで note・漫画・動画・テンプレ・商品を束ねる。
+            記事と作品を一緒に探す
           </h2>
           <p className="mt-4 text-sm leading-7 text-stone-600">
-            同じ「やりたいこと」に紐づくコンテンツを横断して表示します。
-            公開済みのものだけリンク化し、準備中・下書きは非リンクで「準備中」として表示します。
-            外部サービスへの投稿・公開はホームページ側からは行いません。
+            気になるテーマを選んで、記事や作例を開いてみてください。
           </p>
         </div>
         {publishedContentAssets.length === 0 ? (
           <div className="rounded-[8px] border border-dashed border-stone-300 bg-white p-6 text-sm leading-7 text-stone-600">
-            ContentAsset を追加するとここに表示されます。
+            <Link href="/works">映像と音楽の作例を見る</Link>
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -245,7 +225,7 @@ export default function LibraryPage() {
                         href={`/ai-use-cases/${asset.topicSlug}`}
                         className="text-teal-700 hover:text-teal-900"
                       >
-                        /ai-use-cases/{asset.topicSlug}
+                        関連する手順を見る
                       </Link>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-2">

@@ -84,11 +84,11 @@ export default function StartPage() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Starter Shelf"
-            title="入口に置く3つの導線。"
-            description="無料キットで試し、必要なテーマだけ有料noteや買い切り商品へ進めるようにしています。"
+            title="まず何を試しますか？"
+            description="記録の型が必要なら無料キット、作業の進め方を知りたいなら実践ガイドを選んでください。"
           />
-          <CtaButton href="/newsletter" variant="secondary">
-            メルマガを見る
+          <CtaButton href="/works" variant="secondary">
+            映像や音楽の作例を見る
           </CtaButton>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">

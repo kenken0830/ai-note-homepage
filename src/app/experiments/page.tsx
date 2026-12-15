@@ -22,7 +22,7 @@ export default function ExperimentsPage() {
       <PageHero
         eyebrow="Experiments"
         title="再現可能なデータで AI を検証する。"
-        description="「やってみた」ではなく「N 回試した結果はこう」。Codex / Claude Code / Gemini をマルチエージェント合意で動かし、検証可能な実験ログを蓄積します。"
+        description="同じ課題で条件をそろえ、費用や手戻りの違いを確認してみましょう。"
         primaryCta={{ label: "AIでできることへ戻る", href: "/ai-use-cases" }}
         secondaryCta={{ label: "更新情報を見る", href: "/updates" }}
       />
@@ -42,9 +42,9 @@ export default function ExperimentsPage() {
 
         {publishedExperiments.length === 0 ? (
           <div className="rounded-[8px] border border-dashed border-stone-300 bg-white p-8 text-sm leading-7 text-stone-600">
-            <p className="font-bold text-stone-950">最初の実験を準備中です。</p>
+            <p className="font-bold text-stone-950"><a className="underline" href="/tools/elevenlabs">英語動画15本の台本量と録り直しの記録を見る →</a></p>
             <p className="mt-3">
-              検証条件、実行回数、結果を確認でき、人間が公開内容をレビューした実験だけをここに掲載します。
+              同じ台本で月の本数と録り直しの割合を変えると、必要な文字数を比較できます。
             </p>
           </div>
         ) : (

@@ -9,7 +9,7 @@ export const editorialDestinations = {
   },
   products: {
     href: "/products", ja: "商品", en: "Products",
-    description: "無料キット、買い切りのテンプレート、配布素材を探す。",
+    description: "無料キットとゲーム向けの3D素材を探す。",
   },
   works: {
     href: "/works", ja: "作品と販売先", en: "Works & stores",
@@ -33,7 +33,7 @@ export const editorialDestinations = {
 
 export type EditorialDestination = keyof typeof editorialDestinations;
 
-export const mainDestinations = ["start", "tools", "products", "works", "consulting"] as const;
+export const mainDestinations = ["works", "tools", "products", "start"] as const;
 export const footerDestinations = [...mainDestinations, "media", "updates", "cases"] as const;
 
 export const footerReferences = [
@@ -52,6 +52,6 @@ export function editorialLocale(pathname: string, queryLanguage: string | null) 
     language,
     home: language === "en" ? "/en" : "/",
     tools: language === "en" ? "/tools?lang=en" : "/tools",
-    switchTo: onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
+    switchTo: /^\/(en\/)?works(\/|$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
   } as const;
 }

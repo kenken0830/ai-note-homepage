@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ArticleCard } from "@/components/ArticleCard";
+
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { articles } from "@/data/articles";
+import {publishedAiUseCases} from "@/data/aiUseCaseRegistry";
 
 export const metadata: Metadata = {
   title: "無料スターターキット",
@@ -30,13 +30,13 @@ const kitItems = [
     href: "/free-starter-kit/seven-day-guide.md",
   },
   {
-    title: "次に読むnote導線",
+    title: "関連するnote記事",
     description: "キットを使ったあとに読む記事へ迷わず戻れる構成にします。",
     href: "/free-starter-kit/read-next.md",
   },
   {
     title: "利用条件",
-    description: "個人利用、社内利用、再配布不可など、正式legal前の暫定利用条件です。",
+    description: "個人利用、社内利用、再配布不可など、現在の利用条件を確認できます。",
     href: "/free-starter-kit/license.md",
   },
 ];
@@ -45,14 +45,12 @@ const readingOrder = [
   ["まずこれを開く", "AIノート基本テンプレート", "/free-starter-kit/ai-note-basic-template.md"],
   ["次にコピペして試す", "プロンプト10個", "/free-starter-kit/prompt-10-pack.md"],
   ["1週間だけ続ける", "7日間導入ガイド", "/free-starter-kit/seven-day-guide.md"],
-  ["次に読む導線を決める", "次に読むもの", "/free-starter-kit/read-next.md"],
+  ["次に読む記事を選ぶ", "次に読むもの", "/free-starter-kit/read-next.md"],
   ["利用条件を確認する", "利用条件", "/free-starter-kit/license.md"],
 ];
 
 export default function FreePage() {
-  const related = articles.filter((article) =>
-    ["ai-note-order", "prompt-first-ten", "meeting-workflow"].includes(article.id),
-  );
+  
 
   return (
     <main>
@@ -168,7 +166,7 @@ export default function FreePage() {
           <SectionHeading
             eyebrow="Related Articles"
             title="キットと一緒に読む記事。"
-            description="無料DLだけで終わらないように、使い方の記事へつなぎます。"
+            description="会議メモや週報にテンプレートを使ってみましょう。"
           />
           <CtaButton
             href="/library"
@@ -180,9 +178,7 @@ export default function FreePage() {
           </CtaButton>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {related.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
+          {publishedAiUseCases.filter(a=>["meeting-notes-to-minutes","make-weekly-report","make-prompt-template"].includes(a.slug)).map(a=><a key={a.slug} className="underline text-teal-800" href={"/ai-use-cases/"+a.slug}>{a.title}</a>)}
         </div>
       </Section>
     </main>

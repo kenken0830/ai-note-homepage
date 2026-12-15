@@ -32,7 +32,7 @@ export default function MediaPage() {
           description="媒体の主な内容と更新の目安を掲載しています。"
         />
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {platforms.map((platform) => (
+          {platforms.filter(p=>p.url && p.url!=="#" && p.id!=="newsletter").map((platform) => (
             <PlatformCard key={platform.id} platform={platform} />
           ))}
         </div>

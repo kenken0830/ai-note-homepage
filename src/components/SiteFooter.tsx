@@ -32,9 +32,9 @@ function Footer({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
           <ul>
             {footerDestinations.map((purpose) => (
               <li key={purpose}>
-                <EditorialLink href={purpose === "tools" ? tools : editorialDestinations[purpose].href}
+                <EditorialLink href={purpose === "tools" ? tools : english && purpose==="works" ? "/en/works" : editorialDestinations[purpose].href}
                   purpose={purpose} placement="site_footer">
-                  {editorialDestinations[purpose][language]}
+                  {editorialDestinations[purpose][language]}{english && purpose!=="tools" && purpose!=="works" ? " (Japanese)" : ""}
                 </EditorialLink>
               </li>
             ))}
@@ -43,7 +43,7 @@ function Footer({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
             {footerReferences.map((item) => (
               <li key={item.href}>
                 <EditorialLink href={item.href} purpose={item.href.slice(1)} placement="site_footer">
-                  {item[language]}
+                  {item[language]}{english?" (Japanese)":""}
                 </EditorialLink>
               </li>
             ))}

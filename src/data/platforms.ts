@@ -12,7 +12,7 @@ export const platforms: Platform[] = [
     cadence: "週2-4本",
     contentTypes: ["解説記事", "活用ログ", "買い切り有料記事"],
     primaryCta: "noteを読む",
-    homepagePath: "/library?source=note",
+    homepagePath: "/library",
   },
   {
     id: "zenn",
@@ -24,7 +24,7 @@ export const platforms: Platform[] = [
     cadence: "月2本",
     contentTypes: ["技術記事", "Zenn本", "コード付き解説"],
     primaryCta: "Zenn記事を見る",
-    homepagePath: "/library?source=zenn",
+    homepagePath: "/library",
   },
   {
     id: "medium",
@@ -32,7 +32,7 @@ export const platforms: Platform[] = [
     role: "英語圏への入口",
     url: siteConfig.links.medium,
     description:
-      "AI note-taking workflowsを英語で紹介し、海外読者を英語ニュースレターへ戻します。",
+      "英語で仕事の進め方やAIの活用事例を紹介します。",
     cadence: "月1-2本",
     contentTypes: ["English essays", "Case studies", "Workflow notes"],
     primaryCta: "Mediumを開く",
@@ -41,12 +41,12 @@ export const platforms: Platform[] = [
   {
     id: "booth",
     name: "BOOTH",
-    role: "テンプレート販売所",
+    role: "3D素材の販売",
     url: siteConfig.links.booth,
     description:
-      "AIノートのテンプレート、プロンプトカード、導入ガイドを購入・無料DLできる場所にします。",
+      "コンビニの内装やゲーム用のパーツを販売しています。",
     cadence: "商品追加ごと",
-    contentTypes: ["無料配布", "テンプレート", "プロンプト集"],
+    contentTypes: ["3D素材", "ゲーム用パーツ"],
     primaryCta: "商品を見る",
     homepagePath: "/products",
   },

@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
+import "./studio.css";
 
 const metadataBase = siteConfig.siteUrl
   ? new URL(siteConfig.siteUrl)

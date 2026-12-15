@@ -27,7 +27,7 @@ const principles = [
   },
   {
     title: "外部サービスを稼働中に見せない",
-    body: "BOOTH・メルマガ・有料商品が準備中のあいだは、本物の販売ページに見える表現を避けます。準備中は明示します。",
+    body: "BOOTHでは一部の3D商品を販売しています。メルマガの登録は受け付けていません。",
   },
   {
     title: "自動化は人間レビューを残す",
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {updatesByPlatform.map((p) => (
+          {updatesByPlatform.filter(p=>p.href && p.href!=="#").map((p) => (
             <article
               key={p.name}
               className="flex h-full flex-col justify-between rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm"
