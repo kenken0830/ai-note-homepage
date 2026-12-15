@@ -50,6 +50,7 @@ const policies: Policy[] = [
           "Google Analytics 4（GA4）: 計測が有効な場合、閲覧ページ、参照元、セッション、ブラウザや端末の種類などの情報を Google に送ります。Google はアクセス時の IP アドレスからおおよその地域を推定します。GA4 は訪問やセッションの区別にファーストパーティ Cookie（_ga など）を使います。",
           "GA4 の利用目的は、どのページがどれくらい閲覧されているかを把握し、サイトを改善することです。",
           "Vercel Web Analytics: 閲覧ページ、参照元、おおよその地域、OS、ブラウザ、端末の種類、一部のボタンや外部リンクのクリックを集計します。外部リンクのクリックでは遷移先の URL なども記録します。Cookie は使わず、訪問を区別する一時的な値は24時間で破棄されます。",
+          "A8.netの広告計測: 議事録の記事を開くと、広告の計測画像を読み込むために閲覧者のブラウザがA8.netへ接続します。広告リンクを開いた場合もA8.netへ接続します。その際、IPアドレスなどの通信に伴う情報がA8.netに伝わります。",
           "計測を止めるには、ブラウザの設定でこのサイトの JavaScript を無効にすると、GA4 と Vercel Web Analytics の両方を停止できます。GA4 だけを止める場合は、対応ブラウザで Google 公式のアドオンを利用できます。",
           "短いリンク(/go/): 短いリンクが開かれた時は、日付・リンクの名前・回数だけを記録します。クッキー、IP アドレス、端末の情報は残しません。",
           "入力の書式: 会員登録・メールマガジンの登録・問い合わせの書式は、今はありません。",
@@ -101,6 +102,7 @@ const policies: Policy[] = [
           "Google Analytics 4 (GA4): When enabled, GA4 sends information such as page views, referrers, session data, browser and device type to Google. Google estimates approximate location from the IP address used to access the site. GA4 uses first-party cookies such as _ga to distinguish visitors and sessions.",
           "We use GA4 to understand which pages people view and how often, so we can improve the site.",
           "Vercel Web Analytics: We use anonymous statistics about page views, referrers, approximate region, operating system, browser, device type, and clicks on selected buttons and external links. Click events for external links can include the destination URL. Vercel uses a temporary value to distinguish visits and discards it after 24 hours. It uses no cookies.",
+          "A8.net ad measurement: When you open the meeting-notes article, your browser contacts A8.net to load the ad measurement image. Opening the ad link also contacts A8.net. A8.net receives request information such as your IP address.",
           "To stop both GA4 and Vercel Web Analytics, disable JavaScript for this site in your browser settings. To stop GA4 alone, use Google's official opt-out add-on in a supported browser.",
           "Short links (/go/): when a short link is opened, only the date, the link name and the count are recorded. No cookies, IP addresses or device information are stored.",
           "Forms: there are currently no sign-up, newsletter or contact forms on this site.",
@@ -192,7 +194,7 @@ export default function LegalPage() {
       <PageHero
         eyebrow="Legal"
         title="正式化が必要な法務・広告・プライバシー方針。"
-        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事には紹介リンクがあり、記事冒頭とリンク直前に広告であることを表示しています。商品販売、広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
+        description="現時点では正式な法務文書ではありません。アクセス解析は利用中です。ElevenLabsの解説記事と、Nottaを案内する議事録の記事では、記事冒頭とリンク直前に広告であることを表示しています。議事録の記事にはA8.netの広告リンクと計測画像があります。商品販売、新たな広告リンク、メルマガ、フォーム連携は、人間が必要な文書を承認するまで開始しません。"
       />
       <Section>
         <div className="grid gap-5 md:grid-cols-2">

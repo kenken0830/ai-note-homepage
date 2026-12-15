@@ -13,6 +13,7 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { RevenueCta } from "@/components/RevenueCta";
 import { Section } from "@/components/Section";
+import { nottaAd } from "@/data/nottaAd";
 import { getAiUseCaseBySlug, publishedAiUseCases } from "@/data/aiUseCaseRegistry";
 import {
   countPublishedNotesForTopicSlug,
@@ -122,6 +123,7 @@ export default async function AiUseCaseDetailPage({
   );
   const publishedNoteCount = countPublishedNotesForTopicSlug(slug);
   const isDeepSeries = publishedNoteCount >= 3;
+  const hasNottaAd = useCase.slug === nottaAd.articleSlug;
 
   const breadcrumbTrail = [
     { name: "ホーム", href: "/" },
@@ -131,6 +133,14 @@ export default async function AiUseCaseDetailPage({
 
   return (
     <main>
+      {hasNottaAd && (
+        <aside className="border-b border-stone-200 bg-stone-50 px-5 py-3 text-sm leading-6 text-stone-800">
+          <p className="mx-auto max-w-6xl">
+            <strong className="mr-2">広告</strong>
+            {nottaAd.disclosure}
+          </p>
+        </aside>
+      )}
       <JsonLd
         data={[
           buildHowToSchema(useCase),
@@ -409,6 +419,27 @@ export default async function AiUseCaseDetailPage({
               );
             })}
           </div>
+        </Section>
+      )}
+
+      {hasNottaAd && (
+        <Section tone="soft">
+          <aside aria-labelledby="notta-ad-heading" className="max-w-3xl border-l-4 border-teal-700 bg-white p-5 sm:p-6">
+            <h2 id="notta-ad-heading" className="text-2xl font-semibold text-stone-950">
+              会議音声から議事録を作る場合
+            </h2>
+            <p className="mt-3 leading-7 text-stone-700">
+              文字起こしサービスを検討するなら、担当者・締切・数量を含む短い会話を用意し、文字起こしの待ち時間と、聞き直して修正する時間を分けて計ると比較できます。
+            </p>
+            <p className="mt-4 text-sm leading-6 text-stone-700">
+              <strong className="mr-2">広告</strong>
+              {nottaAd.disclosure}
+            </p>
+            <div
+              className="mt-2 text-sm font-bold text-teal-800 [&_a]:inline-block [&_a]:py-2 [&_a]:underline [&_a]:underline-offset-4"
+              dangerouslySetInnerHTML={{ __html: nottaAd.html }}
+            />
+          </aside>
         </Section>
       )}
 
