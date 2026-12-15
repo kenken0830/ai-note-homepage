@@ -1,42 +1,90 @@
-import Link from "next/link";
-import { headerNavigation } from "@/data/navigation";
-import { CtaButton } from "@/components/CtaButton";
-import { siteConfig } from "@/config/site";
+"use client";
 
-export function SiteHeader() {
-  return (
-    <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-        <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="text-lg leading-tight font-bold text-stone-950">
-            {siteConfig.name}
-          </Link>
-          <div className="lg:hidden">
-            <CtaButton href="/free" variant="primary" className="min-h-10 px-4 py-2">
-              無料キット
-            </CtaButton>
-          </div>
-        </div>
-        <nav
-          aria-label="Primary navigation"
-          className="-mx-5 flex gap-5 overflow-x-auto px-5 pb-1 text-sm font-semibold text-stone-700 lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-x-5 lg:gap-y-2 lg:overflow-visible lg:px-0 lg:pb-0"
+import { Suspense, useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { EditorialLink } from "@/components/EditorialLink";
+import { editorialDestinations, editorialLocale, mainDestinations } from "@/data/editorialNavigation";
+
+function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: string | null }) {
+  const { language, home, tools, switchTo } = editorialLocale(pathname, queryLanguage);
+  const english = language === "en";
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const nav = mainDestinations.map((purpose) => {
+    const destination = editorialDestinations[purpose];
+    return (
+      <li key={purpose}>
+        <EditorialLink
+          href={purpose === "tools" ? tools : destination.href}
+          aria-current={pathname === destination.href || pathname.startsWith(destination.href + "/") ? "page" : undefined}
+          purpose={purpose}
+          placement="site_header"
+          onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
         >
-          {headerNavigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="shrink-0 transition hover:text-teal-700"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {destination[language]}
+        </EditorialLink>
+      </li>
+    );
+  });
+
+  return (
+    <header className="editorial-header" lang={language}>
+      <div className="editorial-shell editorial-masthead">
+        <a className="editorial-skip" href="#main-content">
+          {english ? "Skip to content" : "本文へ移動"}
+        </a>
+        <EditorialLink href={home} className="editorial-brand" purpose="home" placement="site_header">
+          Tasmio<span> AI</span>
+        </EditorialLink>
+        <nav className="editorial-desktop-nav" aria-label={english ? "Main menu" : "メインメニュー"}>
+          <ul>{nav}</ul>
         </nav>
-        <div className="hidden shrink-0 lg:block">
-          <CtaButton href="/free" variant="primary">
-            無料キット
-          </CtaButton>
+        <div className="editorial-header-actions">
+          <EditorialLink href={switchTo} hrefLang={english ? "ja" : "en"} lang={english ? "ja" : "en"}
+            purpose="language" placement="site_header" className="editorial-language">
+            {english ? "日本語" : "English"}
+          </EditorialLink>
+          <EditorialLink href="/free" purpose="free" placement="site_header" className="editorial-compact-button">
+            {editorialDestinations.free[language]}
+          </EditorialLink>
         </div>
+        <details key={pathname + language} className="editorial-mobile-nav">
+          <summary>
+            <span className="editorial-menu-icon" aria-hidden="true" />
+            <span className="sr-only">{english ? "Menu" : "メニュー"}</span>
+          </summary>
+          <nav aria-label={english ? "Mobile menu" : "モバイルメニュー"}>
+            <ul>
+              {nav}
+              <li className="editorial-menu-free">
+                <EditorialLink href="/free" purpose="free" placement="site_header"
+                  onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}>
+                  {editorialDestinations.free[language]}
+                </EditorialLink>
+              </li>
+            </ul>
+          </nav>
+        </details>
       </div>
     </header>
+  );
+}
+
+function HeaderWithLanguage({ pathname }: { pathname: string }) {
+  const search = useSearchParams();
+  return <Header pathname={pathname} queryLanguage={search.get("lang")} />;
+}
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  if (pathname !== "/tools") return <Header pathname={pathname} queryLanguage={null} />;
+
+  return (
+    <Suspense fallback={<Header pathname={pathname} queryLanguage={null} />}>
+      <HeaderWithLanguage pathname={pathname} />
+    </Suspense>
   );
 }

@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { products } from "@/data/products";
+import { RelatedDestinations } from "@/components/RelatedDestinations";
 
 export const metadata: Metadata = {
   title: "はじめてのAIノート導入",
@@ -36,11 +37,12 @@ export default function StartPage() {
     <main>
       <PageHero
         eyebrow="Start"
-        title="はじめてのAIノートは、読む順番から決める。"
-        description="AIツール名からではなく、会議メモ、読書、記事作成、調査など、やりたいことからAI活用を選びます。AIノートは、その結果を整理して再利用する入口です。"
-        primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases" }}
-        secondaryCta={{ label: "無料キットを見る", href: "/free" }}
+        title="はじめての方へ"
+        description="会議メモや調査など、試したい仕事をひとつ選びます。実践ガイドの手順を読み、無料キットで結果を整理できます。"
+        primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases", trackingId: "start_hero_cases" }}
+        secondaryCta={{ label: "無料キットを見る", href: "/free", trackingId: "start_hero_free", eventName: "free_kit_click" }}
       />
+      <RelatedDestinations destinations={["tools", "products", "updates"]} placement="start_related" />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <SectionHeading
