@@ -5,7 +5,7 @@ export const editorialDestinations = {
   },
   tools: {
     href: "/tools", ja: "AIツール比較", en: "Compare AI tools",
-    description: "文章・音声・動画など、10分野の選び方を調べる。",
+    description: "業務自動化・音声・動画など、11分野の選び方を調べる。",
   },
   products: {
     href: "/products", ja: "商品", en: "Products",

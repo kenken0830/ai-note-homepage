@@ -1,3 +1,4 @@
+import { Finder, Matrix } from "./Comparison";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,8 +17,8 @@ type ToolsPageProps = {
 const pageCopy = {
   ja: {
     title: "用途と費用で選ぶ、AIツール比較",
-    description: "音声、動画、開発、3Dなど10分野。試す条件と、やり直しまで含めた費用の見方をまとめました。",
-    jump: "10分野から選ぶ",
+    description: "映像、音楽、3D、業務自動化など11分野・33候補。得意な作業と課金単位を比べ、やり直しを含めた費用を試算できます。",
+    jump: "11分野から選ぶ",
     choices: "選ぶ条件",
     trial: "購入前に試すこと",
     cost: "費用の見方",
@@ -29,8 +30,8 @@ const pageCopy = {
   },
   en: {
     title: "Compare tools by task and total cost",
-    description: "Ten guides, from narration and video to coding and 3D. See what to test and how to budget for rework before you buy.",
-    jump: "Explore the ten guides",
+    description: "Compare 33 options across 11 fields, from video and music to 3D and automation. Run a common test and estimate costs including rework.",
+    jump: "Explore all 11 guides",
     choices: "When to choose",
     trial: "What to test before paying",
     cost: "How to price it",
@@ -118,29 +119,20 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
           </figure>
         </div>
 
-        <nav id="guide-index" aria-label={copy.jump} className="scroll-mt-24 py-7">
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-3 lg:grid-cols-5">
-            {comparisonGuides.map((guide) => (
-              <li key={guide.id}>
-                <a href={`#${guide.id}`} className={`block min-h-11 py-2.5 text-sm ${blueLink}`}>
-                  {guide.title[language]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <Finder language={language} />
 
         {comparisonGuides.map((guide) => (
           <article
             key={guide.id}
             id={guide.id}
             aria-labelledby={`${guide.id}-heading`}
-            className="grid scroll-mt-24 gap-5 border-t border-[#bec7d2] py-8 sm:py-11 lg:grid-cols-[0.8fr_2.2fr] lg:gap-10"
+            className="grid scroll-mt-24 gap-5 border-t border-[#bec7d2] py-8 sm:py-11 lg:gap-2"
           >
             <h2 id={`${guide.id}-heading`} className="break-words font-serif text-3xl font-bold leading-tight">
               {guide.title[language]}
             </h2>
             <div className="min-w-0">
+              <Matrix id={guide.id} language={language} />
               <dl className="grid gap-5 sm:grid-cols-3 sm:gap-x-6">
                 <div>
                   <dt className="font-bold">{copy.choices}</dt>
@@ -167,6 +159,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
                 </Link>
               )}
             </div>
+            <a href="#guide-index" className={blueLink}>{copy.jump} ↑</a>
           </article>
         ))}
 

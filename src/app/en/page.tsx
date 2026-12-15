@@ -6,7 +6,7 @@ import { guideDestinations, toolsGuideHref } from "@/data/comparisonGuides";
 
 const pageTitle = "Compare tools for creative and everyday work";
 const pageDescription =
-  "Tasmio AI’s English guide to comparing tools across ten fields, with links to published work, products and commissions.";
+  "Tasmio AI’s English guide to comparing tools across 11 fields, with links to published work, products and commissions.";
 const shareImage = "/studio-hero.webp";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function EnglishPage() {
             Compare tools for the work you do.
           </h1>
           <p className="mt-5 max-w-[55ch] text-lg leading-8 text-[#495564]">
-            Choose from ten practical guides, from narration and 3D assets to meeting notes and courses. Compare what each workflow needs and what it costs to finish.
+            Choose from 11 practical guides, from narration and 3D assets to meeting notes and courses. Compare what each workflow needs and what it costs to finish.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <CtaButton
