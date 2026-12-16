@@ -1,6 +1,6 @@
 "use client";
 import {studioAction} from "./StudioEvent";
-import {useState} from "react";
+import {useId,useState} from "react";
 
 export function LayoutLab({en=false}:{en?:boolean}){
  const [angle,turn]=useState(-31),[rows,rearrange]=useState(3);
@@ -22,11 +22,80 @@ export function LayoutLab({en=false}:{en?:boolean}){
  </div>
 }
 
-export function Film({id,title,en=false}:{id:string;title:string;en?:boolean}){
+type FilmExcerpt = { startSeconds: number; endSeconds: number };
+
+export function Film({id,title,en=false,excerpt}:{
+ id:string;title:string;en?:boolean;excerpt?:FilmExcerpt;
+}){
+ if(excerpt) return <ExcerptFilm id={id} title={title} excerpt={excerpt}/>;
+ return <FullFilm id={id} title={title} en={en}/>;
+}
+
+function FullFilm({id,title,en}:{id:string;title:string;en:boolean}){
  const [play,set]=useState(false);
  return <div className="film">{play?<iframe allowFullScreen referrerPolicy="strict-origin-when-cross-origin" title={title} src={"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1"} allow="autoplay; encrypted-media; picture-in-picture"/>:
  <button type="button" onClick={()=>{studioAction("player_requested",id,en);set(true)}}><span aria-hidden>▶</span> {en?"Load YouTube player":"YouTubeで再生する"}<small>{title}</small></button>}
  <a href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noreferrer">{en?"Watch on YouTube ↗":"別画面で見る ↗"}</a></div>
+}
+
+function ExcerptFilm({ id, title, excerpt }: { id: string; title: string; excerpt: FilmExcerpt }) {
+  const headingId = useId();
+  const playerId = useId();
+  const [mode, setMode] = useState<"excerpt" | "full" | null>(null);
+  const seconds = excerpt.endSeconds - excerpt.startSeconds;
+  const videoUrl = `https://www.youtube.com/watch?v=${id}`;
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+  const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800";
+
+  function toggleFullVideo() {
+    if (mode !== "full") studioAction("player_requested", id, false);
+    setMode(mode === "full" ? null : "full");
+  }
+
+  return (
+    <section aria-labelledby={headingId} className="rounded-lg border border-stone-200 bg-stone-50 px-4 py-4 sm:p-5">
+      <h2 id={headingId} className="text-lg font-semibold leading-snug text-stone-950">英語ナレーションを試聴</h2>
+      <p className="mt-1 text-sm leading-6 text-stone-700">
+        <span lang="en">{title}</span> の{Math.floor(excerpt.startSeconds / 60)}分{excerpt.startSeconds % 60}秒から約{seconds}秒間、英語の読み上げを聞けます。再生時にYouTubeを読み込みます。
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button
+          type="button"
+          aria-expanded={mode === "excerpt"}
+          aria-controls={playerId}
+          onClick={() => setMode(mode === "excerpt" ? null : "excerpt")}
+          className={`min-h-11 rounded-md bg-teal-900 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 ${focusClass}`}
+        >
+          {mode === "excerpt" ? "試聴を閉じる" : `約${seconds}秒を再生`}
+        </button>
+        <button
+          type="button"
+          aria-expanded={mode === "full"}
+          aria-controls={playerId}
+          onClick={toggleFullVideo}
+          className={`min-h-11 text-sm font-semibold text-teal-800 underline underline-offset-4 ${focusClass}`}
+        >
+          {mode === "full" ? "全編を閉じる" : "全編を再生"}
+        </button>
+        <a href={videoUrl} target="_blank" rel="noreferrer" className={`inline-flex min-h-11 items-center text-sm font-semibold text-teal-800 underline underline-offset-4 ${focusClass}`}>
+          別画面で見る <span aria-hidden="true" className="ml-1">↗</span>
+        </a>
+      </div>
+      <div id={playerId} hidden={!mode}>
+        {mode && (
+          <iframe
+            key={mode}
+            title={mode === "excerpt" ? `${title}（約${seconds}秒の試聴）` : title}
+            src={mode === "excerpt" ? `${embedUrl}&start=${excerpt.startSeconds}&end=${excerpt.endSeconds}` : embedUrl}
+            className="mt-3 aspect-video w-full rounded bg-stone-950"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        )}
+      </div>
+    </section>
+  );
 }
 
 export function VoiceLab({en=false}:{en?:boolean}){

@@ -54,8 +54,9 @@ export default function ElevenLabsReviewPage() {
         <p className="text-base leading-8 sm:text-lg">
           5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。{sample.period}に公開した{sample.videoCount}本を測った目安です。
         </p>
+        <Film id={exampleVideo.id} title={exampleVideo.title} excerpt={exampleVideo.excerpt} />
       </header>
- <Film id="QCksGOy2TxY" title={exampleVideo.title}/><VoiceLab/>
+      <VoiceLab />
 
       <section className="space-y-3" aria-labelledby="plans-heading">
         <h2 id="plans-heading" className="text-2xl font-semibold text-stone-950">プラン別の料金と作れる本数</h2>
