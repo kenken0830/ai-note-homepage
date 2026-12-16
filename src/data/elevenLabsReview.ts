@@ -19,6 +19,8 @@ export const elevenLabsReview = {
   exampleVideo: {
     title: "NotebookLM: One Notebook per Decision",
     url: "https://www.youtube.com/watch?v=QCksGOy2TxY",
+    id: "QCksGOy2TxY",
+    excerpt: { startSeconds: 130, endSeconds: 146 },
     duration: "約5分8秒",
     characters: 4_938,
   },
