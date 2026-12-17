@@ -11,7 +11,7 @@ import { publishedAiUseCases } from "@/data/aiUseCaseRegistry";
 import { comparisonGuides } from "@/data/comparisonGuides";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
 import { freeKitFiles } from "@/data/freeKit";
-import { adBearingArticles, adNotice } from "@/data/jobs";
+import { adBearingArticles } from "@/data/jobs";
 
 export const metadata: Metadata = {
   title: "運営者について",
@@ -188,7 +188,7 @@ export default function AboutPage() {
                       ElevenLabsの記事
                       <sup aria-hidden="true">※</sup>
                     </Link>
-                    は、{sample.period}に公開した自社動画{sample.videoCount}本の台本の字数を数えたものです。
+                    は、公開した自社動画{sample.videoCount}本（対象期間 {sample.period}）の台本の字数を数えたものです。
                   </span>
                 </li>
                 <li>
@@ -209,15 +209,12 @@ export default function AboutPage() {
               <p className="tm-lead">
                 ElevenLabsの解説記事と、Nottaを案内する議事録の記事では、記事冒頭とリンク直前に広告であることを表示しています。
               </p>
-              <p className="tm-lead mt-3">
-                一覧や案内のページからこの{adBearingArticles.length}本へ進むリンクには、「{adNotice}」という案内を添えています。一覧では※で示しています。
-              </p>
               <div className="mt-5 max-w-[46rem]">
                 <JobIndex items={adBearingArticles} noteId="about-ad-note" />
               </div>
               <p className="mt-4">
                 <Link href="/legal" className="tm-link tm-link-row">
-                  アクセス解析と広告の計測については「広告、プライバシーと外部サービスについて」に書いています
+                  「広告、プライバシーと外部サービスについて」を読む<span aria-hidden="true">→</span>
                 </Link>
               </p>
             </Chapter>

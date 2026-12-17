@@ -60,7 +60,7 @@ const pageEntries: SearchEntry[] = [
   },
   {
     title: "はじめての方へ",
-    text: "最初の5ステップと、目的別にどのページを開くかの案内。",
+    text: "最初の進め方と、目的別にどのページを開くかの案内。",
     href: "/start",
     kind: "案内",
     keys: "初心者 入門 読む順番 使い方",
@@ -81,7 +81,7 @@ const pageEntries: SearchEntry[] = [
   },
   {
     title: "ワークフロー",
-    text: "会議メモから議事録、読書メモから学習ノートなど、5つの作業の流れ。",
+    text: "会議メモから議事録、読書メモから学習ノートなど、作業ごとの流れ。",
     href: "/workflows",
     kind: "資料",
     keys: "手順 流れ 業務",

@@ -46,7 +46,7 @@ export default function GuidesPage() {
       <PageHero
         eyebrow="考え方の整理"
         title="AIノート完全ガイド。"
-        description="AIノートの考え方を、4つの節と1枚の型で整理します。やりたいこと別の手順は「仕事別の手順」、そのまま貼れる依頼文は「プロンプト集」、作業の流れは「ワークフロー」に分けています。"
+        description={`AIノートの考え方を、${guideSections.length}つの節と1枚の型で整理します。やりたいこと別の手順は「仕事別の手順」、そのまま貼れる依頼文は「プロンプト集」、作業の流れは「ワークフロー」に分けています。`}
         primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases" }}
         secondaryCta={{ label: "無料キットを見る", href: "/free" }}
       />
@@ -87,7 +87,7 @@ export default function GuidesPage() {
                 </h2>
               </div>
               <p className="tm-lead">
-                無料キットの基本テンプレートは、ここまでの考え方を6つの欄にしたものです。上から順に埋めると、AIに渡す素材と、あとで使う自分の判断が1枚に残ります。
+                無料キットの基本テンプレートは、ここまでの考え方を{noteTemplateOutline.length}つの欄にしたものです。上から順に埋めると、AIに渡す素材と、あとで使う自分の判断が1枚に残ります。ファイルの末尾には、関連ページへのリンクも載せています。
               </p>
               <ol className="tm-steps mt-5 max-w-[46rem]">
                 {noteTemplateOutline.map((item) => (

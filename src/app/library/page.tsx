@@ -69,6 +69,7 @@ const themes = [...new Set(publishedContentAssets.map((asset) => asset.topicSlug
 const posts = [...notePosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 const adNoteId = "library-ad-note";
+const kitCompanions = guideJobs(kitCompanionSlugs);
 const showsAdNote = posts.some((post) =>
   [
     ...(post.relatedUseCaseSlug ? [`/ai-use-cases/${post.relatedUseCaseSlug}`] : []),
@@ -116,12 +117,12 @@ export default function LibraryPage() {
           </div>
           <div>
             <SectionHeading
-              eyebrow="まず読む3本"
-              title="無料キットを当てはめやすい手順"
-              description="会議メモ、週報、依頼文の3つは、無料キットのテンプレートをそのまま使えます。"
+              eyebrow={`まず読む${kitCompanions.length}本`}
+              title="無料キットと合わせて読む手順"
+              description="会議メモ、週報、依頼文づくりの手順です。基本テンプレートの「AIへの依頼」に手順ページの依頼文を、「今日の入力」に自分のメモを入れて試せます。"
             />
             <div className="mt-6">
-              <JobIndex items={guideJobs(kitCompanionSlugs)} noteId="library-guides-ad-note" />
+              <JobIndex items={kitCompanions} noteId="library-guides-ad-note" />
             </div>
             <p className="mt-4">
               <Link href="/ai-use-cases" className="tm-link tm-link-row">

@@ -50,11 +50,11 @@ export default function FreePage() {
           <div>
             <SectionHeading
               eyebrow="キットの中身"
-              title="5つのファイルを、開く順に"
-              description="全部を読む必要はありません。上から3つを順に開けば、その日のうちに1枚目のAIノートを作れます。"
+              title={`${freeKitFiles.length}つのファイルを、開く順に`}
+              description="全部を読む必要はありません。まずテンプレート、次にプロンプト、最後に1週間導入ガイドの順で進めます。"
             />
             <p className="tm-note mt-5">
-              ファイルはMarkdown形式のテキストです。ブラウザでそのまま読めて、メモアプリやエディタに貼り付けて使えます。メールアドレスの登録は不要です。
+              ファイルはMarkdown形式のテキストです。メモアプリやエディタに貼り付けて使えます。メールアドレスの登録は不要です。
             </p>
           </div>
           <ol className="tm-steps">

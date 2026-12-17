@@ -20,7 +20,7 @@ export default function ConsultingPage() {
       <PageHero
         eyebrow="個別相談"
         title="個別相談・導入支援は現在停止しています。"
-        description="個別の相談や導入支援は受け付けていません。自分で使える無料キット、有料note、BOOTHの買い切り商品を用意しています。"
+        description="個別の相談や導入支援は受け付けていません。いま入手できる無料キットと販売中の商品は、商品一覧にまとめています。"
         primaryCta={{ label: "商品一覧へ", href: "/products", trackingId: "consulting_hero_products" }}
         secondaryCta={{ label: "無料キットを見る", href: "/free", trackingId: "consulting_hero_free", eventName: "free_kit_click" }}
       />

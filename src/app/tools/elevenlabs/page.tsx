@@ -73,7 +73,7 @@ export default function ElevenLabsReviewPage() {
           </div>
           <div>
             <dt>字数を数えた台本</dt>
-            <dd>{sample.period}に公開した{sample.videoCount}本</dd>
+            <dd>公開した{sample.videoCount}本（対象期間 {sample.period}）</dd>
           </div>
         </dl>
       </header>
