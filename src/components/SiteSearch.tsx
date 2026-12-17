@@ -85,7 +85,7 @@ export function SiteSearch({
 
       {examples.length ? (
         <p className="tm-search-examples">
-          <span>例</span>
+          <span className="sr-only">語の例</span>
           {examples.map((example) => (
             <button
               key={example}
