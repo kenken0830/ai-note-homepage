@@ -314,8 +314,10 @@
   border-top: 0;
 }
 
-/* 「編集・検証について」のボタンは、広い画面では文字幅にする（段の幅いっぱいに伸ばさない） */
+/* 無料キットの帯と「編集・検証について」のボタンは、広い画面では文字幅にする（段の幅いっぱいに伸ばさない）。
+   帯は section の直下、「編集・検証について」は section > div の下に並びがある。 */
 @media (min-width: 40rem) {
+  .tm-guide main > section > .grid.gap-6 > a,
   .tm-guide main > section > div > .grid.gap-6 > a {
     justify-self: start;
   }
