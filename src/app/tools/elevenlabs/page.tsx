@@ -197,7 +197,7 @@ export default function ElevenLabsReviewPage() {
         <h2 id="alternative-heading">代わりの道具</h2>
         <p>私たちは日本語のナレーションに Fish Audio を使っています。声の聞き比べはしていません。</p>
         <p>
-          <Link href="/tools#voice" className="tm-link">ナレーションの候補を同じ課題で比べる</Link>
+          <Link href="/tools#voice" className="tm-link tm-link-row">ナレーションの候補を同じ課題で比べる</Link>
         </p>
       </section>
 

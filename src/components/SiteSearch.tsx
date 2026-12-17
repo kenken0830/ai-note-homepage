@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/siteIndex";
 
 type SiteSearchProps = {
@@ -39,6 +39,8 @@ export function SiteSearch({
   const statusId = `${inputId}-status`;
   const noteId = `${inputId}-note`;
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const terms = query.trim().split(/\s+/).filter(Boolean).map(normalize);
   const matches = terms.length
@@ -54,11 +56,30 @@ export function SiteSearch({
     <form
       role="search"
       className="tm-search"
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={(event) => {
+        // Enterで最初の結果へ移る。入力した語は送信しない。
+        event.preventDefault();
+        listRef.current?.querySelector("a")?.focus();
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && query) {
           event.preventDefault();
           setQuery("");
+          inputRef.current?.focus();
+          return;
+        }
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        // 上下の矢印キーで、入力欄と結果のあいだを行き来する
+        const links = [...(listRef.current?.querySelectorAll("a") ?? [])];
+        if (!links.length) return;
+        const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+        if (event.target === inputRef.current && event.key === "ArrowDown") {
+          event.preventDefault();
+          links[0].focus();
+        } else if (index >= 0) {
+          event.preventDefault();
+          const next = event.key === "ArrowDown" ? links[index + 1] : index === 0 ? inputRef.current : links[index - 1];
+          next?.focus();
         }
       }}
     >
@@ -68,6 +89,7 @@ export function SiteSearch({
       <div className="tm-search-field">
         <input
           id={inputId}
+          ref={inputRef}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -108,7 +130,7 @@ export function SiteSearch({
       </p>
 
       {shown.length ? (
-        <ul className="tm-search-results">
+        <ul ref={listRef} className="tm-search-results">
           {shown.map((entry) => (
             <li key={entry.href}>
               <Link href={entry.href} aria-describedby={entry.ad && adNotice ? noteId : undefined}>

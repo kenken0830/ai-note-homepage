@@ -116,18 +116,19 @@ export default function GuidesPage() {
             title="考え方を、実際の仕事で使う"
             description="ここまでは考え方の整理です。具体的な進め方は、目的に合わせて次のページを開いてください。"
           />
-          <dl className="tm-facts">
+          <ul className="tm-index">
             {guideNextPages.map((page) => (
-              <div key={page.href}>
-                <dt>
-                  <Link href={page.href} className="tm-link">
-                    {page.label}
-                  </Link>
-                </dt>
-                <dd>{page.text}</dd>
-              </div>
+              <li key={page.href}>
+                <Link href={page.href} className="tm-index-row">
+                  <span className="tm-index-title">{page.label}</span>
+                  <span className="tm-index-text">{page.text}</span>
+                  <span className="tm-index-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </Section>
 

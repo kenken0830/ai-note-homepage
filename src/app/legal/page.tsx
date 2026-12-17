@@ -332,7 +332,7 @@ function PrivacyPolicy({ policy }: { policy: Policy }) {
 
                 href="https://tools.google.com/dlpage/gaoptout"
 
-                className="font-semibold text-stone-950 underline underline-offset-4"
+                className="inline-flex min-h-11 items-center font-semibold text-stone-950 underline underline-offset-4"
 
                 rel="noopener"
 

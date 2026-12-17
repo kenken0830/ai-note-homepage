@@ -152,18 +152,19 @@ export default function AboutPage() {
               </dl>
 
               <h3 className="mt-9 font-serif text-lg font-bold text-stone-950">このサイトに置いているもの</h3>
-              <dl className="tm-facts mt-3 max-w-[46rem]">
+              <ul className="tm-index mt-3 max-w-[46rem]">
                 {contents.map((item) => (
-                  <div key={item.href}>
-                    <dt>
-                      <Link href={item.href} className="tm-link">
-                        {item.label}
-                      </Link>
-                    </dt>
-                    <dd>{item.text}</dd>
-                  </div>
+                  <li key={item.href}>
+                    <Link href={item.href} className="tm-index-row">
+                      <span className="tm-index-title">{item.label}</span>
+                      <span className="tm-index-text">{item.text}</span>
+                      <span className="tm-index-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </Chapter>
 
             <Chapter no={2} id="editing" title="記事の確かめ方">

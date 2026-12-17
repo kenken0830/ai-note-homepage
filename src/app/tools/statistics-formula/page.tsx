@@ -53,10 +53,10 @@ export default function StatisticsFormulaPage() {
         <section className="space-y-3" aria-labelledby="sources-title">
           <h2 id="sources-title" className="text-2xl font-bold text-stone-950">出典</h2>
           <p>式と境目の値は、米国国立標準技術研究所（NIST）の資料で確認しました。例題の場面とデータは架空です。</p>
-          <ul className="list-disc space-y-1 pl-6">
+          <ul className="list-disc pl-6">
             {sources.map(([label, path]) => (
               <li key={path}>
-                <a href={`https://www.itl.nist.gov/div898/handbook/${path}`} className={linkClass}>{label}</a>
+                <a href={`https://www.itl.nist.gov/div898/handbook/${path}`} className={`inline-flex min-h-11 items-center ${linkClass}`}>{label}</a>
               </li>
             ))}
           </ul>

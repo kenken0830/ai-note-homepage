@@ -168,6 +168,16 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
                     <span aria-hidden="true">→</span>
                   </Link>
                 )}
+                {guide.example && (
+                  <Link
+                    href={guide.example.href}
+                    hrefLang={guide.example.hrefLang}
+                    className="tm-link tm-link-row"
+                  >
+                    {guide.example.label[language]}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                )}
                 <a href="#guide-index" className="tm-link tm-link-row">
                   {copy.back}
                   <span aria-hidden="true">↑</span>

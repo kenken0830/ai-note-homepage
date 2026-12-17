@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools/meshy" },
 };
 
-function Official({ href, children }: { href: string; children: string }) {
+function Official({ href, children, row = false }: { href: string; children: string; row?: boolean }) {
   return (
-    <ExternalLink href={href} className="tm-link" medium="tool_review">
+    <ExternalLink href={href} className={row ? "tm-link tm-link-row" : "tm-link"} medium="tool_review">
       {children}
     </ExternalLink>
   );
@@ -195,10 +195,10 @@ export default function MeshyGuidePage() {
           たとえば「ふたが閉じた無地の収納箱。正面に小さな取っ手が一つ」。横からの厚みと底の平らさを見て、色なしの形で足りるかを判断します。形で足りるなら無料版から。色付きの状態で保存したいと決まったら、Proの料金と条件を見てください。
         </p>
         <p>
-          <Official href={links.pricing}>Meshy公式でプランを確認する</Official>
+          <Official href={links.pricing} row>Meshy公式でプランを確認する</Official>
         </p>
         <p>
-          <Link href="/tools#3d" className="tm-link">3D素材の候補を同じ課題で比べる</Link>
+          <Link href="/tools#3d" className="tm-link tm-link-row">3D素材の候補を同じ課題で比べる</Link>
         </p>
       </section>
 

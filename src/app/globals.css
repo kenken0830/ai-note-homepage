@@ -389,8 +389,15 @@ a.tm-index-row:hover .tm-index-arrow {
   white-space: nowrap;
 }
 
+/* 2文字の項目でも押せる幅が44pxになるよう、左右に0.5remずつ広げる。
+   同じ量を負のマージンで打ち消すので、文字の位置と間隔は変わらない */
+.editorial-desktop-nav a {
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
+}
+
 .editorial-desktop-nav a[aria-current] {
-  box-shadow: inset 0 -2px var(--shu);
+  background: linear-gradient(var(--shu), var(--shu)) bottom / 100% 2px no-repeat content-box;
 }
 
 .editorial-desktop-nav a:hover,
@@ -1517,6 +1524,8 @@ a.tm-index-row:hover .tm-index-arrow {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
+  margin-inline: -0.5rem;
+  padding-inline: 0.5rem;
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
@@ -1527,7 +1536,7 @@ a.tm-index-row:hover .tm-index-arrow {
 }
 
 .tm-fieldbar ul a[aria-current] {
-  box-shadow: inset 0 -2px var(--shu);
+  background: linear-gradient(var(--shu), var(--shu)) bottom / 100% 2px no-repeat content-box;
   color: var(--blue);
 }
 
@@ -2107,6 +2116,12 @@ a.tm-index-row:hover .tm-index-arrow {
   margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
   border-top: 1px solid var(--line);
   padding-top: 1.25rem;
+}
+
+.tm-article-official a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 .tm-article-referral {

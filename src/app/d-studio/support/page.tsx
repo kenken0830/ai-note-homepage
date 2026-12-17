@@ -23,7 +23,7 @@ export default function DStudioSupportPage() {
         <div className="tm-shell">
           <Link
             href="/d-studio"
-            className="text-sm font-bold text-cyan-300 transition hover:text-cyan-100"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-cyan-300 transition hover:text-cyan-100"
           >
             ← D-Studio 3D Assets
           </Link>

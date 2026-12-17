@@ -48,6 +48,7 @@
 .studioFilms article>div:first-child{flex:1}
 .studioFilms h3{font-size:clamp(1.15rem,1.7vw,1.4rem)}
 .studioFilms p{margin:.5em 0}
+.studioFilms article>div:first-child a{display:inline-flex;min-height:44px;align-items:center}
 .studio .studioFilms small{margin-bottom:.35rem}
 .studioFilms + .tryLab{margin-top:2.5rem}
 
