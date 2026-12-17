@@ -267,7 +267,7 @@ export default function AboutPage() {
               公開済みの手順と更新情報から探せます。
             </h2>
             <p className="mt-3 max-w-2xl leading-8 text-stone-600">
-              やりたいこと別の実践手順、公開済みの検証ログ、サイトの更新内容を、
+              やりたいこと別の手順、公開している記事、サイトの更新内容を、
               それぞれの一覧から確認できます。
             </p>
           </div>

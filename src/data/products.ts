@@ -8,7 +8,7 @@ export const products: Product[] = [
     name: "AIノート無料スターターキット",
     type: "無料キット",
     description:
-      "AIノート基本テンプレート、プロンプト10個、1週間導入ガイドをまとめた入口商品です。",
+      "AIノート基本テンプレート、プロンプト10個、1週間導入ガイドをまとめた無料キットです。",
     audience: "AIノートをこれから始める個人、note読者",
     priceLabel: "無料",
     platform: "サイト内配布",
