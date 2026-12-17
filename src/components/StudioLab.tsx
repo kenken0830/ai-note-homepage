@@ -27,7 +27,7 @@ type FilmExcerpt = { startSeconds: number; endSeconds: number };
 export function Film({id,title,en=false,excerpt,headingLevel="h2"}:{
  id:string;title:string;en?:boolean;excerpt?:FilmExcerpt;headingLevel?:"h2"|"h3";
 }){
- if(excerpt) return <ExcerptFilm id={id} title={title} excerpt={excerpt} headingLevel={headingLevel}/>;
+ if(excerpt) return <ExcerptFilm id={id} title={title} en={en} excerpt={excerpt} headingLevel={headingLevel}/>;
  return <FullFilm id={id} title={title} en={en}/>;
 }
 
@@ -38,8 +38,8 @@ function FullFilm({id,title,en}:{id:string;title:string;en:boolean}){
  <a href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noreferrer">{en?"Watch on YouTube ↗":"別画面で見る ↗"}</a></div>
 }
 
-function ExcerptFilm({ id, title, excerpt, headingLevel: Heading }: {
-  id: string; title: string; excerpt: FilmExcerpt; headingLevel: "h2" | "h3";
+function ExcerptFilm({ id, title, en, excerpt, headingLevel: Heading }: {
+  id: string; title: string; en: boolean; excerpt: FilmExcerpt; headingLevel: "h2" | "h3";
 }) {
   const headingId = useId();
   const playerId = useId();
@@ -49,17 +49,28 @@ function ExcerptFilm({ id, title, excerpt, headingLevel: Heading }: {
   const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
   const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700";
 
+  const startMinutes = Math.floor(excerpt.startSeconds / 60);
+  const startRest = excerpt.startSeconds % 60;
+
   function toggleFullVideo() {
-    if (mode !== "full") studioAction("player_requested", id, false);
+    if (mode !== "full") studioAction("player_requested", id, en);
     setMode(mode === "full" ? null : "full");
   }
 
   return (
     <section aria-labelledby={headingId} className="tm-listen border-y border-stone-900 bg-white px-4 py-4 sm:px-5 sm:py-5">
-      <Heading id={headingId} className="text-lg font-bold leading-snug text-stone-950">英語ナレーションを試聴</Heading>
-      <p className="mt-1 text-sm leading-7 text-stone-700">
-        <span lang="en">{title}</span> の{Math.floor(excerpt.startSeconds / 60)}分{excerpt.startSeconds % 60}秒から約{seconds}秒間、英語の読み上げを聞けます。再生時にYouTubeを読み込みます。
-      </p>
+      <Heading id={headingId} className="text-lg font-bold leading-snug text-stone-950">
+        {en ? "Listen to an English narration sample" : "英語ナレーションを試聴"}
+      </Heading>
+      {en ? (
+        <p className="mt-1 text-sm leading-7 text-stone-700">
+          About {seconds} seconds of narration, starting at {startMinutes}:{String(startRest).padStart(2, "0")} of “{title}”. The YouTube player loads only when you press play.
+        </p>
+      ) : (
+        <p className="mt-1 text-sm leading-7 text-stone-700">
+          <span lang="en">{title}</span> の{startMinutes}分{startRest}秒から約{seconds}秒間、英語の読み上げを聞けます。再生時にYouTubeを読み込みます。
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
           type="button"
@@ -69,7 +80,9 @@ function ExcerptFilm({ id, title, excerpt, headingLevel: Heading }: {
           className={`inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-teal-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-900 ${focusClass}`}
         >
           <span aria-hidden="true">{mode === "excerpt" ? "■" : "▶"}</span>
-          {mode === "excerpt" ? "試聴を閉じる" : `約${seconds}秒を再生`}
+          {mode === "excerpt"
+            ? (en ? "Close the sample" : "試聴を閉じる")
+            : (en ? `Play about ${seconds} seconds` : `約${seconds}秒を再生`)}
         </button>
         <button
           type="button"
@@ -78,17 +91,17 @@ function ExcerptFilm({ id, title, excerpt, headingLevel: Heading }: {
           onClick={toggleFullVideo}
           className={`min-h-12 text-sm font-bold text-teal-700 underline underline-offset-4 ${focusClass}`}
         >
-          {mode === "full" ? "全編を閉じる" : "全編を再生"}
+          {mode === "full" ? (en ? "Close the full video" : "全編を閉じる") : (en ? "Play the full video" : "全編を再生")}
         </button>
         <a href={videoUrl} target="_blank" rel="noreferrer" className={`inline-flex min-h-12 items-center text-sm font-bold text-teal-700 underline underline-offset-4 ${focusClass}`}>
-          別画面で見る <span aria-hidden="true" className="ml-1">↗</span>
+          {en ? "Watch on YouTube" : "別画面で見る"} <span aria-hidden="true" className="ml-1">↗</span>
         </a>
       </div>
       <div id={playerId} hidden={!mode}>
         {mode && (
           <iframe
             key={mode}
-            title={mode === "excerpt" ? `${title}（約${seconds}秒の試聴）` : title}
+            title={mode === "excerpt" ? (en ? `${title} (about ${seconds}-second sample)` : `${title}（約${seconds}秒の試聴）`) : title}
             src={mode === "excerpt" ? `${embedUrl}&start=${excerpt.startSeconds}&end=${excerpt.endSeconds}` : embedUrl}
             className="mt-3 aspect-video w-full bg-stone-950"
             referrerPolicy="strict-origin-when-cross-origin"

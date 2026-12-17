@@ -18,9 +18,9 @@ export default function DStudioSupportPage() {
   const supportHref = `mailto:${dStudioSupportEmail}?subject=${encodeURIComponent("D-Studio 3D Assets support request")}`;
 
   return (
-    <main className="bg-slate-50 text-slate-950">
-      <section className="border-b border-slate-800 bg-[#09101c] px-5 py-18 text-white sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
+    <main lang="en" className="bg-slate-50 text-slate-950">
+      <section className="border-b border-slate-800 bg-[#09101c] py-18 text-white sm:py-24">
+        <div className="tm-shell">
           <Link
             href="/d-studio"
             className="text-sm font-bold text-cyan-300 transition hover:text-cyan-100"
@@ -44,8 +44,8 @@ export default function DStudioSupportPage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.78fr_1.22fr]">
+      <section className="py-16 sm:py-24">
+        <div className="tm-shell grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
           <div>
             <p className="text-xs font-bold tracking-[0.22em] text-teal-700 uppercase">
               Support scope
@@ -64,8 +64,8 @@ export default function DStudioSupportPage() {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-white py-16 sm:py-24">
+        <div className="tm-shell">
           <div className="max-w-3xl">
             <p className="text-xs font-bold tracking-[0.22em] text-teal-700 uppercase">
               Before contacting support
@@ -90,8 +90,8 @@ export default function DStudioSupportPage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.78fr_1.22fr]">
+      <section className="py-16 sm:py-24">
+        <div className="tm-shell grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
           <div>
             <p className="text-xs font-bold tracking-[0.22em] text-teal-700 uppercase">
               Package details
@@ -115,8 +115,8 @@ export default function DStudioSupportPage() {
         </div>
       </section>
 
-      <section className="bg-[#09101c] px-5 py-16 text-white sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-[#09101c] py-16 text-white sm:py-24">
+        <div className="tm-shell">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="text-xs font-bold tracking-[0.22em] text-cyan-300 uppercase">
@@ -138,8 +138,8 @@ export default function DStudioSupportPage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.78fr_1.22fr]">
+      <section className="py-16 sm:py-24">
+        <div className="tm-shell grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
           <div>
             <p className="text-xs font-bold tracking-[0.22em] text-teal-700 uppercase">
               License and contact

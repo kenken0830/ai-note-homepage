@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function DStudioPage() {
   return (
-    <main className="bg-[#070b12] text-white">
+    <main lang="en" className="bg-[#070b12] text-white">
       <section className="relative isolate min-h-[calc(100svh-8rem)] overflow-hidden">
         <Image
           src="/d-studio/cqsa-cover.png"
@@ -41,7 +41,7 @@ export default function DStudioPage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,8,16,0.96)_0%,rgba(4,8,16,0.74)_42%,rgba(4,8,16,0.18)_76%,rgba(4,8,16,0.58)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#070b12] to-transparent" />
 
-        <div className="relative mx-auto flex min-h-[calc(100svh-8rem)] max-w-7xl items-end px-5 pb-20 pt-24 sm:px-8 sm:pb-24 lg:items-center lg:pb-16">
+        <div className="tm-shell relative flex min-h-[calc(100svh-8rem)] items-end pb-20 pt-24 sm:pb-24 lg:items-center lg:pb-16">
           <div className="max-w-3xl fade-up">
             <p className="text-xs font-bold tracking-[0.28em] text-cyan-300 uppercase sm:text-sm">
               Independent 3D asset label
@@ -80,8 +80,8 @@ export default function DStudioPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0a101a] px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr]">
+      <section className="border-y border-white/10 bg-[#0a101a] py-16 sm:py-24">
+        <div className="tm-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
             <p className="text-xs font-bold tracking-[0.24em] text-cyan-300 uppercase">
               Production standard
@@ -110,8 +110,8 @@ export default function DStudioPage() {
         </div>
       </section>
 
-      <section id="product-lines" className="px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-7xl">
+      <section id="product-lines" className="py-20 sm:py-28">
+        <div className="tm-shell">
           <div className="max-w-3xl">
             <p className="text-xs font-bold tracking-[0.24em] text-cyan-300 uppercase">
               Product lines
@@ -139,8 +139,8 @@ export default function DStudioPage() {
         </div>
       </section>
 
-      <section id="where-to-buy" className="border-t border-white/10 bg-[#0a101a] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
+      <section id="where-to-buy" className="border-t border-white/10 bg-[#0a101a] py-20 sm:py-24">
+        <div className="tm-shell">
           <p className="text-xs font-bold tracking-[0.24em] text-cyan-300 uppercase">
             Where to buy
           </p>
@@ -166,8 +166,8 @@ export default function DStudioPage() {
         </div>
       </section>
 
-      <section className="bg-[#d8fff8] px-5 py-18 text-slate-950 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+      <section className="bg-[#d8fff8] py-18 text-slate-950 sm:py-24">
+        <div className="tm-shell grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <p className="text-xs font-bold tracking-[0.24em] text-teal-800 uppercase">
             AI-assisted content
           </p>
@@ -185,22 +185,24 @@ export default function DStudioPage() {
         </div>
       </section>
 
-      <section className="px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 border-t border-white/15 pt-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.24em] text-cyan-300 uppercase">
-              Buyer support
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold sm:text-5xl">
-              Start with the package details. Then send a reproducible report.
-            </h2>
+      <section className="py-20 sm:py-28">
+        <div className="tm-shell">
+          <div className="flex flex-col gap-8 border-t border-white/15 pt-12 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold tracking-[0.24em] text-cyan-300 uppercase">
+                Buyer support
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold sm:text-5xl">
+                Start with the package details. Then send a reproducible report.
+              </h2>
+            </div>
+            <Link
+              href="/d-studio/support"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-100"
+            >
+              Read the support guide
+            </Link>
           </div>
-          <Link
-            href="/d-studio/support"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-100"
-          >
-            Read the support guide
-          </Link>
         </div>
       </section>
     </main>

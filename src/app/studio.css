@@ -10,8 +10,8 @@
 .studio h1{font-size:clamp(2rem,5vw,3.6rem)}
 .tryLab :is(h2,h3){font-size:clamp(1.2rem,2.1vw,1.5rem)}
 .studio small,.stageText p:first-child{font:700 .8125rem/1.6 var(--font-sans);letter-spacing:.1em;display:block;margin:0 0 .8rem;color:var(--ink-soft)}
-.studio a:not(.studioAction),.film a{color:var(--blue);text-decoration:underline;text-decoration-color:#8ba9da;text-underline-offset:.28em;font-weight:700}
-.studio a:not(.studioAction):hover,.film a:hover{text-decoration-color:currentColor}
+.studio a:not(.studioAction,.tm-index-row),.film a{color:var(--blue);text-decoration:underline;text-decoration-color:#8ba9da;text-underline-offset:.28em;font-weight:700}
+.studio a:not(.studioAction,.tm-index-row):hover,.film a:hover{text-decoration-color:currentColor}
 
 .stage{min-height:clamp(420px,38vw,620px);display:grid;align-items:center;position:relative;background:var(--night);color:#fff;isolation:isolate;overflow:hidden}
 .stage img{position:absolute;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 30%);z-index:-1}
@@ -30,7 +30,7 @@
 .studioNav,.studioEnd,.planBar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem}
 .studioNav{padding-block:.9rem;border-bottom:1px solid var(--line);font-size:.9375rem}
 .studioEnd{padding:1.5rem 0 0}
-.studioNav a,.studioEnd a,.projectLine,.film a{min-height:44px;display:flex;align-items:center}
+.studioNav a,.studioEnd a,.film a{min-height:44px;display:flex;align-items:center}
 .studioPair,.studioSection{padding-block:clamp(2.25rem,5vw,4.5rem);border-top:1px solid var(--line)}
 .studioNav + .studioPair{border-top:0}
 .studioPair{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
@@ -40,8 +40,28 @@
 .studio .studioSection .studioPair{width:100%;padding-inline:0;margin-top:2rem}
 .studioSection ol{list-style:decimal;margin:1.2rem 0 1.2rem 1.5rem}
 .studioSection li{margin:.7em 0}
-.projectLine{padding:1.1rem 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.projectLine b{color:var(--ink)}
+
+/* 試写室: 1本目を大きく、残りを2段組で並べる */
+.studioFilms{display:grid;gap:2.25rem clamp(2rem,4vw,3.5rem);margin-top:1.75rem}
+.studioFilms article{display:flex;flex-direction:column;gap:1rem;min-width:0;border-top:1px solid var(--line);padding-top:1.5rem}
+.studioFilms article:first-child{border-top-color:var(--ink)}
+.studioFilms article>div:first-child{flex:1}
+.studioFilms h3{font-size:clamp(1.15rem,1.7vw,1.4rem)}
+.studioFilms p{margin:.5em 0}
+.studio .studioFilms small{margin-bottom:.35rem}
+.studioFilms + .tryLab{margin-top:2.5rem}
+
+/* 自分で試す: 2つの例題を横に並べる */
+.studioLabs{display:grid;gap:1.75rem clamp(2rem,4vw,3.5rem);align-items:start}
+.studioLabs .tryLab{max-width:none}
+.studioListTitle{margin:2.75rem 0 .8rem;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.studioFacts{max-width:46rem;margin-top:1rem}
+.studio .studioFacts + .studioEnd{padding-top:1.75rem}
+@media(min-width:761px){
+ .studioFilms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studioFilms article:first-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
+}
+@media(min-width:900px){.studioLabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 試せる部品 */
 .tryLab{width:100%;max-width:44rem;margin:1.5rem 0 0;border:1px solid var(--line-firm);border-top:3px solid var(--blue);background:var(--paper-card);color:var(--ink);padding:clamp(1rem,3vw,1.6rem)}
@@ -99,6 +119,5 @@
  .stageText p{margin-bottom:1.2rem;font-size:.9375rem}
  .stage img{position:static;width:100%;height:min(62vw,38svh);object-position:50% 35%;mask-image:linear-gradient(to top,transparent,#000 14%)}
  .studioNav{gap:.1rem 1.2rem}
- .projectLine{display:grid;gap:.35rem}
 }
 @media(min-width:761px) and (max-width:1050px){.stage img{width:58%}.stageText h2{max-width:37vw}.stageText p{max-width:33vw}}

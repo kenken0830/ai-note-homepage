@@ -100,6 +100,12 @@
     word-break: auto-phrase;
   }
 
+  /* 英語のページ: 見出しは欧文のセリフ体を先に当てる（和文明朝の欧文字形より読みやすい） */
+  main[lang="en"],
+  .studio[lang="en"] {
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
   :where(p, li, dd, figcaption) {
     text-wrap: pretty;
   }

@@ -66,7 +66,8 @@ export const japaneseOnly = (purpose: EditorialDestination) => purpose !== "tool
 
 export function editorialLocale(pathname: string, queryLanguage: string | null) {
   const onTools = pathname === "/tools";
-  const language = /^\/en(?:\/|$)/.test(pathname) || (onTools && queryLanguage === "en") ? "en" : "ja";
+  // /d-studio は本文がすべて英語のため、ヘッダーとフッターも英語にする。
+  const language = /^\/(?:en|d-studio)(?:\/|$)/.test(pathname) || (onTools && queryLanguage === "en") ? "en" : "ja";
   return {
     language,
     home: language === "en" ? "/en" : "/",
