@@ -2008,6 +2008,17 @@ a.tm-index-row:hover .tm-index-arrow {
   }
 }
 
+/* 幅320pxの端末でも、5列の表が画面からはみ出さないようにする */
+@media (max-width: 22.5rem) {
+  .tm-article table {
+    font-size: 0.8125rem;
+  }
+
+  .tm-article :is(th, td) {
+    padding-inline: 0.2rem;
+  }
+}
+
 .tm-article :is(th, td).tm-num {
   text-align: right;
   white-space: nowrap;
@@ -2139,8 +2150,9 @@ a.tm-index-row:hover .tm-index-arrow {
   color: var(--ink);
 }
 
+/* 広告の説明文は、改修前と同じ16pxを保つ */
 .tm-article-referral p {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.85;
 }
 
