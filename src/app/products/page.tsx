@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
@@ -21,28 +22,14 @@ export default function ProductsPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Products"
+        eyebrow="いま入手できるもの"
         title="商品と無料キット"
         description="仕事で使える無料キットと、BOOTHで販売中の3D素材。各商品に配布先と販売先を掲載しています。"
         primaryCta={{ label: "無料キットから始める", href: "/free", trackingId: "products_hero_free", eventName: "free_kit_click" }}
         secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases", trackingId: "products_hero_cases" }}
       />
       <RelatedDestinations destinations={["tools", "works", "cases"]} placement="products_related" />
-      {featuredStoreProduct ? (
-        <Section className="editorial-section">
-          <div className="editorial-section-heading">
-            <div>
-              <h2>{featuredStoreProduct.title}</h2>
-              <p>FBX 291本で、床や棚、商品小物を組み合わせるコンビニ内装キット。完成シーンや当たり判定は付属しません。</p><a className="text-teal-800 underline" href="/works/yorube">配置を試して収録範囲を確認する →</a>
-            </div>
-            <CtaButton href={featuredStoreProduct.href} purpose="product_purchase"
-              trackingId={"product_" + featuredStoreProduct.id}>
-              よるべマートをBOOTHで見る
-            </CtaButton>
-          </div>
-        </Section>
-      ) : null}
-      {categories.map((category, index) => {
+      {categories.map((category) => {
         const categoryProducts = publicProducts.filter(
           (product) => product.type === category,
         );
@@ -51,9 +38,9 @@ export default function ProductsPage() {
         }
 
         return (
-          <Section key={category} tone={index % 2 === 0 ? "white" : "soft"}>
-            <h2 className="text-3xl font-semibold text-stone-950">{category}</h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <Section key={category}>
+            <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950">{category}</h2>
+            <div className="mt-6 grid gap-8">
               {categoryProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -61,6 +48,64 @@ export default function ProductsPage() {
           </Section>
         );
       })}
+      {featuredStoreProduct ? (
+        <Section tone="soft">
+          <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950">販売中の3D素材</h2>
+          <article className="mt-6 grid gap-6 border-y border-stone-900 py-7 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10">
+            <div>
+              <h3 className="text-2xl font-bold leading-snug text-stone-950">{featuredStoreProduct.title}</h3>
+              <p className="mt-3 max-w-[41rem] leading-[1.9] text-stone-600">
+                FBX 291本で、床や棚、商品小物を組み合わせるコンビニ内装キット。完成シーンや当たり判定は付属しません。
+              </p>
+              <p className="mt-3">
+                <Link href="/works/yorube" className="tm-link tm-link-row">
+                  配置を試して収録範囲を確認する<span aria-hidden="true">→</span>
+                </Link>
+              </p>
+              <div className="mt-4">
+                <CtaButton href={featuredStoreProduct.href} purpose="product_purchase"
+                  trackingId={"product_" + featuredStoreProduct.id}>
+                  よるべマートをBOOTHで見る
+                </CtaButton>
+              </div>
+            </div>
+            <dl className="tm-facts self-start text-sm">
+              <div>
+                <dt>収録内容</dt>
+                <dd>FBX 291本（床、棚、商品小物）</dd>
+              </div>
+              <div>
+                <dt>付属しないもの</dt>
+                <dd>完成シーン、当たり判定</dd>
+              </div>
+              <div>
+                <dt>価格と販売先</dt>
+                <dd>BOOTH。価格と収録内容は販売ページで確認できます。</dd>
+              </div>
+            </dl>
+          </article>
+        </Section>
+      ) : null}
+      <Section>
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">
+              このページに載せているもの
+            </h2>
+            <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
+              配布ページや販売ページが実際に開けるものだけを掲載しています。ほかのストアや記事の公開先は「作品と販売先」にまとめています。
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <CtaButton href="/works" variant="secondary" trackingId="products_works">
+              作品と販売先を見る
+            </CtaButton>
+            <CtaButton href="/tools" variant="secondary" trackingId="products_tools">
+              AIツールの比較を見る
+            </CtaButton>
+          </div>
+        </div>
+      </Section>
     </main>
   );
 }

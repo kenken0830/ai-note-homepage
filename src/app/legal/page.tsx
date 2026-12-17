@@ -296,23 +296,23 @@ function PrivacyPolicy({ policy }: { policy: Policy }) {
 
   return (
 
-    <article lang={policy.lang} className="rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <article lang={policy.lang} className="max-w-[46rem] border-t border-stone-900 pt-8">
 
-      <h2 className="text-2xl font-semibold text-stone-950">{policy.title}</h2>
+      <h2 className="text-[clamp(1.35rem,2.6vw,1.8rem)] font-bold leading-[1.5] text-stone-950">{policy.title}</h2>
 
-      <p className="mt-4 leading-7 text-stone-700">{policy.lead}</p>
+      <p className="mt-4 leading-8 text-stone-700">{policy.lead}</p>
 
       {policy.sections.map((section) => (
 
         <section key={section.heading} className="mt-8">
 
-          <h3 className="text-lg font-semibold text-stone-950">{section.heading}</h3>
+          <h3 className="text-lg font-bold text-stone-950">{section.heading}</h3>
 
-          {section.intro ? <p className="mt-3 leading-7 text-stone-700">{section.intro}</p> : null}
+          {section.intro ? <p className="mt-3 leading-8 text-stone-700">{section.intro}</p> : null}
 
           {section.items ? (
 
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-stone-700">
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-8 text-stone-700">
 
               {section.items.map((item) => (
 
@@ -384,10 +384,10 @@ export default function LegalPage() {
 
     <main>
 
-      <div className="mx-auto mt-6 max-w-7xl px-5 leading-7"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材はすでに外部ストアで販売しています。メルマガ登録・個別相談は休止中です。新しい広告や申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and consulting are closed.</p></div>
+      <div className="tm-shell mt-6 text-[0.9375rem] leading-7 text-stone-700"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材はすでに外部ストアで販売しています。メルマガ登録・個別相談は休止中です。新しい広告や申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and consulting are closed.</p></div>
       <PageHero
 
-        eyebrow="Legal"
+        eyebrow="法務・ポリシー"
 
         title="広告、プライバシーと外部サービスについて"
 
@@ -396,23 +396,23 @@ export default function LegalPage() {
       />
 
       <Section>
-        <p className="mb-6">作品の再生を選ぶとYouTubeに接続します。外部ストアでの購入には各ストアの条件が適用されます。<br/><span lang="en">Loading a player connects to YouTube. Purchases are subject to the terms of each store.</span></p>
+        <p className="mb-6 max-w-[46rem] leading-8">作品の再生を選ぶとYouTubeに接続します。外部ストアでの購入には各ストアの条件が適用されます。<br/><span lang="en">Loading a player connects to YouTube. Purchases are subject to the terms of each store.</span></p>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <dl className="tm-facts max-w-[52rem]">
 
           {legalItems.map(([title, text]) => (
 
-            <article key={title} className="rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm">
+            <div key={title}>
 
-              <h2 className="text-2xl font-semibold text-stone-950">{title}</h2>
+              <dt>{title}</dt>
 
-              <p className="mt-4 leading-7 text-stone-600">{text}</p>
+              <dd>{text}</dd>
 
-            </article>
+            </div>
 
           ))}
 
-        </div>
+        </dl>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
 
@@ -434,7 +434,7 @@ export default function LegalPage() {
 
       <Section id="privacy" tone="soft">
 
-        <div className="grid gap-6">
+        <div className="grid gap-14">
 
           {policies.map((policy) => (
 

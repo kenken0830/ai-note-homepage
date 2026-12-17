@@ -34,7 +34,7 @@ export const updates: UpdateItem[] = [
     date: "2026-06-21",
     title: "週報の下書きを作る詳細ページを公開しました",
     description:
-      "1週間の作業ログを、成果、課題、来週の予定、相談事項に分けて共有しやすい週報下書きへ整えるAI活用手順を、80点品質基準で公開しました。手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプト、内部リンクを揃えています。",
+      "1週間の作業ログを、成果、課題、来週の予定、相談事項に分けて共有しやすい週報下書きへ整えるAI活用手順を公開しました。手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
     href: "/ai-use-cases/make-weekly-report",
     category: "辞典",
   },
@@ -43,7 +43,7 @@ export const updates: UpdateItem[] = [
     date: "2026-06-17",
     title: "学習メモから復習問題を作る詳細ページを公開しました",
     description:
-      "学習メモを、穴埋め、説明、応用の3種類の復習問題に分けて理解確認へつなげるAI活用手順を、80点品質基準で公開しました。入力例、出力例、確認ポイント、よくある失敗、改善プロンプト、内部リンクを揃えています。",
+      "学習メモを、穴埋め、説明、応用の3種類の復習問題に分けて理解確認へつなげるAI活用手順を公開しました。入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
     href: "/ai-use-cases/make-review-quiz",
     category: "辞典",
   },
@@ -52,7 +52,7 @@ export const updates: UpdateItem[] = [
     date: "2026-05-21",
     title: "AIに任せられる定型作業を見つける詳細ページを公開しました",
     description:
-      "作業ログからAI向きの繰り返し作業、人間判断を残す部分、最初に試す小さな自動化候補を切り分ける手順を、80点品質基準で公開しました。手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
+      "作業ログからAI向きの繰り返し作業、人間判断を残す部分、最初に試す小さな自動化候補を切り分ける手順を公開しました。手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
     href: "/ai-use-cases/find-routine-automation",
     category: "辞典",
   },
@@ -89,7 +89,7 @@ export const updates: UpdateItem[] = [
     title:
       "比較表・チェックリスト・初心者向け言い換えの詳細ページを公開しました",
     description:
-      "AI活用辞典として「比較表で選択肢を整理する」「抜け漏れ防止チェックリストを作る」「初心者向けに言い換える」の3本を80点品質基準で公開しました。各ページに手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
+      "「比較表で選択肢を整理する」「抜け漏れ防止チェックリストを作る」「初心者向けに言い換える」の3本を公開しました。各ページに手順、コピペ用プロンプト、入力例、出力例、確認ポイント、よくある失敗、改善プロンプトを揃えています。",
     href: "/ai-use-cases",
     category: "辞典",
   },
@@ -109,7 +109,7 @@ export const updates: UpdateItem[] = [
     title:
       "AIエージェントにスキルファイルを渡す詳細ページを公開しました",
     description:
-      "繰り返し作業の目的、前提、手順、禁止事項、出力形式、確認項目を1つのMarkdownスキルファイルとして設計するAI活用手順を追加しました。/library のnote実験ログから関連AIユースケースとして参照できるようになります。",
+      "繰り返し作業の目的、前提、手順、禁止事項、出力形式、確認項目を1つのMarkdownスキルファイルとして設計するAI活用手順を追加しました。記事ライブラリに載せているnoteの記事から、この手順を開けます。",
     href: "/ai-use-cases/build-ai-agent-skill-file",
     category: "辞典",
   },
@@ -245,7 +245,7 @@ export const updates: UpdateItem[] = [
     date: "2026-04-27",
     title: "無料スターターキットをサイト内で公開しました",
     description:
-      "基本テンプレート、プロンプト10個、7日間導入ガイド、次に読む導線、暫定ライセンスをMarkdownで読めます。",
+      "基本テンプレート、プロンプト10個、7日間導入ガイド、次に読むページの案内、利用条件を、Markdownのファイルで読めます。",
     href: "/free",
     category: "無料キット",
   },
@@ -274,7 +274,7 @@ const publishedUseCaseHrefs = new Set(
 );
 
 const internalUpdatePattern =
-  /HP化|自動投稿プロジェクト|Backlog|スラッグ|handoff|ContentAsset|準備中|未接続|Codex|Skills|PR\s*#?\d+|automationRate|Phase\s*\d|自動改善PR|実装しました/i;
+  /HP化|自動投稿プロジェクト|Backlog|スラッグ|handoff|ContentAsset|準備中|未接続|Codex|Skills|PR\s*#?\d+|automationRate|Phase\s*\d|自動改善PR|実装しました|sitemap|robots\.txt|canonical|Vercel/i;
 
 export const publicUpdates = updates.filter((item) => {
   if (

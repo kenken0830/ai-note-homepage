@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getFormulaResult, questions } from "./formula";
 
-const headingClass = "scroll-mt-32 text-xl font-semibold leading-snug text-stone-950 sm:text-2xl lg:scroll-mt-24";
+const headingClass = "scroll-mt-32 text-xl font-bold leading-snug text-stone-950 sm:text-2xl lg:scroll-mt-24";
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700";
-const buttonClass = `min-h-11 cursor-pointer rounded-lg px-4 py-2 text-sm font-bold motion-safe:transition-colors ${focusClass}`;
+const buttonClass = `min-h-11 cursor-pointer rounded-[2px] px-4 py-2 text-sm font-bold motion-safe:transition-colors ${focusClass}`;
 const primaryButtonClass = `${buttonClass} bg-teal-700 text-white hover:bg-teal-800`;
 const secondaryButtonClass = `${buttonClass} border border-stone-400 bg-white text-stone-950 hover:border-teal-700 hover:bg-teal-50`;
 
@@ -51,7 +51,7 @@ export function FormulaChooser() {
       <noscript>
         <p>式を選ぶ道具を使うには、ブラウザで JavaScript を有効にしてください。下の例題はこのまま読めます。</p>
       </noscript>
-      <div className="grid rounded-lg border border-stone-200 bg-white sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] [@media(scripting:none)]:hidden">
+      <div className="grid rounded-[2px] border border-stone-200 bg-white sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] [@media(scripting:none)]:hidden">
         <section aria-label="平均を調べる式を選ぶ" className="min-w-0 p-4 sm:p-6">
           {result ? (
             <div className="space-y-3">
@@ -86,7 +86,7 @@ export function FormulaChooser() {
                 {question.options.map(({ value, label, hint }) => (
                   <label
                     key={value}
-                    className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-400 px-3 py-2.5 hover:border-teal-700 hover:bg-teal-50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal-700 has-checked:border-teal-700 has-checked:bg-teal-50 motion-safe:transition-colors"
+                    className="flex cursor-pointer items-start gap-3 rounded-[2px] border border-stone-400 px-3 py-2.5 hover:border-teal-700 hover:bg-teal-50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal-700 has-checked:border-teal-700 has-checked:bg-teal-50 motion-safe:transition-colors"
                   >
                     <input type="radio" name="answer" value={value} required defaultChecked={answers[step] === value} className="mt-1.5 size-4 shrink-0 accent-teal-700" />
                     <span>
@@ -108,7 +108,7 @@ export function FormulaChooser() {
           )}
         </section>
 
-        <section aria-labelledby="route-title" className="min-w-0 rounded-b-lg border-t border-stone-200 bg-stone-50 p-4 sm:rounded-l-none sm:rounded-r-lg sm:border-t-0 sm:border-l sm:p-6">
+        <section aria-labelledby="route-title" className="min-w-0 border-t border-stone-200 bg-stone-50 p-4 sm:border-t-0 sm:border-l sm:p-6">
           <h3 id="route-title" className="font-semibold text-stone-950">選んだ道すじ</h3>
           <ol className="mt-2 divide-y divide-stone-200">
             {questions.map(({ routeLabel, options }, index) => (

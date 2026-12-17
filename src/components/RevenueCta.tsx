@@ -27,8 +27,8 @@ export function RevenueCta({ slug }: RevenueCtaProps) {
   const label = product.ctaLabel;
 
   return (
-    <section className="tm-revenue bg-stone-950 px-5 py-10 text-white sm:px-8 sm:py-12">
-      <div className="mx-auto grid max-w-[76rem] gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+    <section className="tm-revenue tm-band bg-stone-950 py-10 text-white sm:py-12">
+      <div className="tm-band-inner grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <p className="text-sm font-bold tracking-[0.08em] text-teal-300">
             {route.productId === product.id

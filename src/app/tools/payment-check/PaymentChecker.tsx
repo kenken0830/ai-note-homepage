@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { checkPayments, paymentLabels, type PaymentResult } from "./payment";
 
-const headingClass = "scroll-mt-32 text-xl font-semibold leading-snug text-stone-950 sm:text-2xl lg:scroll-mt-24";
+const headingClass = "scroll-mt-32 text-xl font-bold leading-snug text-stone-950 sm:text-2xl lg:scroll-mt-24";
 const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700";
-const buttonClass = `min-h-11 cursor-pointer rounded-lg px-4 py-2 text-sm font-bold motion-safe:transition-colors ${focusClass}`;
+const buttonClass = `min-h-11 cursor-pointer rounded-[2px] px-4 py-2 text-sm font-bold motion-safe:transition-colors ${focusClass}`;
 const primaryButtonClass = `${buttonClass} bg-teal-700 text-white hover:bg-teal-800`;
 const secondaryButtonClass = `${buttonClass} border border-stone-400 bg-white text-stone-950 hover:border-teal-700 hover:bg-teal-50`;
-const fieldClass = `rounded-lg border border-stone-400 bg-white text-stone-950 ${focusClass}`;
+const fieldClass = `rounded-[2px] border border-stone-400 bg-white text-stone-950 ${focusClass}`;
 const cellClass = "wrap-anywhere px-1 py-2 sm:px-2";
 
 const initialMessage = "入力した金額をここで確認できます。";
@@ -97,7 +97,7 @@ export function PaymentChecker() {
       <noscript>
         <p>入金チェックを使うには、ブラウザで JavaScript を有効にしてください。</p>
       </noscript>
-      <div className="grid rounded-lg border border-stone-200 bg-white md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] [@media(scripting:none)]:hidden">
+      <div className="grid rounded-[2px] border border-stone-200 bg-white md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] [@media(scripting:none)]:hidden">
         <section aria-labelledby="paste-label" className="min-w-0 space-y-3 p-4 sm:p-6">
           <label id="paste-label" htmlFor="amounts" className={`block ${headingClass}`}>請求額・入金額の2列</label>
           <p id="input-help" className="text-sm leading-6">
@@ -128,9 +128,9 @@ export function PaymentChecker() {
           </details>
         </section>
 
-        <section aria-labelledby="result-heading" className="min-w-0 space-y-3 rounded-b-lg border-t border-stone-200 bg-stone-50 p-4 sm:p-6 md:rounded-l-none md:rounded-r-lg md:border-t-0 md:border-l">
+        <section aria-labelledby="result-heading" className="min-w-0 space-y-3 border-t border-stone-200 bg-stone-50 p-4 sm:p-6 md:border-t-0 md:border-l">
           <h2 ref={heading} id="result-heading" tabIndex={-1} className={headingClass}>判定結果</h2>
-          <p role="status" aria-atomic="true" className="rounded-lg bg-teal-50 px-3 py-2 text-sm leading-6 text-stone-950">
+          <p role="status" aria-atomic="true" className="rounded-[2px] bg-teal-50 px-3 py-2 text-sm leading-6 text-stone-950">
             {results.length ? (
               <>
                 <span className="mr-2 inline-block">未入金 {unpaid}件・一部入金 {part}件 </span>

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge } from "@/components/Badge";
+import { JobIndex } from "@/components/JobIndex";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
+import { SectionHeading } from "@/components/SectionHeading";
 import { publishedExperiments } from "@/data/experiments";
+import { freeTierArticles } from "@/data/jobs";
 
 export const metadata: Metadata = {
   title: "独自実験",
   description:
-    "Claude / GPT / Gemini を実際に走らせて、再現可能なデータと複数エージェント合意の考察を集める検証ログ。",
+    "同じ課題で条件をそろえてAIツールを試し、費用や手戻りの違いを数字で確かめた記録を載せるページです。",
   alternates: { canonical: "/experiments" },
   robots: {
     index: publishedExperiments.length > 0,
@@ -16,96 +18,105 @@ export const metadata: Metadata = {
   },
 };
 
+const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const policy = [
+  {
+    title: "条件をそろえる",
+    text: "同じ課題、同じ入力で試し、何を変えて比べたのかを書きます。",
+  },
+  {
+    title: "数字には根拠を添える",
+    text: "数値は、実際に測ったものか、出典を示せるものだけを載せます。",
+  },
+  {
+    title: "考察は複数の立場で確かめる",
+    text: "仮説を確かめる立場、批判する立場、まとめる立場に分けてAIに検討させ、一致した点だけを考察に残します。",
+  },
+];
+
 export default function ExperimentsPage() {
+  const hasExperiments = publishedExperiments.length > 0;
+
   return (
     <main>
       <PageHero
-        eyebrow="Experiments"
-        title="再現可能なデータで AI を検証する。"
-        description="同じ課題で条件をそろえ、費用や手戻りの違いを確認してみましょう。"
+        eyebrow="検証の記録"
+        title="条件をそろえて、AIを数字で確かめる。"
+        description={
+          hasExperiments
+            ? "同じ課題で条件をそろえ、費用や手戻りの違いを確かめた記録です。"
+            : "同じ課題で条件をそろえ、費用や手戻りの違いを確かめた記録を載せるページです。いま公開している記録はありません。"
+        }
         primaryCta={{ label: "AIでできることへ戻る", href: "/ai-use-cases" }}
         secondaryCta={{ label: "更新情報を見る", href: "/updates" }}
       />
 
       <Section>
-        <div className="mb-8 max-w-3xl">
-          <Badge tone="stone">方針</Badge>
-          <h2 className="mt-4 text-3xl font-bold text-stone-950">
-            数字とコードで検証する、マルチエージェント合意の考察。
-          </h2>
-          <p className="mt-4 leading-7 text-stone-600">
-            実験ごとに Claude(仮説検証視点)/ Codex(批判視点)/ 別エージェント(統合視点)を走らせ、
-            複数の AI が合意した点だけを最終考察として残します。
-            「ありふれた一般論」を排除し、データドリブンに次の判断を提示します。
-          </p>
-        </div>
-
-        {publishedExperiments.length === 0 ? (
-          <div className="rounded-[8px] border border-dashed border-stone-300 bg-white p-8 text-sm leading-7 text-stone-600">
-            <p className="font-bold text-stone-950"><a className="underline" href="/tools/elevenlabs">英語動画15本の台本量と録り直しの記録を見る →</a></p>
-            <p className="mt-3">
-              同じ台本で月の本数と録り直しの割合を変えると、必要な文字数を比較できます。
-            </p>
-          </div>
-        ) : (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {publishedExperiments.map((exp) => (
-              <article
-                key={exp.id}
-                className="flex h-full flex-col justify-between rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone="dark">実験</Badge>
-                    <Badge tone="stone">{exp.category}</Badge>
-                  </div>
-                  <time
-                    className="mt-4 block text-sm text-stone-500"
-                    dateTime={exp.conductedAt}
-                  >
-                    {new Intl.DateTimeFormat("ja-JP", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    }).format(new Date(exp.conductedAt))}
-                  </time>
-                  <h3 className="mt-3 text-xl font-semibold leading-8 text-stone-950">
-                    <Link
-                      href={`/experiments/${exp.slug}`}
-                      className="hover:text-teal-700"
-                    >
-                      {exp.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-stone-600">
-                    {exp.description}
+        {hasExperiments ? (
+          <>
+            <SectionHeading eyebrow="公開中の記録" title="検証の一覧" />
+            <ul className="tm-log mt-8">
+              {publishedExperiments.map((exp) => (
+                <li key={exp.id}>
+                  <p className="tm-log-meta">
+                    <time dateTime={exp.conductedAt}>{dateFormat.format(new Date(exp.conductedAt))}</time>
+                    <span>{exp.category}</span>
                   </p>
-                  <div className="mt-4 text-xs font-bold text-stone-500">
-                    比較: {exp.subjects.join(" / ")}
+                  <div>
+                    <h3 className="tm-log-title">
+                      <Link href={`/experiments/${exp.slug}`}>{exp.title}</Link>
+                    </h3>
+                    <p className="tm-log-text">{exp.description}</p>
+                    <p className="tm-log-text">
+                      <b className="mr-2 text-stone-950">比べたもの</b>
+                      {exp.subjects.join("／")}
+                    </p>
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {exp.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs font-bold text-teal-700"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-6 text-sm font-bold">
-                  <Link
-                    href={`/experiments/${exp.slug}`}
-                    className="text-teal-700 hover:text-teal-900"
-                  >
-                    実験詳細を読む
-                  </Link>
-                </div>
-              </article>
-            ))}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+            <SectionHeading
+              eyebrow="いま読める記事"
+              title="数字で確かめた記事は、こちらにあります"
+              description="検証の記録はまだ公開していません。料金と使える量を、公開した台本や公式の料金表から数えた記事は、次の2本です。"
+            />
+            <div>
+              <JobIndex items={freeTierArticles} noteId="experiments-ad-note" />
+              <p className="mt-4">
+                <Link href="/tools" className="tm-link tm-link-row">
+                  AIツール比較で、分野ごとの候補と課金単位を見る
+                </Link>
+              </p>
+            </div>
           </div>
         )}
+      </Section>
+
+      <Section tone="soft">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <SectionHeading
+            eyebrow="方針"
+            title="検証の記録に書くこと"
+            description="記録を公開するときは、次の3つを守ります。"
+          />
+          <dl className="tm-facts">
+            {policy.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Section>
     </main>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ToolNext } from "@/components/ToolNext";
 import { FormulaChooser } from "./FormulaChooser";
 import { PracticeExamples } from "./PracticeExamples";
 
@@ -26,38 +27,43 @@ const linkClass = "font-semibold text-teal-800 underline underline-offset-4 focu
 
 export default function StatisticsFormulaPage() {
   return (
-    <main className="mx-auto max-w-3xl space-y-10 px-5 py-10 leading-7 text-stone-700 sm:px-8 sm:py-14">
-      <header className="space-y-4 border-b border-stone-200 pb-6">
-        <h1 className="text-2xl font-semibold leading-tight text-stone-950 sm:text-4xl">統計の式選び</h1>
-        <p className="text-base leading-8 sm:text-lg">
-          平均をどの式で調べる？ 3つの質問に答えると、使う式とその理由が分かります。
+    <main className="tm-shell py-10 sm:py-14">
+      <div className="max-w-3xl space-y-10 leading-7 text-stone-700">
+        <header className="space-y-3 border-b border-stone-900 pb-6">
+          <p className="tm-kicker">登録なしで使える計算ツール</p>
+          <h1 className="text-3xl font-bold leading-tight text-stone-950 sm:text-[2.75rem]">統計の式選び</h1>
+          <p className="text-base leading-8 sm:text-lg">
+            平均をどの式で調べる？ 3つの質問に答えると、使う式とその理由が分かります。
+          </p>
+        </header>
+
+        <FormulaChooser />
+        <PracticeExamples />
+
+        <p className="border-t border-stone-200 pt-5">
+          <a
+            href="/downloads/statistics-formula-sample.pdf"
+            download
+            className={`${linkClass} inline-flex min-h-11 items-center`}
+          >
+            お試し5問(PDF・無料)
+          </a>
         </p>
-      </header>
 
-      <FormulaChooser />
-      <PracticeExamples />
+        <section className="space-y-3" aria-labelledby="sources-title">
+          <h2 id="sources-title" className="text-2xl font-bold text-stone-950">出典</h2>
+          <p>式と境目の値は、米国国立標準技術研究所（NIST）の資料で確認しました。例題の場面とデータは架空です。</p>
+          <ul className="list-disc space-y-1 pl-6">
+            {sources.map(([label, path]) => (
+              <li key={path}>
+                <a href={`https://www.itl.nist.gov/div898/handbook/${path}`} className={linkClass}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <p className="border-t border-stone-200 pt-5">
-        <a
-          href="/downloads/statistics-formula-sample.pdf"
-          download
-          className={`${linkClass} inline-flex min-h-11 items-center`}
-        >
-          お試し5問(PDF・無料)
-        </a>
-      </p>
-
-      <section className="space-y-3" aria-labelledby="sources-title">
-        <h2 id="sources-title" className="text-2xl font-semibold text-stone-950">出典</h2>
-        <p>式と境目の値は、米国国立標準技術研究所（NIST）の資料で確認しました。例題の場面とデータは架空です。</p>
-        <ul className="list-disc space-y-1 pl-6">
-          {sources.map(([label, path]) => (
-            <li key={path}>
-              <a href={`https://www.itl.nist.gov/div898/handbook/${path}`} className={linkClass}>{label}</a>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <ToolNext current="/tools/statistics-formula" />
+      </div>
     </main>
   );
 }

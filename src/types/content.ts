@@ -141,6 +141,8 @@ export type PromptCategory = {
   name: string;
   description: string;
   examples: PromptExample[];
+  /** この用途を、準備から確認まで通して説明している手順記事のslug */
+  relatedGuideSlug?: string;
 };
 
 export type Workflow = {
@@ -149,6 +151,10 @@ export type Workflow = {
   description: string;
   steps: string[];
   output: string;
+  /** この流れを、準備から確認まで通して説明している手順記事のslug */
+  relatedGuideSlug?: string;
+  /** この流れで使う依頼文がある、プロンプト集の用途id（複数可） */
+  promptCategoryIds?: string[];
 };
 
 export type AiUseCaseStatus = "published" | "planned";

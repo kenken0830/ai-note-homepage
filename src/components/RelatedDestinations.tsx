@@ -20,7 +20,7 @@ export function RelatedDestinations({
               placement={placement}
             >
               {editorialDestinations[purpose].ja}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">→</span>
             </EditorialLink>
           </li>
         ))}

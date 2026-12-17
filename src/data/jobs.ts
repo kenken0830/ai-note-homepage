@@ -59,6 +59,17 @@ export function guideJob(slug: string): JobEntry | undefined {
   };
 }
 
+/** はじめての人に最初の一本として案内する手順（/start）。 */
+export const starterGuideSlugs = ["meeting-notes-to-minutes", "write-email-reply", "make-weekly-report"];
+
+/** 無料キットのテンプレートを当てはめやすい手順（/free, /library）。 */
+export const kitCompanionSlugs = ["meeting-notes-to-minutes", "make-weekly-report", "make-prompt-template"];
+
+/** slug の並びを、公開済みの手順だけの JobEntry に変える。 */
+export function guideJobs(slugs: readonly string[]): JobEntry[] {
+  return slugs.map(guideJob).filter((item): item is JobEntry => Boolean(item));
+}
+
 /** 比較分野を、読者が口にする仕事の名前で呼ぶ。 */
 const comparisonJobNames: Record<string, string> = {
   voice: "動画にナレーションを付ける",
@@ -110,6 +121,12 @@ export const freeTierArticles: JobEntry[] = [
   },
 ];
 
+/** 広告を含む記事（/about の「広告の表示」で、記事名を示すために使う）。 */
+export const adBearingArticles: JobEntry[] = [
+  guideJob("meeting-notes-to-minutes"),
+  ...freeTierArticles.filter((article) => article.hasAd),
+].filter((item): item is JobEntry => Boolean(item));
+
 /** 登録なしで使える計算ツール。 */
 export const calculators: JobEntry[] = [
   {
@@ -125,5 +142,21 @@ export const calculators: JobEntry[] = [
     gain: "3つの質問に答えると、平均の信頼区間・z検定・t検定のどれを使うかと理由が分かります。",
     href: "/tools/statistics-formula",
     kind: "計算ツール",
+  },
+];
+
+/** 「こんなときは、どこを開くか」の対応表（/start）。 */
+export const readerNeeds: { need: string; links: { label: string; href: string }[] }[] = [
+  { need: "仕事の進め方を知りたい", links: [{ label: "仕事別の手順", href: "/ai-use-cases" }] },
+  { need: "どの道具にするか決めたい", links: [{ label: "AIツール比較", href: "/tools" }] },
+  {
+    need: "契約の前に、無料の範囲で足りるか確かめたい",
+    links: freeTierArticles.map((article) => ({ label: article.job, href: article.href })),
+  },
+  { need: "記録の型がほしい", links: [{ label: "無料スターターキット", href: "/free" }] },
+  { need: "作例を見たい・聞きたい", links: [{ label: "作品と販売先", href: "/works" }] },
+  {
+    need: "だれが、どう確かめて書いているか知りたい",
+    links: [{ label: "運営・編集・広告の方針", href: "/about" }],
   },
 ];

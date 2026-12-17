@@ -137,6 +137,17 @@
   display: inline-block;
 }
 
+/* 帯（Section / PageHero など）の版面を、ヘッダー・フッターと同じ幅にそろえる */
+.tm-band {
+  padding-inline: var(--gutter);
+}
+
+.tm-band-inner {
+  width: 100%;
+  max-width: calc(var(--shell) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
 /* 小見出しの上に置く日本語ラベル */
 .tm-kicker {
   display: flex;
@@ -1770,4 +1781,753 @@ a.tm-index-row:hover .tm-index-arrow {
   .tm-tools-next ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* ---------- ツール別記事（/tools/elevenlabs・/tools/meshy） ---------- */
+/* 広い画面では左に「この記事の内容」、右に本文。狭い画面では1列で読む */
+
+.tm-article {
+  display: grid;
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3.25rem) var(--gutter) clamp(3rem, 7vw, 5.5rem);
+  color: #36465a;
+  line-height: 1.95;
+}
+
+.tm-article > * {
+  min-width: 0;
+}
+
+.tm-article > header {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tm-article h1 {
+  max-width: 52rem;
+  margin-top: 0.9rem;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 4.4vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.34;
+}
+
+.tm-article-ad {
+  max-width: 46rem;
+  margin-top: 1.1rem;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-wash);
+  padding: 0.7rem 1rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.tm-article-lead {
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 2;
+}
+
+.tm-article-lead + p {
+  max-width: 46rem;
+  margin-top: 0.75rem;
+}
+
+.tm-article-meta {
+  display: grid;
+  gap: 0.6rem 2.75rem;
+  margin-top: 1.4rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.tm-article-meta dt {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.tm-article-meta dd {
+  color: var(--ink-soft);
+}
+
+.tm-article-toc {
+  margin-top: 1.1rem;
+  font-size: 0.875rem;
+}
+
+.tm-article-toc > p {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tm-article-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+}
+
+.tm-article-toc a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #8ba9da;
+  text-underline-offset: 0.28em;
+}
+
+.tm-article-toc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.tm-article > section {
+  margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  scroll-margin-top: calc(var(--header-h) + 0.25rem);
+}
+
+.tm-article > .tm-article-toc + section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.tm-article h2 {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tm-article h3 {
+  margin-top: 1.5rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: normal;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.tm-article > section > p,
+.tm-article > section > ul,
+.tm-article li > p,
+.tm-article-tail {
+  max-width: var(--measure);
+  margin-top: 0.8rem;
+}
+
+.tm-article > section > h3 + p,
+.tm-article li > h3 + p {
+  margin-top: 0.3rem;
+}
+
+.tm-article table {
+  width: 100%;
+  max-width: 46rem;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--ink);
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.tm-article :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.5rem;
+  text-align: left;
+}
+
+.tm-article :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.tm-article :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.tm-article thead th {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+
+.tm-article thead th small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.tm-article tbody th {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .tm-article table {
+    font-size: 0.875rem;
+  }
+
+  .tm-article :is(th, td) {
+    padding-inline: 0.3rem;
+  }
+}
+
+.tm-article :is(th, td).tm-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tm-article :is(th, td).tm-mid {
+  text-align: center;
+}
+
+.tm-article-source {
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+/* 番号つきの手順（罫線で区切る）。記事でも案内ページでも使う */
+.tm-steps {
+  border-top: 1px solid var(--ink);
+  counter-reset: tm-step;
+}
+
+.tm-steps > li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding-block: 1rem;
+  counter-increment: tm-step;
+}
+
+.tm-steps > li::before {
+  grid-row: 1 / span 6;
+  color: var(--shu);
+  content: counter(tm-step);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tm-steps > li > * {
+  grid-column: 2;
+}
+
+.tm-steps-title {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.tm-steps-text {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+/* 1文だけの手順（見出しを付けない） */
+.tm-steps-plain {
+  align-self: center;
+  color: var(--ink);
+  line-height: 1.85;
+}
+
+.tm-article .tm-steps {
+  max-width: 46rem;
+  margin-top: 1.1rem;
+}
+
+.tm-article .tm-steps h3 {
+  margin-top: 0;
+}
+
+/* 向く人・向かない人 */
+.tm-fit {
+  display: grid;
+  gap: 1.25rem clamp(1.75rem, 4vw, 3rem);
+  max-width: 54rem;
+  margin-top: 1.1rem;
+}
+
+.tm-fit > div {
+  border-top: 2px solid var(--blue);
+  padding-top: 0.85rem;
+}
+
+.tm-fit > div[data-tone="no"] {
+  border-top-color: var(--shu);
+}
+
+.tm-fit h3 {
+  margin-top: 0;
+}
+
+.tm-fit p,
+.tm-fit li {
+  margin-top: 0.45rem;
+}
+
+.tm-fit li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.tm-fit li::before {
+  position: absolute;
+  left: 0;
+  color: var(--ink-faint);
+  content: "・";
+}
+
+.tm-article-official {
+  margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.tm-article-referral {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--blue);
+  border-top-width: 3px;
+  background: var(--blue-wash);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  color: var(--ink);
+}
+
+.tm-article-referral p {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.tm-article-referral a {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  margin-top: 0.9rem;
+  border-radius: 2px;
+  background: var(--blue-deep);
+  padding: 0.7rem 1.25rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.tm-article-referral a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+@media (min-width: 44rem) {
+  .tm-article-meta {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+
+  .tm-fit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 66rem) {
+  .tm-article {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .tm-article > * {
+    grid-column: 2;
+  }
+
+  .tm-article > header {
+    grid-column: 1 / -1;
+  }
+
+  .tm-article > .tm-article-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    grid-column: 1;
+    grid-row: 2 / span 40;
+    align-self: start;
+    margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .tm-article > .tm-article-toc + section {
+    margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .tm-article-toc ol {
+    display: block;
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .tm-article-toc li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tm-article-toc a {
+    display: flex;
+    color: var(--ink);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .tm-article-toc a:hover {
+    color: var(--blue);
+  }
+}
+
+/* 進み具合のバーも藍で描く（既定の緑を使わない） */
+progress {
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--line);
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+progress::-webkit-progress-value {
+  background: var(--blue);
+}
+
+progress::-moz-progress-bar {
+  background: var(--blue);
+}
+
+/* ---------- 記事の一覧（日付や種類を左に置き、1件の中に複数のリンクを置ける） ---------- */
+
+.tm-log {
+  border-top: 1px solid var(--ink);
+}
+
+.tm-log > li {
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding-block: 1.4rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tm-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.15rem 0.9rem;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.tm-log-title {
+  font-family: var(--font-serif);
+  font-feature-settings: "palt";
+  font-size: clamp(1.0625rem, 1.7vw, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.6;
+  word-break: auto-phrase;
+}
+
+.tm-log-title a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-firm);
+  text-underline-offset: 0.28em;
+}
+
+.tm-log-title a:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
+.tm-log-text {
+  max-width: var(--measure);
+  margin-top: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+.tm-log-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.tm-log-links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.tm-log-links-label {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .tm-log > li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+
+  .tm-log-meta {
+    flex-direction: column;
+    padding-top: 0.25rem;
+  }
+}
+
+/* 題名だけを並べる、行の詰まった一覧 */
+.tm-log-compact > li {
+  align-items: start;
+  padding-block: 0.6rem 0.65rem;
+}
+
+.tm-log-compact .tm-log-meta {
+  padding-top: 0.2rem;
+}
+
+.tm-log-compact .tm-log-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.tm-log-compact .tm-log-title a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .tm-log-compact > li {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+
+  .tm-log-compact .tm-log-meta {
+    flex-direction: row;
+    padding-top: 0.7rem;
+  }
+}
+
+.tm-fold .tm-log {
+  border-top: 0;
+}
+
+/* ---------- ページ内の目次 ---------- */
+
+.tm-pagetoc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tm-pagetoc a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--line-firm);
+  border-radius: 2px;
+  background: var(--paper-card);
+  padding-inline: 0.8rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tm-pagetoc a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.tm-pagetoc a span {
+  color: var(--ink-faint);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .tm-pagetoc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    align-self: start;
+  }
+
+  .tm-pagetoc ul {
+    display: block;
+    border-top: 1px solid var(--ink);
+  }
+
+  .tm-pagetoc li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tm-pagetoc a {
+    display: flex;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    padding-inline: 0;
+  }
+}
+
+/* ---------- 要点の箇条書き（「見出し: 説明」の形にも使う） ---------- */
+
+.tm-points {
+  border-top: 1px solid var(--line-firm);
+}
+
+.tm-points > li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+.tm-points > li::before {
+  color: var(--shu);
+  content: "・";
+  font-weight: 700;
+}
+
+.tm-points b {
+  margin-right: 0.6rem;
+  color: var(--ink);
+}
+
+/* 節の番号つき見出し */
+.tm-chapter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+
+.tm-chapter-no {
+  color: var(--shu);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tm-chapter h2,
+.tm-chapter h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tm-chapter + .tm-lead {
+  margin-top: 0.75rem;
+}
+
+/* ---------- 依頼文（プロンプト）とコピー用ボタン ---------- */
+
+.tm-prompt {
+  border: 1px solid var(--line-firm);
+  border-left: 3px solid var(--blue);
+  border-radius: 2px;
+  background: var(--paper-card);
+}
+
+.tm-prompt pre {
+  padding: 1rem 1.1rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tm-prompt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem 0.9rem;
+  border-top: 1px solid var(--line);
+  padding: 0.45rem 0.6rem 0.45rem 1.1rem;
+}
+
+.tm-prompt-foot span {
+  color: var(--blue-deep);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.tm-prompt-foot button {
+  min-height: 2.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper-card);
+  padding-inline: 1rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tm-prompt-foot button:hover,
+.tm-prompt-foot button[data-state="copied"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* 「ラベル＋リンク」を1行に並べ、狭い画面では2行に分ける */
+.tm-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.tm-pair > span {
+  color: var(--ink-faint);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.tm-pair a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+/* リンクだけが入る行は、押しやすい高さを保ったまま上下の余白を詰める */
+.tm-facts > .tm-facts-links {
+  align-items: center;
+  padding-block: 0.3rem;
 }

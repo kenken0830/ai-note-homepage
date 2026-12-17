@@ -18,8 +18,8 @@ export function Section({
   }[tone];
 
   return (
-    <section id={id} className={`tm-section ${toneClass} scroll-mt-24 px-5 py-11 sm:px-8 sm:py-16 ${className}`}>
-      <div className="mx-auto max-w-[76rem]">{children}</div>
+    <section id={id} className={`tm-section tm-band ${toneClass} scroll-mt-24 py-11 sm:py-16 ${className}`}>
+      <div className="tm-band-inner">{children}</div>
     </section>
   );
 }

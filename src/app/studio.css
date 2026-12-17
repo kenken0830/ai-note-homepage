@@ -30,7 +30,7 @@
 .studioNav,.studioEnd,.planBar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem}
 .studioNav{padding-block:.9rem;border-bottom:1px solid var(--line);font-size:.9375rem}
 .studioEnd{padding:1.5rem 0 0}
-.studioNav a,.projectLine,.film a{min-height:44px;display:flex;align-items:center}
+.studioNav a,.studioEnd a,.projectLine,.film a{min-height:44px;display:flex;align-items:center}
 .studioPair,.studioSection{padding-block:clamp(2.25rem,5vw,4.5rem);border-top:1px solid var(--line)}
 .studioNav + .studioPair{border-top:0}
 .studioPair{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
+import { PageToc } from "@/components/PageToc";
 import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
+import { adNotice, guideJob } from "@/data/jobs";
+import { promptCategories } from "@/data/prompts";
 import { workflows } from "@/data/workflows";
 
 export const metadata: Metadata = {
@@ -12,49 +15,101 @@ export const metadata: Metadata = {
   alternates: { canonical: "/workflows" },
 };
 
+const items = workflows.map((workflow) => ({
+  ...workflow,
+  guide: workflow.relatedGuideSlug ? guideJob(workflow.relatedGuideSlug) : undefined,
+  prompts: (workflow.promptCategoryIds ?? [])
+    .map((id) => promptCategories.find((category) => category.id === id))
+    .filter((category) => category !== undefined),
+}));
+
+const adNoteId = "workflows-ad-note";
+const showsAdNote = items.some((item) => item.guide?.hasAd);
+
 export default function WorkflowsPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Workflows"
+        eyebrow="作業の流れ"
         title="AIノートを、成果物へ変える流れ。"
-        description="メモを残すだけで終わらせず、議事録、学習ノート、ホームページ記事、商品案、改善計画へ変える手順をまとめます。"
+        description={`メモを残すだけで終わらせず、議事録、学習ノート、ホームページ記事、商品案、改善計画へ変える流れを${workflows.length}つにまとめました。どれも3ステップで、最後に手元に残るものを示しています。`}
         primaryCta={{ label: "プロンプトを見る", href: "/prompts" }}
         secondaryCta={{ label: "無料キットへ", href: "/free" }}
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
-          <SectionHeading
-            eyebrow="Workflow Library"
-            title="5つの基本ワークフロー。"
-            description="毎日noteの投稿素材も、ホームページの長期資産も、同じAIノートから作ります。"
+        <div className="grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+          <PageToc
+            label="流れを選ぶ"
+            items={items.map((item, index) => ({
+              href: `#${item.id}`,
+              label: item.title,
+              meta: `${index + 1}`,
+            }))}
           />
-          <div className="grid gap-5">
-            {workflows.map((workflow) => (
-              <article
-                key={workflow.id}
-                className="rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm"
-              >
-                <h2 className="text-2xl font-semibold leading-9 text-stone-950">
-                  {workflow.title}
-                </h2>
-                <p className="mt-3 leading-8 text-stone-600">{workflow.description}</p>
-                <ol className="mt-6 grid gap-3">
-                  {workflow.steps.map((step, index) => (
-                    <li key={step} className="grid gap-3 rounded-[8px] bg-stone-50 p-4 sm:grid-cols-[36px_1fr]">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-700 text-xs font-bold text-white">
-                        {index + 1}
-                      </span>
-                      <p className="leading-7 text-stone-700">{step}</p>
+
+          <div className="grid gap-14">
+            {items.map((item, index) => (
+              <article key={item.id} id={item.id} className="scroll-mt-28" aria-labelledby={`${item.id}-title`}>
+                <div className="tm-chapter">
+                  <span className="tm-chapter-no" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <h2 id={`${item.id}-title`} className="text-stone-950">
+                    {item.title}
+                  </h2>
+                </div>
+                <p className="tm-lead">{item.description}</p>
+
+                <ol className="tm-steps mt-5 max-w-[46rem]">
+                  {item.steps.map((step) => (
+                    <li key={step}>
+                      <p className="tm-steps-plain">{step}</p>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-5 rounded-[8px] bg-stone-100 px-4 py-3 text-sm font-bold text-stone-700">
-                  出力: {workflow.output}
-                </p>
+
+                <dl className="tm-facts max-w-[46rem]">
+                  <div>
+                    <dt>手元に残るもの</dt>
+                    <dd>{item.output}</dd>
+                  </div>
+                  {item.prompts.length > 0 ? (
+                    <div className="tm-facts-links">
+                      <dt>使う依頼文</dt>
+                      <dd className="flex flex-wrap gap-x-5">
+                        {item.prompts.map((category) => (
+                          <Link key={category.id} href={`/prompts#${category.id}`} className="tm-link tm-link-row">
+                            プロンプト集の「{category.name}」
+                          </Link>
+                        ))}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {item.guide ? (
+                    <div className="tm-facts-links">
+                      <dt>通して読む手順</dt>
+                      <dd>
+                        <Link
+                          href={item.guide.href}
+                          className="tm-link tm-link-row"
+                          aria-describedby={item.guide.hasAd ? adNoteId : undefined}
+                        >
+                          {item.guide.job}
+                          {item.guide.hasAd ? <sup aria-hidden="true">※</sup> : null}
+                        </Link>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
               </article>
             ))}
+
+            {showsAdNote ? (
+              <p id={adNoteId} className="text-sm leading-7 text-stone-600">
+                ※ {adNotice}
+              </p>
+            ) : null}
           </div>
         </div>
       </Section>
@@ -62,11 +117,11 @@ export default function WorkflowsPage() {
       <Section tone="soft">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h2 className="text-3xl font-semibold text-stone-950">
-              毎日noteで試し、反応が良い流れを育てる。
+            <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold leading-[1.45] text-stone-950">
+              流れは、試しながら直していく。
             </h2>
             <p className="mt-3 max-w-2xl leading-8 text-stone-600">
-              ワークフローは固定せず、noteで試した内容を週1で見直し、/updatesに改善として残します。
+              ここに載せた流れは、noteで試した内容をもとに見直しています。見直した内容は更新情報に載せます。
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

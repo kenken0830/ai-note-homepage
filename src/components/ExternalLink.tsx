@@ -10,6 +10,8 @@ type ExternalLinkProps = {
   medium?: string;
   campaign?: string;
   className?: string;
+  /** 計測に送るラベル。指定しないときはリンクの文字を使う */
+  trackingLabel?: string;
 };
 
 export function ExternalLink({
@@ -19,9 +21,10 @@ export function ExternalLink({
   medium = "referral",
   campaign = "ai_compass_journal",
   className = "",
+  trackingLabel,
 }: ExternalLinkProps) {
   const normalizedHref = href?.trim() ?? "";
-  const label = typeof children === "string" ? children : "external_link";
+  const label = trackingLabel ?? (typeof children === "string" ? children : "external_link");
   const recordClick = () =>
     track("outbound_click", {
       destination: normalizedHref,

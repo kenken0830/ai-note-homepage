@@ -2,7 +2,8 @@ import { CtaButton } from "@/components/CtaButton";
 
 type PageHeroProps = {
   eyebrow: string;
-  title: string;
+  /** 文字列、または改行してよい位置で区切った句の並び（句の途中では折り返さない） */
+  title: string | readonly string[];
   description: string;
   primaryCta?: {
     label: string;
@@ -28,12 +29,18 @@ export function PageHero({
   secondaryCta,
 }: PageHeroProps) {
   return (
-    <section className="tm-hero px-5 pt-9 sm:px-8 sm:pt-12 lg:pt-14">
-      <div className="mx-auto max-w-[76rem] border-b border-stone-900 pb-8 sm:pb-10">
+    <section className="tm-hero tm-band pt-9 sm:pt-12 lg:pt-14">
+      <div className="tm-band-inner border-b border-stone-900 pb-8 sm:pb-10">
         <p className="tm-kicker">{eyebrow}</p>
         <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-12">
           <h1 className="max-w-[22em] text-balance text-[clamp(1.75rem,4.4vw,3.1rem)] font-bold leading-[1.32] text-stone-950 [word-break:auto-phrase]">
-            {title}
+            {typeof title === "string"
+              ? title
+              : title.map((phrase) => (
+                  <span key={phrase} className="tm-ph">
+                    {phrase}
+                  </span>
+                ))}
           </h1>
           <div>
             <p className="max-w-[41rem] text-base leading-[1.95] text-stone-600">

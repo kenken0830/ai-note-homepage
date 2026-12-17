@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
+import { JobIndex } from "@/components/JobIndex";
 import { PageHero } from "@/components/PageHero";
-import { ProductCard } from "@/components/ProductCard";
+import { RelatedDestinations } from "@/components/RelatedDestinations";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { products } from "@/data/products";
-import { RelatedDestinations } from "@/components/RelatedDestinations";
+import { publishedAiUseCases } from "@/data/aiUseCaseRegistry";
+import { comparisonGuides } from "@/data/comparisonGuides";
+import { adNotice, guideJobs, hasAd, readerNeeds, starterGuideSlugs } from "@/data/jobs";
 
 export const metadata: Metadata = {
   title: "はじめてのAIノート導入",
@@ -14,99 +17,140 @@ export const metadata: Metadata = {
   alternates: { canonical: "/start" },
 };
 
-const readingOrder = [
-  "AIでやりたいことを選ぶ",
-  "AIでできること一覧から近い手順を探す",
-  "無料スターターキットで1週間だけ試す",
-  "完全ガイド、プロンプト、ワークフローから必要なテーマを読む",
-  "更新情報と商品ページで継続改善する",
+const steps = [
+  {
+    title: "いま片づけたい仕事を一つ選ぶ",
+    text: "会議メモ、メール返信、週報など、手元に実際にある仕事から選びます。",
+  },
+  {
+    title: "手順ページの依頼文を、例のまま試す",
+    text: "各ページに、準備するもの、コピーして使う依頼文、入力例と出力例があります。まず例のまま動かして、出てくる形を確かめます。",
+  },
+  {
+    title: "自分の素材に置き換えて、点検する",
+    text: "名前、日付、数字は元の資料と照らし合わせます。各ページの「確認ポイント」と「よくある失敗」を点検表として使えます。",
+  },
+  {
+    title: "うまくいった依頼文と判断を、1枚に残す",
+    text: "無料キットの基本テンプレートに、目的、入力、依頼文、自分の判断を残すと、次回は同じ手順をすぐ繰り返せます。",
+  },
+  {
+    title: "道具を選ぶ段階になったら、同じ課題で比べる",
+    text: `ナレーション、文字起こし、動画など${comparisonGuides.length}分野について、候補ごとの向いている作業、料金・利用枠、見落としやすい点を並べています。`,
+  },
 ];
 
-const roleSplit = [
-  ["note", "毎日の実験ログ", "試したAI活用、失敗、気づき、読者の反応を短く残します。"],
-  ["ホームページ", "整理された完全版", "反応が良かった内容を、手順、プロンプト、ワークフローとして体系化します。"],
-  ["/updates", "更新記録", "noteから昇格したテーマや、無料キットの改善を記録します。"],
-];
+const starterGuides = guideJobs(starterGuideSlugs);
+const needsHaveAd = readerNeeds.some(({ links }) => links.some(({ href }) => hasAd(href)));
 
 export default function StartPage() {
-  const starterProducts = products.filter((product) =>
-    ["free-starter-kit", "weekly-paid-note", "booth-template-pack"].includes(product.id),
-  );
-
   return (
     <main>
       <PageHero
-        eyebrow="Start"
+        eyebrow="使い方の案内"
         title="はじめての方へ"
         description="会議メモや調査など、試したい仕事をひとつ選びます。実践ガイドの手順を読み、無料キットで結果を整理できます。"
         primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases", trackingId: "start_hero_cases" }}
         secondaryCta={{ label: "無料キットを見る", href: "/free", trackingId: "start_hero_free", eventName: "free_kit_click" }}
       />
       <RelatedDestinations destinations={["tools", "products", "updates"]} placement="start_related" />
+
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <SectionHeading
-            eyebrow="Reading Order"
-            title="最初の5ステップ。"
-            description="やりたいことを選び、手順を読み、無料キットで整理し、必要なプロンプトやワークフローへ進む順番です。"
+            eyebrow="進め方"
+            title="最初の5ステップ"
+            description="1回目は、手順ページの例をそのまま動かすところまでで十分です。自分の仕事に当てはめるのは2回目からにします。"
           />
-          <ol className="grid gap-4">
-            {readingOrder.map((item, index) => (
-              <li key={item} className="grid grid-cols-[44px_1fr] gap-4 border-b border-stone-200 pb-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-700 text-sm font-bold text-white">
-                  {index + 1}
-                </span>
-                <p className="pt-2 font-semibold leading-7 text-stone-900">{item}</p>
+          <ol className="tm-steps">
+            {steps.map((step) => (
+              <li key={step.title}>
+                <p className="tm-steps-title">{step.title}</p>
+                <p className="tm-steps-text">{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </Section>
+
       <Section tone="soft">
-        <div className="mb-14 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading
-            eyebrow="Content Roles"
-            title="noteで試し、ホームページで体系化する。"
-            description="毎日noteは実験ログ、ホームページは整理された完全版です。反応が良かった内容を週1で見直し、必要なものだけ昇格します。"
-          />
-          <div className="grid gap-4">
-            {roleSplit.map(([label, title, description]) => (
-              <div key={label} className="rounded-[8px] bg-white p-5 shadow-sm">
-                <p className="text-sm font-bold tracking-[0.12em] text-teal-700 uppercase">
-                  {label}
-                </p>
-                <h2 className="mt-2 text-xl font-semibold text-stone-950">{title}</h2>
-                <p className="mt-3 leading-7 text-stone-600">{description}</p>
-              </div>
-            ))}
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="最初の一本"
+              title="迷ったら、この3つから"
+              description={`公開中の手順は${publishedAiUseCases.length}本あります。はじめての方には、素材が手元にあり、結果をすぐ確かめられる次の3本が向いています。`}
+            />
+            <p className="mt-4">
+              <Link href="/ai-use-cases" className="tm-link tm-link-row">
+                すべての手順を仕事別に探す<span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
+          <div>
+            <JobIndex items={starterGuides} noteId="start-guides-ad-note" placement="start_first_guides" />
           </div>
         </div>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      </Section>
+
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <SectionHeading
-            eyebrow="Starter Shelf"
-            title="まず何を試しますか？"
-            description="記録の型が必要なら無料キット、作業の進め方を知りたいなら実践ガイドを選んでください。"
+            eyebrow="目的別の入口"
+            title="こんなときは、ここを開く"
+            description="知りたいことに合わせて、開くページを選べます。"
           />
-          <CtaButton href="/works" variant="secondary">
-            映像や音楽の作例を見る
-          </CtaButton>
+          <div>
+            <dl className="tm-facts">
+              {readerNeeds.map(({ need, links }) => (
+                <div key={need}>
+                  <dt>{need}</dt>
+                  <dd>
+                    <ul className="grid gap-1">
+                      {links.map(({ label, href }) => (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            className="tm-link tm-link-row"
+                            aria-describedby={hasAd(href) ? "start-needs-ad-note" : undefined}
+                          >
+                            {label}
+                            {hasAd(href) ? <sup aria-hidden="true">※</sup> : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {needsHaveAd ? (
+              <p id="start-needs-ad-note" className="mt-3 text-sm leading-7 text-stone-600">
+                ※ {adNotice}
+              </p>
+            ) : null}
+          </div>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {starterProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <CtaButton href="/free">無料キットを使う</CtaButton>
-          <CtaButton href="/ai-use-cases" variant="secondary">
-            AIでできること
-          </CtaButton>
-          <CtaButton href="/guides" variant="secondary">
-            完全ガイドを見る
-          </CtaButton>
-          <CtaButton href="/products" variant="secondary">
-            商品一覧を見る
-          </CtaButton>
+      </Section>
+
+      <Section tone="soft">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">
+              記録の型が必要なら、無料キットから
+            </h2>
+            <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
+              基本テンプレート、コピーして使えるプロンプト10個、1週間の導入ガイド。登録は不要で、ファイルをこのサイト上で開けます。
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <CtaButton href="/free" eventName="free_kit_click" trackingId="start_free_kit">
+              無料キットを使う
+            </CtaButton>
+            <CtaButton href="/works" variant="secondary" trackingId="start_works">
+              映像や音楽の作例を見る
+            </CtaButton>
+          </div>
         </div>
       </Section>
     </main>
