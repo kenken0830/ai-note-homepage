@@ -63,7 +63,7 @@ function Footer({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
                   {group.id === "site" ? (
                     <li>
                       <EditorialLink href={switchTo} hrefLang={english ? "ja" : "en"}
-                        lang={english ? "ja" : "en"} purpose="language" placement="site_footer">
+                        lang={english ? "ja" : "en"} purpose="language" placement="site_footer" prefetch={false}>
                         {english ? "日本語" : "English"}
                       </EditorialLink>
                     </li>

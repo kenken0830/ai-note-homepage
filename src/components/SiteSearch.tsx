@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/siteIndex";
 
 type SiteSearchProps = {
@@ -41,6 +41,16 @@ export function SiteSearch({
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+
+  // 「#検索欄のid」で開かれたときは、すぐ入力できるように検索欄へ移る（404ページからの案内など）
+  useEffect(() => {
+    const focusWhenTargeted = () => {
+      if (window.location.hash === `#${inputId}`) inputRef.current?.focus();
+    };
+    focusWhenTargeted();
+    window.addEventListener("hashchange", focusWhenTargeted);
+    return () => window.removeEventListener("hashchange", focusWhenTargeted);
+  }, [inputId]);
 
   const terms = query.trim().split(/\s+/).filter(Boolean).map(normalize);
   const matches = terms.length

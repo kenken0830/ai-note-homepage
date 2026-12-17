@@ -54,8 +54,9 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
           <ul>{nav}</ul>
         </nav>
         <div className="editorial-header-actions">
+          {/* 別の言語のページは、開く前に先読みしない（どのページでも読み込み量が増えるため） */}
           <EditorialLink href={switchTo} hrefLang={english ? "ja" : "en"} lang={english ? "ja" : "en"}
-            purpose="language" placement="site_header" className="editorial-language">
+            purpose="language" placement="site_header" className="editorial-language" prefetch={false}>
             {english ? "日本語" : "English"}
           </EditorialLink>
           <EditorialLink href="/free" purpose="free" placement="site_header" className="editorial-compact-button">

@@ -148,16 +148,17 @@ export function GuideAid() {
             <span aria-hidden="true">←</span> 手順の一覧
           </Link>
         </p>
+        <button type="button" className="tm-guide-copy" onClick={copyPrompt}>
+          {copyLabel}
+        </button>
+        <p className="tm-guide-rail-note">依頼文は記事の中ほどにあります。貼り付けてから、素材と条件を差し替えます。</p>
+        {/* 目次は表示後に組み立てるので、最後に置く（先に出ているボタンや説明を押し下げない） */}
         {items.length ? (
           <nav aria-label="この記事の目次">
             <p className="tm-guide-rail-label">目次</p>
             {toc()}
           </nav>
         ) : null}
-        <button type="button" className="tm-guide-copy" onClick={copyPrompt}>
-          {copyLabel}
-        </button>
-        <p className="tm-guide-rail-note">依頼文は記事の中ほどにあります。貼り付けてから、素材と条件を差し替えます。</p>
       </div>
 
       <div className="tm-guide-bar" data-hidden={nearFooter ? "true" : undefined}>

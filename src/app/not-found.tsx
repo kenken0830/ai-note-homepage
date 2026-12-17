@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { SiteSearch } from "@/components/SiteSearch";
 import { editorialDestinations, mainDestinations } from "@/data/editorialNavigation";
-import { adNotice } from "@/data/jobs";
-import { siteSearchEntries } from "@/lib/siteIndex";
 
 export const metadata: Metadata = {
   title: "ページが見つかりません",
@@ -28,17 +25,12 @@ export default function NotFound() {
               <p className="tm-lead">
                 URLが変わったか、入力に誤りがあるかもしれません。キーワードで探すか、下の一覧から選んでください。
               </p>
-              <div className="mt-5">
-                <SiteSearch
-                  id="not-found-search"
-                  entries={siteSearchEntries}
-                  label="キーワードで探す"
-                  placeholder="例　議事録、メール、ナレーション"
-                  examples={["議事録", "メール", "週報", "ナレーション", "3D", "無料"]}
-                  adNotice={adNotice}
-                  fallback={{ href: "/ai-use-cases", label: "手順の一覧から探す" }}
-                />
-              </div>
+              {/* このページの内容は全ページの読み込みに含まれるため、検索の索引は載せず、検索のあるページへ案内する */}
+              <p className="mt-3">
+                <Link href="/library#library-search" className="tm-link tm-link-row">
+                  記事と資料をキーワードで探す<span aria-hidden="true">→</span>
+                </Link>
+              </p>
             </div>
           </div>
 

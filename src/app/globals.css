@@ -602,6 +602,11 @@ a.tm-index-row:hover .tm-index-arrow {
   font-size: 0.875rem;
 }
 
+/* 縦に並ぶ項目は、列の幅いっぱいを押せるようにする（「商品」など短い項目でも44px以上） */
+.editorial-footer-nav a {
+  display: flex;
+}
+
 .editorial-footer a:hover {
   color: #bcd3f2;
   text-decoration: underline;

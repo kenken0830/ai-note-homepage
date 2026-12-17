@@ -461,7 +461,7 @@
   }
 
   .tm-guide-rail-label {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
     border-top: 2px solid var(--ink);
     padding-top: 0.6rem;
     font-size: 0.8125rem;
@@ -498,7 +498,7 @@
   .tm-guide-copy {
     width: 100%;
     min-height: 3rem;
-    margin-top: 1.1rem;
+    margin-top: 0.6rem;
     border-radius: 2px;
     background: var(--blue);
     color: #fff;
