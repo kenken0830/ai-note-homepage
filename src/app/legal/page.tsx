@@ -384,7 +384,7 @@ export default function LegalPage() {
 
     <main>
 
-      <div className="tm-shell mt-6 text-[0.9375rem] leading-7 text-stone-700"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材はすでに外部ストアで販売しています。メルマガ登録・個別相談は休止中です。新しい広告や申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and consulting are closed.</p></div>
+      <div className="tm-shell mt-6 text-[0.9375rem] leading-7 text-stone-700 [&>p]:max-w-[46rem]"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材はすでに外部ストアで販売しています。メルマガ登録・個別相談は休止中です。新しい広告や申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and consulting are closed.</p></div>
       <PageHero
 
         eyebrow="法務・ポリシー"

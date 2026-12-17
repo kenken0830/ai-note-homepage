@@ -300,6 +300,8 @@ a.tm-index-row:hover .tm-index-arrow {
 }
 
 .tm-note {
+  /* 広い段でも1行が長くなりすぎないようにする（15pxでおよそ49字） */
+  max-width: 46rem;
   border-left: 3px solid var(--line-firm);
   padding: 0.15rem 0 0.15rem 1rem;
   color: var(--ink-soft);
