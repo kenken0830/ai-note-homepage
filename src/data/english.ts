@@ -1,0 +1,66 @@
+// 英語トップ（/en）の案内データ。
+// 英語で読めるページと日本語のみのページを分けて示す。比較の中身は comparisonGuides / comparisonLibrary を使う。
+
+/** 英語トップで分野を2つに分けて並べる順番。id は comparisonGuides の id。 */
+export const englishFieldGroups = [
+  {
+    id: "media",
+    title: "Film, sound and 3D",
+    note: "Production tools and gear",
+    fieldIds: ["voice", "video", "music", "3d", "equipment", "gpu"],
+  },
+  {
+    id: "work",
+    title: "Office work and development",
+    note: "Minutes, automation, code and learning",
+    fieldIds: ["transcription", "automation", "development", "hosting", "education"],
+  },
+] as const;
+
+/** 比較表の見出し（/tools?lang=en と同じ言い方）。 */
+export const englishMatrixHeadings = ["Best suited to", "Pricing basis", "Check before choosing"] as const;
+
+export type EnglishPage = { href: string; title: string; text: string };
+
+/** 英語で読めるページ。 */
+export const englishPages: EnglishPage[] = [
+  {
+    href: "/tools?lang=en",
+    title: "Tool comparisons",
+    text: "One shared test per field, the pricing basis of each candidate, and a cost estimate you can save as CSV.",
+  },
+  {
+    href: "/en/works",
+    title: "Works and stores",
+    text: "Films, music, narration and 3D assets we made, with players and store links.",
+  },
+  {
+    href: "/en/works/yorube",
+    title: "Yorube Mart kit",
+    text: "What the FBX files include, what they leave out, and a layout sketch to try.",
+  },
+  {
+    href: "/legal#privacy",
+    title: "Privacy policy",
+    text: "The English section sits below the Japanese one on the same page.",
+  },
+];
+
+/** 日本語のみのページ。リンクの文言で日本語であることを伝える。 */
+export const japaneseOnlyPages: EnglishPage[] = [
+  {
+    href: "/ai-use-cases",
+    title: "Step-by-step guides",
+    text: "Work procedures with prompts to copy, such as meeting minutes, weekly reports and email replies.",
+  },
+  {
+    href: "/free",
+    title: "Free starter kit",
+    text: "A note template, ten prompts and a one-week guide. Opens on this site without sign-up.",
+  },
+  {
+    href: "/about",
+    title: "About, editorial and advertising policy",
+    text: "Who runs the site, how articles are checked and how advertising is labelled.",
+  },
+];

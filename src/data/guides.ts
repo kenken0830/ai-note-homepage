@@ -47,3 +47,32 @@ export const guideSections: GuideSection[] = [
     ],
   },
 ];
+
+/**
+ * 無料キットの基本テンプレートに並んでいる6つの欄。
+ * public/free-starter-kit/ai-note-basic-template.md と同じ順、同じ内容にそろえる。
+ */
+export const noteTemplateOutline: { title: string; text: string }[] = [
+  { title: "目的", text: "このノートで解決したいこと、誰のために整理するか、最終的に作りたい形。" },
+  { title: "今日の入力", text: "読んだ記事・動画・ニュース・会議メモ、重要だと思った情報、まだ分からないこと。" },
+  { title: "AIへの依頼", text: "依頼文と、そこに貼る素材。" },
+  { title: "返ってきた要点", text: "AIの返答から残す要点を3つ。" },
+  { title: "自分の判断", text: "納得した点、そのまま使わない点、自分の読者や仕事に合わせて言い換える点。" },
+  { title: "次に使う形", text: "記事、業務メモなど、このノートを次に何へ使うか。" },
+];
+
+/** ガイドを読んだあとに開くページ。 */
+export const guideNextPages: { label: string; href: string; text: string }[] = [
+  {
+    label: "仕事別の手順",
+    href: "/ai-use-cases",
+    text: "会議メモ、メール返信、週報など、やりたいことごとの進め方と依頼文。",
+  },
+  { label: "プロンプト集", href: "/prompts", text: "用途ごとに、そのまま貼って使える依頼文。" },
+  { label: "ワークフロー", href: "/workflows", text: "メモから成果物までの、作業の流れ。" },
+  {
+    label: "記事ライブラリ",
+    href: "/library",
+    text: "試した記録はnoteに、整理した手順はこのサイトに置いています。両方をここから探せます。",
+  },
+];

@@ -12,6 +12,8 @@ export const workflows: Workflow[] = [
       "自分で判断理由を追記し、共有用の議事録にする",
     ],
     output: "決定事項、TODO、未決事項、次回確認項目",
+    relatedGuideSlug: "meeting-notes-to-minutes",
+    promptCategoryIds: ["meeting"],
   },
   {
     id: "reading-to-learning",
@@ -24,18 +26,22 @@ export const workflows: Workflow[] = [
       "自分の具体例を1つ追加し、次に調べるテーマを決める",
     ],
     output: "用語集、重要ポイント、復習問題、次に読むテーマ",
+    relatedGuideSlug: "organize-reading-notes",
+    promptCategoryIds: ["reading", "learning"],
   },
   {
     id: "daily-note-to-site",
     title: "毎日note → ホームページ記事化",
     description:
-      "毎日の実験ログはnoteへ出し、反応や再利用価値がある内容をホームページの体系コンテンツへ昇格します。",
+      "毎日の短い記録はnoteに書き、何度も読み返すテーマだけを、手順つきの記事にまとめ直します。",
     steps: [
       "noteでは試したこと、失敗、気づきを短く公開する",
-      "反応が良かったテーマを週1で選び、重複を避けて構造化する",
-      "ホームページでは完全版として、手順、注意点、関連キットへの導線を追加する",
+      "週に1回、反応が良かったテーマを選び、重なっている内容をまとめて見出しを付ける",
+      "まとめ直した記事には、手順、注意点、関連する資料へのリンクを足す",
     ],
-    output: "ガイド、プロンプト集、ワークフロー、更新情報",
+    output: "手順つきのまとめ記事、次に書くテーマ",
+    relatedGuideSlug: "structure-note-article",
+    promptCategoryIds: ["note-writing"],
   },
   {
     id: "idea-to-product",
@@ -47,18 +53,21 @@ export const workflows: Workflow[] = [
       "無料で渡す部分と、有料で深掘りする部分を分ける",
       "最小のテンプレートやチェックリストにして、noteで反応を見る",
     ],
-    output: "無料キット改善案、有料note案、BOOTH商品案",
+    output: "無料で配るものの案、有料noteの案、テンプレート商品の案",
+    promptCategoryIds: ["planning", "product"],
   },
   {
     id: "weekly-review-to-plan",
     title: "週次レビュー → 改善計画化",
     description:
-      "1週間の投稿、更新、読者反応を見直し、翌週に試す改善を3つに絞ります。",
+      "1週間にやったことと、その結果を見直し、翌週に試す改善を3つに絞ります。",
     steps: [
-      "投稿、サイト更新、無料キット改善の実績を並べる",
-      "反応があったテーマと、迷わせた導線を分けて見る",
-      "翌週のnoteテーマ、/updatesへの追記候補、商品化候補を決める",
+      "1週間にやったことと、分かった結果を並べる",
+      "うまくいったことと、詰まったことを分けて見る",
+      "続けること、やめること、翌週に試すことを決める",
     ],
-    output: "翌週の投稿テーマ、サイト改善TODO、商品化候補",
+    output: "続けること、やめること、翌週に試す改善3つ",
+    relatedGuideSlug: "make-weekly-review",
+    promptCategoryIds: ["reflection"],
   },
 ];

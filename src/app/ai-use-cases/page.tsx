@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SiteSearch } from "@/components/SiteSearch";
 import {
   aiUseCaseCategories,
   publishedAiUseCases,
 } from "@/data/aiUseCaseRegistry";
+import { adNotice, hasAd, jobLabel } from "@/data/jobs";
+import { guideSearchEntries } from "@/lib/siteIndex";
 
 export const metadata: Metadata = {
   title: "AIでできること",
@@ -21,134 +23,111 @@ const difficultyLabel = {
   intermediate: "少し応用",
 };
 
+const categories = aiUseCaseCategories
+  .map((category) => ({
+    category,
+    items: publishedAiUseCases.filter((item) => item.category === category),
+  }))
+  .filter((group) => group.items.length > 0);
+
 export default function AiUseCasesPage() {
   return (
     <main>
       <PageHero
-        eyebrow="AI Use Cases"
+        eyebrow="仕事別の手順"
         title="やりたいことから探す、AI活用の実践辞典。"
-        description="会議メモ、読書、note記事、調査、企画、学習、日々の整理。やりたいことを選ぶだけで、AIで進める手順・プロンプト・テンプレートが見つかります。"
-        primaryCta={{ label: "公開中の手順を見る", href: "#published" }}
-        secondaryCta={{ label: "無料キットへ", href: "/free" }}
+        description={`会議メモ、メール返信、週報、調査、学習。やりたいことを選ぶと、試す時間の目安、進める手順、そのまま貼れる依頼文、仕上がりの確認ポイントが分かります。公開中の手順は${publishedAiUseCases.length}件です。`}
       />
 
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
-          <SectionHeading
-            eyebrow="Categories"
-            title="まず、やりたいことを選ぶ。"
-            description="AIニュースやツール名からではなく、仕事・学習・発信・生活で進めたい作業から探せる入口です。"
-          />
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {aiUseCaseCategories.map((category) => {
-              const count = publishedAiUseCases.filter(
-                (item) => item.category === category,
-              ).length;
+      <Section className="tm-guides">
+        <div className="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <SiteSearch
+              id="guide-search"
+              entries={guideSearchEntries}
+              label="手順をキーワードで探す"
+              placeholder="例　議事録、週報、学習"
+              adNotice={adNotice}
+            />
+            <nav aria-label="やりたいことの分類" className="mt-7">
+              <p className="tm-kicker">やりたいことで絞る</p>
+              <ul className="mt-3 flex flex-wrap gap-2 lg:block lg:border-t lg:border-stone-900">
+                {categories.map(({ category, items }) => (
+                  <li key={category} className="lg:border-b lg:border-stone-200">
+                    <a
+                      href={`#${category}`}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-stone-300 bg-white px-3 text-sm font-bold text-stone-950 hover:border-teal-700 hover:text-teal-700 lg:flex lg:justify-between lg:border-0 lg:bg-transparent lg:px-0"
+                    >
+                      {category}
+                      <span className="font-normal text-stone-500">{items.length}件</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
 
-              return (
-                <a
-                  key={category}
-                  href={`#${category}`}
-                  className="rounded-[8px] border border-stone-200 bg-white p-5 shadow-sm transition hover:border-teal-400 hover:text-teal-800"
-                >
-                  <p className="text-2xl font-semibold text-stone-950">{category}</p>
-                  <p className="mt-2 text-sm font-semibold text-stone-500">
-                    {count}件のユースケース
-                  </p>
-                </a>
-              );
-            })}
+          <div id="published" className="grid scroll-mt-28 gap-12">
+            {categories.map(({ category, items }) => (
+              <section key={category} id={category} className="scroll-mt-28" aria-labelledby={`cat-${category}`}>
+                <h2 id={`cat-${category}`} className="flex items-baseline gap-3 text-[clamp(1.45rem,2.8vw,2rem)] font-bold text-stone-950">
+                  {category}
+                  <span className="font-sans text-sm font-normal text-stone-500">{items.length}件</span>
+                </h2>
+                <ul className="tm-index mt-4">
+                  {items.map((item) => {
+                    const href = `/ai-use-cases/${item.slug}`;
+                    const ad = hasAd(href);
+                    return (
+                      <li key={item.id}>
+                        <Link
+                          href={href}
+                          className="tm-index-row"
+                          aria-describedby={ad ? "guides-ad-note" : undefined}
+                        >
+                          <span className="tm-index-title">
+                            {jobLabel(item.title)}
+                            {ad ? <sup aria-hidden="true">※</sup> : null}
+                          </span>
+                          <span className="tm-index-text">{item.description}</span>
+                          <span className="tm-index-meta">
+                            <span>{difficultyLabel[item.difficulty]}</span>
+                            <span>目安 {item.timeToTry}</span>
+                            <span className="font-normal">{item.tags.map((tag) => `#${tag}`).join(" ")}</span>
+                          </span>
+                          <span className="tm-index-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+            <p id="guides-ad-note" className="text-sm leading-7 text-stone-600">
+              ※ {adNotice}
+            </p>
           </div>
         </div>
       </Section>
 
-      <Section id="published" tone="soft">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="Dictionary"
-            title="ユースケース一覧。"
-            description="公開中の手順だけを掲載しています。"
-          />
-          <CtaButton href="/updates" variant="secondary">
-            更新情報を見る
-          </CtaButton>
-        </div>
-        <div className="mt-12 grid gap-12">
-          {aiUseCaseCategories.map((category) => {
-            const categoryItems = publishedAiUseCases.filter(
-              (item) => item.category === category,
-            );
-
-            return (
-              <section key={category} id={category} className="scroll-mt-28">
-                <h2 className="text-3xl font-semibold text-stone-950">{category}</h2>
-                <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                  {categoryItems.map((item) => (
-                    <article
-                      key={item.id}
-                      className="flex h-full flex-col justify-between rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm"
-                    >
-                      <div>
-                        <div className="flex flex-wrap gap-2 text-xs font-bold">
-                          <span className="rounded-[8px] bg-teal-50 px-3 py-2 text-teal-700">
-                            {difficultyLabel[item.difficulty]}
-                          </span>
-                          <span className="rounded-[8px] bg-stone-100 px-3 py-2 text-stone-600">
-                            {item.timeToTry}
-                          </span>
-                          <span className="rounded-[8px] bg-stone-100 px-3 py-2 text-stone-600">
-                            {item.status === "published" ? "公開中" : "詳細準備中"}
-                          </span>
-                        </div>
-                        <h3 className="mt-5 text-xl font-semibold leading-8 text-stone-950">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 leading-7 text-stone-600">{item.description}</p>
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {item.tags.map((tag) => (
-                            <span key={tag} className="text-xs font-bold text-teal-700">
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="mt-6">
-                        {item.status === "published" ? (
-                          <Link
-                            href={`/ai-use-cases/${item.slug}`}
-                            className="inline-flex min-h-11 items-center justify-center rounded-[8px] border border-stone-300 px-4 py-2 text-sm font-bold text-stone-950 transition hover:border-teal-500 hover:text-teal-800"
-                          >
-                            手順を見る
-                          </Link>
-                        ) : (
-                          <span className="inline-flex min-h-11 items-center justify-center rounded-[8px] bg-stone-100 px-4 py-2 text-sm font-bold text-stone-500">
-                            詳細準備中
-                          </span>
-                        )}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      </Section>
-
-      <Section>
+      <Section tone="soft">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h2 className="text-3xl font-semibold text-stone-950">
-              AIノートは、この辞典を育てるための入口です。
+            <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">
+              どれから試すか決められないときは
             </h2>
-            <p className="mt-3 max-w-2xl leading-8 text-stone-600">
-              毎日noteで試した内容を、手順・プロンプト・確認ポイントまで整理して、再現できる完成版として追加していきます。
+            <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
+              無料スターターキットの基本テンプレートに、いま手元にあるメモを1つ貼って整理してみてください。道具を選ぶ段階なら、分野ごとの比較が使えます。
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <CtaButton href="/guides">考え方を見る</CtaButton>
-            <CtaButton href="/prompts" variant="secondary">
-              プロンプトを見る
+            <CtaButton href="/free" eventName="free_kit_click" trackingId="use_cases_free_kit">
+              無料キットを見る
+            </CtaButton>
+            <CtaButton href="/tools" variant="secondary" trackingId="use_cases_tools">
+              AIツールの比較を見る
             </CtaButton>
           </div>
         </div>

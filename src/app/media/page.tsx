@@ -18,7 +18,7 @@ export default function MediaPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Media"
+        eyebrow="発信先の一覧"
         title="運営メディア"
         description="記事、動画、コードなど、読みたいものに合わせて各メディアを選べます。"
         primaryCta={{ label: "記事ライブラリへ", href: "/library", trackingId: "media_hero_library" }}
@@ -27,11 +27,11 @@ export default function MediaPage() {
       <RelatedDestinations destinations={["works", "updates", "tools"]} placement="media_related" />
       <Section>
         <SectionHeading
-          eyebrow="Platform Roles"
+          eyebrow="各メディアの内容"
           title="メディアごとに読めるもの"
           description="媒体の主な内容と更新の目安を掲載しています。"
         />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 border-t border-stone-900">
           {platforms.filter(p=>p.url && p.url!=="#" && p.id!=="newsletter").map((platform) => (
             <PlatformCard key={platform.id} platform={platform} />
           ))}

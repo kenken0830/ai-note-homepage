@@ -1,41 +1,101 @@
-.studio{color:#101d33;line-height:1.88;overflow-wrap:anywhere;font-size:1rem}
-.studio p,.tryLab p{margin:1em 0;max-width:63ch;text-wrap:pretty}
-.studio h1,.studio h2,.studio h3,.tryLab h2{font-weight:700;letter-spacing:-.035em;line-height:1.35;text-wrap:balance}
-.studio h2,.tryLab h2{font-size:clamp(1.5rem,3vw,2.4rem)}
-.studio h3{font-size:clamp(1.3rem,2.3vw,2rem)}
-.studio h1{font-size:clamp(2.5rem,6vw,6rem)}
-.studio small,.stageText p:first-child{font:600 .8rem/1.6 system-ui;letter-spacing:.12em;display:block;margin:0 0 1rem}
-.studio a:not(.studioAction),.film a{color:#184bb3;text-decoration:underline;text-underline-offset:.3em;font-weight:600}
-.stage{min-height:clamp(480px,44vw,730px);display:grid;align-items:center;position:relative;background:#16151e;color:#fff;isolation:isolate;overflow:hidden}
-.stage img{position:absolute;inset:0 0 0 auto;width:67%;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 28%);z-index:-1}
-.stageText{width:min(88%,1180px);margin:auto;padding:4rem 0}
-.stageText h1{font-size:clamp(3.1rem,6.6vw,7.4rem);line-height:1.1;letter-spacing:-.065em}
-.stageText h2{font-size:clamp(1rem,1.55vw,1.5rem);margin:1.8rem 0 .5rem;max-width:34vw}
-.stageText p{color:#dfdbef;margin:.4rem 0 2rem}
-.studioAction,.planBar button,.tryLab button{color:white;background:#1747ae;display:inline-flex;justify-content:center;align-items:center;border-radius:6px;min-height:48px;padding:.75rem 1.25rem;font-weight:650;cursor:pointer;line-height:1.5}
-.stage .studioAction,.planBar button{background:white;color:#151b31}
-.studioAction:hover,.tryLab button:hover,.planBar button:hover{background:#d4e6ff;color:#101d33}
-.studioNav,.studioPair,.studioSection,.tryLab{width:min(88%,1120px);margin:auto}
-.studioNav,.studioEnd,.planBar{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 2rem;padding:1.5rem 0;justify-content:space-between}
-.studioNav a,.projectLine,.film a{min-height:44px;display:flex;align-items:center}
-.studioPair,.studioSection{padding:clamp(2rem,5vw,5rem) 0;border-top:1px solid #ccd3df}
+/*
+  作品ページ（/works, /en など）と、試せる部品（tryLab・film・planLab）のスタイル。
+  色と書体は globals.css のトークンに合わせる。
+*/
+.studio{color:var(--ink);line-height:1.9;overflow-wrap:anywhere;font-size:1rem}
+.studio p,.tryLab p{margin:.9em 0;max-width:41rem;text-wrap:pretty}
+.studio h1,.studio h2,.studio h3,.tryLab :is(h2,h3){font-weight:700;line-height:1.42;text-wrap:balance}
+.studio h2{font-size:clamp(1.45rem,2.9vw,2.2rem)}
+.studio h3{font-size:clamp(1.2rem,2.1vw,1.6rem)}
+.studio h1{font-size:clamp(2rem,5vw,3.6rem)}
+.tryLab :is(h2,h3){font-size:clamp(1.2rem,2.1vw,1.5rem)}
+.studio small,.stageText p:first-child{font:700 .8125rem/1.6 var(--font-sans);letter-spacing:.1em;display:block;margin:0 0 .8rem;color:var(--ink-soft)}
+.studio a:not(.studioAction,.tm-index-row),.film a{color:var(--blue);text-decoration:underline;text-decoration-color:#8ba9da;text-underline-offset:.28em;font-weight:700}
+.studio a:not(.studioAction,.tm-index-row):hover,.film a:hover{text-decoration-color:currentColor}
+
+.stage{min-height:clamp(420px,38vw,620px);display:grid;align-items:center;position:relative;background:var(--night);color:#fff;isolation:isolate;overflow:hidden}
+.stage img{position:absolute;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(to right,transparent,#000 30%);z-index:-1}
+.stageText{width:100%;max-width:var(--shell);margin:auto;padding:3.5rem var(--gutter)}
+.stageText h1{font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.18;letter-spacing:0}
+.stageText h2{font-size:clamp(1rem,1.5vw,1.35rem);margin:1.4rem 0 .4rem;max-width:34vw}
+.stageText p{color:var(--night-soft);margin:.4rem 0 1.6rem}
+.stageText p:first-child{color:var(--night-soft)}
+
+.studioAction,.planBar button,.tryLab button{color:#fff;background:var(--blue);border:1px solid var(--blue);display:inline-flex;justify-content:center;align-items:center;border-radius:2px;min-height:48px;padding:.7rem 1.25rem;font-size:.9375rem;font-weight:700;cursor:pointer;line-height:1.5;text-align:center}
+.stage .studioAction,.planBar button{background:#fff;border-color:#fff;color:var(--night)}
+.studioAction:hover,.tryLab button:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.stage .studioAction:hover,.planBar button:hover{background:#dce8f8;border-color:#dce8f8;color:var(--night)}
+
+.studioNav,.studioPair,.studioSection{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter)}
+.studioNav,.studioEnd,.planBar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 2rem}
+.studioNav{padding-block:.9rem;border-bottom:1px solid var(--line);font-size:.9375rem}
+.studioEnd{padding:1.5rem 0 0}
+.studioNav a,.studioEnd a,.film a{min-height:44px;display:flex;align-items:center}
+.studioPair,.studioSection{padding-block:clamp(2.25rem,5vw,4.5rem);border-top:1px solid var(--line)}
+.studioNav + .studioPair{border-top:0}
 .studioPair{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
 .studioPair>*{min-width:0}
-.studioPair details{background:#f2f4fa;padding:1rem}
-.studioPair summary{font-weight:bold;cursor:pointer;padding:.9rem}
-.studio .studioSection .studioPair,.studio .tryLab{width:100%;margin-top:2rem}
+.studioPair details{background:var(--paper-deep);padding:.75rem 1rem}
+.studioPair summary{font-weight:700;cursor:pointer;padding:.8rem 0;min-height:44px}
+.studio .studioSection .studioPair{width:100%;padding-inline:0;margin-top:2rem}
 .studioSection ol{list-style:decimal;margin:1.2rem 0 1.2rem 1.5rem}
-.studioSection li{margin:.8em 0}
-.projectLine{padding:1.3rem 0;border-bottom:1px solid #ccd3df;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.projectLine b{color:#142138}
-.tryLab{background:#edf4ff;color:#152340;border-left:4px solid #204ba7;padding:clamp(1rem,4vw,2rem);max-width:52rem;margin:2rem auto}
-.tryLab label{display:block;margin-top:1rem;font-weight:bold}
-.tryLab input,.planBar input{display:block;width:100%;height:44px;accent-color:#2157c5}
-.tryLab output{font-size:1.7rem;font-weight:700}
-.film iframe,.film button{width:100%;aspect-ratio:16/9;border:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:#101a33;color:white;cursor:pointer}
-.film button span{font-size:2rem;color:#c5d9ff}
-.film button small{margin:.5rem 1rem;letter-spacing:normal}
-.planLab{background:#141a2c;color:white;padding:1.2rem;overflow:hidden}
+.studioSection li{margin:.7em 0}
+
+/* 試写室: 1本目を大きく、残りを2段組で並べる */
+.studioFilms{display:grid;gap:2.25rem clamp(2rem,4vw,3.5rem);margin-top:1.75rem}
+.studioFilms article{display:flex;flex-direction:column;gap:1rem;min-width:0;border-top:1px solid var(--line);padding-top:1.5rem}
+.studioFilms article:first-child{border-top-color:var(--ink)}
+.studioFilms article>div:first-child{flex:1}
+.studioFilms h3{font-size:clamp(1.15rem,1.7vw,1.4rem)}
+.studioFilms p{margin:.5em 0}
+.studioFilms article>div:first-child a{display:inline-flex;min-height:44px;align-items:center}
+.studio .studioFilms small{margin-bottom:.35rem}
+.studioFilms + .tryLab{margin-top:2.5rem}
+
+/* 自分で試す: 2つの例題を横に並べる */
+.studioLabs{display:grid;gap:1.75rem clamp(2rem,4vw,3.5rem);align-items:start}
+.studioLabs .tryLab{max-width:none}
+.studioListTitle{margin:2.75rem 0 .8rem;font-size:clamp(1.1rem,1.6vw,1.3rem)}
+.studioFacts{max-width:46rem;margin-top:1rem}
+.studio .studioFacts + .studioEnd{padding-top:1.75rem}
+@media(min-width:761px){
+ .studioFilms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studioFilms article:first-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
+}
+@media(min-width:900px){.studioLabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 試せる部品 */
+.tryLab{width:100%;max-width:44rem;margin:1.5rem 0 0;border:1px solid var(--line-firm);border-top:3px solid var(--blue);background:var(--paper-card);color:var(--ink);padding:clamp(1rem,3vw,1.6rem)}
+.tryLab>:first-child{margin-top:0}
+.tryLab>p:last-child{margin-bottom:0;color:var(--ink-soft);font-size:.875rem;line-height:1.8}
+.tryLab label{display:block;margin-top:.9rem;font-size:.9375rem;font-weight:700}
+.tryLab input,.planBar input{display:block;width:100%;height:44px;accent-color:var(--blue)}
+.tryLab output{display:block;margin-top:.6rem;font:700 clamp(1.5rem,3vw,1.9rem)/1.4 var(--font-serif);font-variant-numeric:tabular-nums}
+.tryLab ol{margin:.8rem 0;border-top:1px solid var(--line)}
+.tryLab ol li{border-bottom:1px solid var(--line);padding:.55rem 0;font-variant-numeric:tabular-nums}
+.tryLab ol li strong{color:var(--shu)}
+.tryLab button{margin-top:.4rem}
+.tryVerdict{display:block;margin-top:.35rem;color:var(--blue-deep);font:700 1rem/1.7 var(--font-sans)}
+.tryPlans{margin-top:.9rem;border-top:1px solid var(--ink)}
+.tryPlans li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem 1rem;border-bottom:1px solid var(--line);padding:.6rem 0;font-size:.875rem;line-height:1.6}
+.tryPlans li b{font-size:1rem}
+.tryPlans li span{grid-column:1;color:var(--ink-soft)}
+.tryPlans li i{grid-column:1 / -1;height:6px;background:var(--paper-deep)}
+.tryPlans li i em{display:block;height:100%;background:var(--line-firm)}
+.tryPlans li strong{grid-column:2;grid-row:1 / span 2;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.tryPlans li[data-fit="no"] i em{background:var(--shu)}
+.tryPlans li[data-fit="no"] strong{color:var(--shu)}
+.tryPlans li[data-fit="min"]{background:var(--blue-wash);box-shadow:-.6rem 0 var(--blue-wash),.6rem 0 var(--blue-wash)}
+.tryPlans li[data-fit="min"] i em,.tryPlans li[data-fit="yes"] i em{background:var(--blue)}
+.tryPlans li[data-fit="min"] strong{color:var(--blue-deep)}
+
+.film iframe,.film button{width:100%;aspect-ratio:16/9;border:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:var(--night);color:#fff;cursor:pointer}
+.film button{gap:.2rem;font-weight:700}
+.film button:hover{background:#1b2740}
+.film button span{font-size:2rem;color:#a3c4f3}
+.film button small{margin:.4rem 1rem 0;letter-spacing:normal;color:var(--night-soft);font-weight:400}
+
+.planLab{background:var(--night);color:#fff;padding:1.2rem;overflow:hidden}
 .planViewport{height:clamp(255px,25vw,350px);display:grid;place-items:center;perspective:1000px}
 .shopFloor{width:min(76%,282px);aspect-ratio:1;position:relative;transform-style:preserve-3d;background:repeating-linear-gradient(90deg,#91bbcc54 0 1px,transparent 1px 10%),repeating-linear-gradient(#91bbcc54 0 1px,#29415a 1px 10%);border:2px solid #87c4e2}
 .shopBlock,.shopBlock>*{position:absolute;transform-style:preserve-3d;display:block}
@@ -46,20 +106,19 @@
 .kind6 i,.kind5 i{background:#b58759}
 .kind6 b,.kind5 b{background:repeating-linear-gradient(#e0ac7b 0 8px,#b38b74 8px 10px)}
 .kind6 span,.kind5 span{background:#ffdaa0}
-.planBar{padding:0;gap:.6rem}
-.planBar label{flex:1 1 150px}
+.planBar{padding:0;gap:.6rem;justify-content:space-between}
+.planBar label{flex:1 1 150px;font-size:.9375rem;font-weight:700}
 .planBar input{accent-color:#b9e1ff}
-.planLab p{font-size:.88rem;color:#e0e8ff}
+.planLab p{font-size:.875rem;color:#dbe5f7;margin:.8rem 0 0}
+
 @media(prefers-reduced-motion:no-preference){.shopFloor{transition:transform .12s ease-out}.studioAction{transition:background .18s}}
 @media(max-width:760px){
  .studioPair{grid-template-columns:1fr;gap:1.5rem}
  .stage{display:flex;flex-direction:column;min-height:0}
- .stageText{padding:1.6rem 0 2rem}
+ .stageText{padding-block:1.6rem 2rem}
  .stageText h2{max-width:100%;margin-top:.9rem}
- .stageText p{margin-bottom:1.2rem;font-size:.92rem}
+ .stageText p{margin-bottom:1.2rem;font-size:.9375rem}
  .stage img{position:static;width:100%;height:min(62vw,38svh);object-position:50% 35%;mask-image:linear-gradient(to top,transparent,#000 14%)}
- .studioNav{gap:.3rem 1.2rem;justify-content:flex-start;font-size:.92rem}
- .studioPair .tryLab{width:100%}
- .projectLine{display:grid;gap:.35rem}
+ .studioNav{gap:.1rem 1.2rem}
 }
-@media(min-width:761px) and (max-width:1050px){.stage img{width:60%}.stageText h2{max-width:37vw}.stageText p{max-width:33vw}}
+@media(min-width:761px) and (max-width:1050px){.stage img{width:58%}.stageText h2{max-width:37vw}.stageText p{max-width:33vw}}

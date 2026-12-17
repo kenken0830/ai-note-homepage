@@ -4,6 +4,7 @@ export const promptCategories: PromptCategory[] = [
   {
     id: "meeting",
     name: "会議メモ用",
+    relatedGuideSlug: "meeting-notes-to-minutes",
     description: "議論の流れを、決定事項と次の行動に変えるためのプロンプトです。",
     examples: [
       {
@@ -25,6 +26,7 @@ export const promptCategories: PromptCategory[] = [
   {
     id: "reading",
     name: "読書メモ用",
+    relatedGuideSlug: "organize-reading-notes",
     description: "本や記事から得た知識を、実践に使えるノートへ変えるためのプロンプトです。",
     examples: [
       {
@@ -39,6 +41,7 @@ export const promptCategories: PromptCategory[] = [
   {
     id: "learning",
     name: "学習用",
+    relatedGuideSlug: "make-review-quiz",
     description: "調べた内容を理解、疑問、復習に分けて定着させるプロンプトです。",
     examples: [
       {
@@ -53,6 +56,7 @@ export const promptCategories: PromptCategory[] = [
   {
     id: "note-writing",
     name: "note記事化用",
+    relatedGuideSlug: "structure-note-article",
     description: "毎日の実験ログを、読者に伝わる記事構成へ変えるためのプロンプトです。",
     examples: [
       {
@@ -74,6 +78,7 @@ export const promptCategories: PromptCategory[] = [
   {
     id: "reflection",
     name: "振り返り用",
+    relatedGuideSlug: "make-weekly-review",
     description: "1日や1週間のメモから、改善点と次の実験を決めるプロンプトです。",
     examples: [
       {

@@ -10,6 +10,7 @@ type ComparisonGuide = {
   cost: LocalizedText;
   evidence?: LocalizedText;
   link?: { href: string; label: LocalizedText };
+  example?: { href: string; hrefLang?: GuideLanguage; label: LocalizedText };
 };
 
 export const toolsGuideHref = { ja: "/tools", en: "/tools?lang=en" } as const;
@@ -129,6 +130,11 @@ export const comparisonGuides: readonly ComparisonGuide[] = [
       en: "Add time for rescaling, mesh cleanup and export to the purchase price. Check format and allowed uses for each asset.",
     },
     link: { href: "/tools/meshy", label: { ja: "Meshyの実践ガイド", en: "Meshy workflow guide (Japanese)" } },
+    example: {
+      href: "/d-studio",
+      hrefLang: "en",
+      label: { ja: "制作例を見る · D-Studio", en: "See the featured work · D-Studio" },
+    },
   },
   {
     id: "hosting",

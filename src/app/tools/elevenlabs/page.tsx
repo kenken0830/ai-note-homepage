@@ -1,18 +1,18 @@
 import {VoiceLab,Film} from "@/components/StudioLab";
 import { ReferralClickTracker } from "@/components/ReferralClickTracker";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink } from "@/components/ExternalLink";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
 
 const { checkedDate, plans, sample, exampleVideo } = elevenLabsReview;
 const { starter, creator, pro } = plans;
 const number = new Intl.NumberFormat("ja-JP");
-const linkClass = "font-semibold text-teal-800 underline underline-offset-4";
 
 // /go counts the click before it opens the official page.
 function CountedLink({ code, children }: { code: string; children: string }) {
   return (
-    <a href={`/go/${code}`} target="_blank" rel="noopener noreferrer nofollow" className={linkClass}>
+    <a href={`/go/${code}`} target="_blank" rel="noopener noreferrer nofollow" className="tm-link">
       {children}
     </a>
   );
@@ -29,6 +29,15 @@ const titleParts = [
 ];
 const title = titleParts.join("");
 
+const contents = [
+  ["fit", "向く人・向かない人"],
+  ["listen", "作例の音声を聞く"],
+  ["estimate", "必要なプランを試算する"],
+  ["plans", "プラン別の料金と本数"],
+  ["steps", "ナレーションを作る手順"],
+  ["alternative", "代わりの道具"],
+] as const;
+
 export const metadata: Metadata = {
   title,
   description: `5分ほどの英語の解説動画を、ElevenLabsで月に何本作れるか。公開した${sample.videoCount}本の台本の字数から、プラン別の料金と本数の目安を紹介します。`,
@@ -41,43 +50,98 @@ export default function ElevenLabsReviewPage() {
   const dailyVideoCharacters = Math.round(sample.averageCharacters * dailyVideoCount / 1_000) * 1_000;
 
   return (
-    <main className="mx-auto max-w-3xl space-y-10 px-5 py-10 leading-7 text-stone-700 sm:px-8 sm:py-14">
-      <header className="space-y-4 border-b border-stone-200 pb-6">
-        <h1 className="text-2xl font-semibold leading-tight text-stone-950 sm:text-4xl">
+    <main className="tm-article">
+      <header>
+        <p className="tm-kicker">
+          <Link href="/tools#voice" className="tm-link-row hover:underline">AIツール比較・ナレーション</Link>
+        </p>
+        <h1>
           {titleParts.map((part) => (
-            <span key={part} className="inline-block">{part}</span>
+            <span key={part} className="tm-ph">{part}</span>
           ))}
         </h1>
-        <p className="border-l-4 border-teal-800 bg-teal-50 px-4 py-3 text-sm leading-6 text-stone-900">
+        <p className="tm-article-ad">
           <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
         </p>
-        <p className="text-base leading-8 sm:text-lg">
-          5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。{sample.period}に公開した{sample.videoCount}本を測った目安です。
+        <p className="tm-article-lead">
+          5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。自社の英語動画{sample.videoCount}本を測った目安です。
         </p>
-        <Film id={exampleVideo.id} title={exampleVideo.title} excerpt={exampleVideo.excerpt} />
+        <dl className="tm-article-meta">
+          <div>
+            <dt>料金と条件を確かめた日</dt>
+            <dd>{checkedDate}（公式の料金表と商用利用条件）</dd>
+          </div>
+          <div>
+            <dt>字数を数えた台本</dt>
+            <dd>公開した{sample.videoCount}本</dd>
+          </div>
+        </dl>
       </header>
-      <VoiceLab />
 
-      <section className="space-y-3" aria-labelledby="plans-heading">
-        <h2 id="plans-heading" className="text-2xl font-semibold text-stone-950">プラン別の料金と作れる本数</h2>
-        <table className="w-full border-y border-stone-200 text-left text-sm leading-5 tabular-nums sm:text-base">
-          <thead className="bg-stone-50 text-stone-950">
+      <nav aria-label="この記事の内容" className="tm-article-toc">
+        <p>この記事の内容</p>
+        <ol>
+          {contents.map(([id, label]) => (
+            <li key={id}><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <section id="fit" aria-labelledby="fit-heading">
+        <h2 id="fit-heading">向く人・向かない人</h2>
+        <div className="tm-fit">
+          <div>
+            <h3>向く人</h3>
+            <p>英語の解説動画を月に数本〜20本ほど作り、音声を商用で使いたい人です。</p>
+          </div>
+          <div data-tone="no">
+            <h3>向かない人</h3>
+            <ul>
+              <li>
+                毎日長い動画を出す人。5分ほどの動画でも毎日1本、月{dailyVideoCount}本なら約{number.format(dailyVideoCharacters)}字になり、Creator の枠を超えます。
+              </li>
+              <li>動画を月に1本も作らない人。</li>
+              <li>無料のまま動画を収益化したい人。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="listen" aria-labelledby="example-heading">
+        <h2 id="example-heading">実際に作った英語動画で、声を確かめる</h2>
+        <p>
+          <ExternalLink href={exampleVideo.url} className="tm-link" medium="tool_review">{exampleVideo.title}</ExternalLink>
+          （{exampleVideo.duration}、台本{number.format(exampleVideo.characters)}字）
+        </p>
+        <div className="mt-4 max-w-[46rem]">
+          <Film id={exampleVideo.id} title={exampleVideo.title} excerpt={exampleVideo.excerpt} headingLevel="h3" />
+        </div>
+      </section>
+
+      <section id="estimate" aria-label="必要なプランの試算">
+        <VoiceLab plans={Object.values(plans)} checkedDate={checkedDate} averageCharacters={sample.averageCharacters} />
+      </section>
+
+      <section id="plans" aria-labelledby="plans-heading">
+        <h2 id="plans-heading">プラン別の料金と作れる本数</h2>
+        <table>
+          <thead>
             <tr>
-              <th scope="col" className="px-2 py-2 sm:px-4">プラン</th>
-              <th scope="col" className="px-2 py-2 text-right sm:px-4">月額<span className="block text-xs"><span className="inline-block">米ドル・</span><span className="inline-block">税別</span></span></th>
-              <th scope="col" className="px-2 py-2 text-right sm:px-4"><span className="inline-block">毎月の</span><span className="inline-block">字数</span></th>
-              <th scope="col" className="px-2 py-2 text-right sm:px-4"><span className="inline-block">本数の</span><span className="inline-block">目安</span></th>
-              <th scope="col" className="px-2 py-2 text-center sm:px-4">商用利用</th>
+              <th scope="col">プラン</th>
+              <th scope="col" className="tm-num">月額<small><span className="tm-ph">米ドル・</span><span className="tm-ph">税別</span></small></th>
+              <th scope="col" className="tm-num"><span className="tm-ph">毎月の</span><span className="tm-ph">字数</span></th>
+              <th scope="col" className="tm-num"><span className="tm-ph">本数の</span><span className="tm-ph">目安</span></th>
+              <th scope="col" className="tm-mid"><span className="tm-ph">商用</span><span className="tm-ph">利用</span></th>
             </tr>
           </thead>
           <tbody>
             {Object.values(plans).map(({ name, monthlyPrice, monthlyCharacters, commercialUse }) => (
-              <tr key={name} className="border-t border-stone-200">
-                <th scope="row" className="px-2 py-2 font-medium sm:px-4">{name}</th>
-                <td className="px-2 py-2 text-right sm:px-4">${monthlyPrice}</td>
-                <td className="px-2 py-2 text-right whitespace-nowrap sm:px-4">{number.format(monthlyCharacters)}字</td>
-                <td className="px-2 py-2 text-right whitespace-nowrap sm:px-4">約{videosPerMonth(monthlyCharacters)}本</td>
-                <td className="px-2 py-2 text-center sm:px-4">{commercialUse}</td>
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                <td className="tm-num">${monthlyPrice}</td>
+                <td className="tm-num">{number.format(monthlyCharacters)}字</td>
+                <td className="tm-num">約{videosPerMonth(monthlyCharacters)}本</td>
+                <td className="tm-mid">{commercialUse}</td>
               </tr>
             ))}
           </tbody>
@@ -91,7 +155,7 @@ export default function ElevenLabsReviewPage() {
           有料プランで商用利用するには、使う素材の権利を持ち、規約と法律を守る必要があります。ベータ機能は商用利用の対象外です。Free で作った音声を公開する場合は、タイトルに elevenlabs.io か 11.ai を入れます。
         </p>
         <p>値段は変わることがあるので、契約前に公式ページで確かめてください。</p>
-        <p className="text-sm">
+        <p className="tm-article-source">
           <CountedLink code="elevenlabs-official-pricing">公式の料金表</CountedLink>
           <span aria-hidden="true"> ／ </span>
           <CountedLink code="elevenlabs-official-terms">公式の商用利用条件</CountedLink>
@@ -99,29 +163,29 @@ export default function ElevenLabsReviewPage() {
         </p>
       </section>
 
-      <section className="space-y-3" aria-labelledby="steps-heading">
-        <h2 id="steps-heading" className="text-2xl font-semibold text-stone-950">英語ナレーションを作る手順</h2>
-        <ol className="list-decimal space-y-3 pl-6 marker:font-semibold">
+      <section id="steps" aria-labelledby="steps-heading">
+        <h2 id="steps-heading">英語ナレーションを作る手順</h2>
+        <ol className="tm-steps">
           <li>
-            <h3 className="font-semibold text-stone-950">台本を分ける</h3>
+            <h3>台本を分ける</h3>
             <p>
               1本を25くらいの短いまとまりに分け、それぞれ音声を作って保存しました。11月30日に動画制作が途中で止まったときは、保存した音声を使えたので、新しく作ったのは台本{number.format(sample.longestScriptCharacters)}字のうち193字分だけでした。
             </p>
           </li>
           <li>
-            <h3 className="font-semibold text-stone-950">声を選ぶ</h3>
+            <h3>声を選ぶ</h3>
             <p>声の一覧から Brian を選びました。モデルは Eleven v4 です。</p>
           </li>
           <li>
-            <h3 className="font-semibold text-stone-950">速さを決める</h3>
+            <h3>速さを決める</h3>
             <p>速さは1.0（標準）のままにしました。</p>
           </li>
           <li>
-            <h3 className="font-semibold text-stone-950">読み間違いを確かめる</h3>
+            <h3>読み間違いを確かめる</h3>
             <p>{sample.videoCount}本では、直しが必要な読み間違いの記録はありませんでした。</p>
           </li>
           <li>
-            <h3 className="font-semibold text-stone-950">書き出しで最後の無音を確かめる</h3>
+            <h3>書き出しで最後の無音を確かめる</h3>
             <p>
               11月21日の動画は、最後の一文の後ろに0.5秒の無音が残っていました。動画編集で末尾を詰めて直したので、音声の作り直しに使った字数は0字でした。
             </p>
@@ -129,37 +193,21 @@ export default function ElevenLabsReviewPage() {
         </ol>
       </section>
 
-      <section className="space-y-3" aria-labelledby="example-heading">
-        <h2 id="example-heading" className="text-2xl font-semibold text-stone-950">実際に作った英語動画</h2>
+      <section id="alternative" aria-labelledby="alternative-heading">
+        <h2 id="alternative-heading">代わりの道具</h2>
+        <p>私たちは日本語のナレーションに Fish Audio を使っています。声の聞き比べはしていません。</p>
         <p>
-          <ExternalLink href={exampleVideo.url} className={linkClass} medium="tool_review">{exampleVideo.title}</ExternalLink>
-          （{exampleVideo.duration}、台本{number.format(exampleVideo.characters)}字）
+          <Link href="/tools#voice" className="tm-link tm-link-row">ナレーションの候補を同じ課題で比べる</Link>
         </p>
       </section>
 
-      <section className="space-y-3" aria-labelledby="fit-heading">
-        <h2 id="fit-heading" className="text-2xl font-semibold text-stone-950">向く人・向かない人・代わりの道具</h2>
-        <h3 className="font-semibold text-stone-950">向く人</h3>
-        <p>英語の解説動画を月に数本〜20本ほど作り、音声を商用で使いたい人です。</p>
-        <h3 className="font-semibold text-stone-950">向かない人</h3>
-        <ul className="list-disc space-y-1 pl-6">
-          <li>
-            毎日長い動画を出す人。5分ほどの動画でも毎日1本、月{dailyVideoCount}本なら約{number.format(dailyVideoCharacters)}字になり、Creator の枠を超えます。
-          </li>
-          <li>動画を月に1本も作らない人。</li>
-          <li>無料のまま動画を収益化したい人。</li>
-        </ul>
-        <h3 className="font-semibold text-stone-950">代わりの道具</h3>
-        <p>私たちは日本語のナレーションに Fish Audio を使っています。声の聞き比べはしていません。</p>
-      </section>
-
-      <p className="border-t border-stone-200 pt-5">
+      <p className="tm-article-official">
         <CountedLink code="elevenlabs-official-top">ElevenLabs 公式サイト</CountedLink>
       </p>
 
       <ReferralClickTracker />
-      <aside aria-label="紹介リンク" className="space-y-3 rounded-xl border border-teal-800 bg-teal-50 p-5 text-stone-950">
-        <p id="sponsor-info" className="leading-7">
+      <aside aria-label="紹介リンク" className="tm-article-referral">
+        <p id="sponsor-info">
           <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
         </p>
         <a
@@ -167,7 +215,6 @@ export default function ElevenLabsReviewPage() {
           rel="sponsored nofollow noopener noreferrer"
           target="_blank"
           aria-describedby="sponsor-info"
-          className="inline-block rounded-lg bg-teal-900 px-4 py-3 font-semibold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
           data-elevenlabs-referral=""
         >
           ElevenLabsを開く（紹介リンク）

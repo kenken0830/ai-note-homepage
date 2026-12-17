@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
+import { JobIndex } from "@/components/JobIndex";
 import { PageHero } from "@/components/PageHero";
+import { PageToc } from "@/components/PageToc";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { guideSections } from "@/data/guides";
+import { freeKitFiles } from "@/data/freeKit";
+import { guideNextPages, guideSections, noteTemplateOutline } from "@/data/guides";
+import { calculators, freeTierArticles } from "@/data/jobs";
 
 export const metadata: Metadata = {
   title: "AIノート完全ガイド",
@@ -12,90 +17,142 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guides" },
 };
 
-const noteRoles = [
-  ["note", "毎日の実験ログ", "試したこと、失敗、気づき、読者の反応を見るための短い記録を出します。"],
-  ["ホームページ", "整理された完全版", "手順と注意点を読み、無料キットで試せます。"],
-  ["/updates", "昇格と改善の記録", "noteから昇格したテーマや、無料キット改善を更新情報として残します。"],
+const template = freeKitFiles.find((file) => file.id === "template");
+
+const tocItems = [
+  ...guideSections.map((section, index) => ({
+    href: `#${section.id}`,
+    label: section.title,
+    meta: `${index + 1}`,
+  })),
+  { href: "#template", label: "1枚の型で確かめる", meta: `${guideSections.length + 1}` },
 ];
+
+/** 「素材: 会議メモ…」の形の要点は、見出しと説明に分けて見せる。 */
+function Point({ text }: { text: string }) {
+  const [label, ...rest] = text.split(": ");
+  if (rest.length === 0) return <span>{text}</span>;
+  return (
+    <span>
+      <b>{label}</b>
+      {rest.join(": ")}
+    </span>
+  );
+}
 
 export default function GuidesPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Guides"
+        eyebrow="考え方の整理"
         title="AIノート完全ガイド。"
-        description="AI活用の考え方を整理するページです。やりたいこと別の実践手順は /ai-use-cases、コピペ用の依頼文は /prompts、複数ステップの流れは /workflows に分けています。"
+        description={`AIノートの考え方を、${guideSections.length}つの節と1枚の型で整理します。やりたいこと別の手順は「仕事別の手順」、そのまま貼れる依頼文は「プロンプト集」、作業の流れは「ワークフロー」に分けています。`}
         primaryCta={{ label: "AIでできることを見る", href: "/ai-use-cases" }}
         secondaryCta={{ label: "無料キットを見る", href: "/free" }}
       />
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.78fr_1.22fr]">
-          <SectionHeading
-            eyebrow="Foundations"
-            title="AIノートの基本。"
-            description="AIノートは、やりたいことをAIで進めた結果を整理し、再現できる手順に育てるための土台です。"
-          />
-          <div className="grid gap-5">
-            {guideSections.map((section) => (
-              <article
-                key={section.id}
-                className="rounded-[8px] border border-stone-200 bg-white p-6 shadow-sm"
-              >
-                <h2 className="text-2xl font-semibold leading-9 text-stone-950">
-                  {section.title}
-                </h2>
-                <p className="mt-3 leading-8 text-stone-600">{section.description}</p>
-                <ul className="mt-5 grid gap-3">
+        <div className="grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+          <PageToc label="このページの目次" items={tocItems} />
+
+          <div className="grid gap-14">
+            {guideSections.map((section, index) => (
+              <article key={section.id} id={section.id} className="scroll-mt-28" aria-labelledby={`${section.id}-title`}>
+                <div className="tm-chapter">
+                  <span className="tm-chapter-no" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <h2 id={`${section.id}-title`} className="text-stone-950">
+                    {section.title}
+                  </h2>
+                </div>
+                <p className="tm-lead">{section.description}</p>
+                <ul className="tm-points mt-5 max-w-[46rem]">
                   {section.points.map((point) => (
-                    <li key={point} className="rounded-[8px] bg-stone-100 px-4 py-3 text-sm font-semibold leading-6 text-stone-700">
-                      {point}
+                    <li key={point}>
+                      <Point text={point} />
                     </li>
                   ))}
                 </ul>
               </article>
             ))}
-            <CtaButton href="/tools/elevenlabs" variant="secondary" className="justify-self-start">
-              ElevenLabsの料金と作れる本数
-            </CtaButton>
-            <CtaButton href="/tools/meshy" variant="secondary" className="justify-self-start">
-              Meshyの無料版で作れる個数
-            </CtaButton>
-            <CtaButton href="/tools/statistics-formula" variant="secondary" className="justify-self-start">
-              統計の式選び
-            </CtaButton>
-            <CtaButton href="/tools/payment-check" variant="secondary" className="justify-self-start">
-              入金チェック
-            </CtaButton>
+
+            <article id="template" className="scroll-mt-28" aria-labelledby="template-title">
+              <div className="tm-chapter">
+                <span className="tm-chapter-no" aria-hidden="true">
+                  {guideSections.length + 1}
+                </span>
+                <h2 id="template-title" className="text-stone-950">
+                  1枚の型で確かめる
+                </h2>
+              </div>
+              <p className="tm-lead">
+                無料キットの基本テンプレートは、ここまでの考え方を{noteTemplateOutline.length}つの欄にしたものです。上から順に埋めると、AIに渡す素材と、あとで使う自分の判断が1枚に残ります。ファイルの末尾には、関連ページへのリンクも載せています。
+              </p>
+              <ol className="tm-steps mt-5 max-w-[46rem]">
+                {noteTemplateOutline.map((item) => (
+                  <li key={item.title}>
+                    <p className="tm-steps-title">{item.title}</p>
+                    <p className="tm-steps-text">{item.text}</p>
+                  </li>
+                ))}
+              </ol>
+              {template ? (
+                <p className="mt-4">
+                  <Link href={template.href} className="tm-link tm-link-row">
+                    {template.title}のファイルを開く
+                  </Link>
+                </p>
+              ) : null}
+            </article>
           </div>
         </div>
       </Section>
 
       <Section tone="soft">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <SectionHeading
-            eyebrow="Role Design"
-            title="noteとホームページの役割分担。"
-            description="noteは毎日の実験場所、ホームページは整理された長期資産です。反応が良かった内容だけを昇格させます。"
+            eyebrow="次に読む"
+            title="考え方を、実際の仕事で使う"
+            description="ここまでは考え方の整理です。具体的な進め方は、目的に合わせて次のページを開いてください。"
           />
-          <div className="grid gap-4">
-            {noteRoles.map(([label, title, description]) => (
-              <div key={label} className="rounded-[8px] bg-white p-5 shadow-sm">
-                <p className="text-sm font-bold tracking-[0.12em] text-teal-700 uppercase">
-                  {label}
-                </p>
-                <h2 className="mt-2 text-xl font-semibold text-stone-950">{title}</h2>
-                <p className="mt-3 leading-7 text-stone-600">{description}</p>
-              </div>
+          <ul className="tm-index">
+            {guideNextPages.map((page) => (
+              <li key={page.href}>
+                <Link href={page.href} className="tm-index-row">
+                  <span className="tm-index-title">{page.label}</span>
+                  <span className="tm-index-text">{page.text}</span>
+                  <span className="tm-index-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </Section>
 
       <Section>
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <SectionHeading
+            eyebrow="記事と計算ツール"
+            title="契約や計算の前に確かめる"
+            description="道具を契約する前に無料の範囲で足りるかを確かめる記事と、登録なしで使える計算ツールです。"
+          />
+          <div>
+            <JobIndex
+              items={[...freeTierArticles, ...calculators]}
+              noteId="guides-tools-ad-note"
+              placement="guides_related"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="soft">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <h2 className="text-3xl font-semibold text-stone-950">
+            <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold leading-[1.45] text-stone-950">
               最初は無料キットで1週間だけ試す。
             </h2>
             <p className="mt-3 max-w-2xl leading-8 text-stone-600">

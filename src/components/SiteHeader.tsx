@@ -3,11 +3,21 @@
 import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { EditorialLink } from "@/components/EditorialLink";
-import { editorialDestinations, editorialLocale, mainDestinations } from "@/data/editorialNavigation";
+import {
+  editorialDestinations,
+  editorialLocale,
+  footerReferences,
+  japaneseOnly,
+  mainDestinations,
+} from "@/data/editorialNavigation";
+
+const closeMenu = (event: React.MouseEvent<HTMLAnchorElement>) =>
+  event.currentTarget.closest("details")?.removeAttribute("open");
 
 function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: string | null }) {
   const { language, home, tools, switchTo } = editorialLocale(pathname, queryLanguage);
   const english = language === "en";
+  const about = footerReferences.find((item) => item.href === "/about");
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -18,13 +28,13 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
     return (
       <li key={purpose}>
         <EditorialLink
-          href={purpose === "tools" ? tools : english && purpose==="works" ? "/en/works" : destination.href}
+          href={purpose === "tools" ? tools : english && purpose === "works" ? "/en/works" : destination.href}
           aria-current={pathname === destination.href || pathname.startsWith(destination.href + "/") ? "page" : undefined}
           purpose={purpose}
           placement="site_header"
-          onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+          onClick={closeMenu}
         >
-          {destination[language]}{english && purpose!=="tools" && purpose!=="works" ? " (JA)" : ""}
+          {destination[language]}{english && japaneseOnly(purpose) ? " (JA)" : ""}
         </EditorialLink>
       </li>
     );
@@ -36,19 +46,21 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
         <a className="editorial-skip" href="#main-content">
           {english ? "Skip to content" : "本文へ移動"}
         </a>
-        <EditorialLink href={home} className="editorial-brand" purpose="home" placement="site_header">
-          Tasmio<span> AI</span>
+        <EditorialLink href={home} prefetch={pathname === "/works" || pathname === "/en/works" ? false : undefined} className="editorial-brand" purpose="home" placement="site_header">
+          <b>Tasmio<span> AI</span></b>
+          {english ? null : <small>タスミオAI</small>}
         </EditorialLink>
         <nav className="editorial-desktop-nav" aria-label={english ? "Main menu" : "メインメニュー"}>
           <ul>{nav}</ul>
         </nav>
         <div className="editorial-header-actions">
+          {/* 別の言語のページは、開く前に先読みしない（どのページでも読み込み量が増えるため） */}
           <EditorialLink href={switchTo} hrefLang={english ? "ja" : "en"} lang={english ? "ja" : "en"}
-            purpose="language" placement="site_header" className="editorial-language">
+            purpose="language" placement="site_header" className="editorial-language" prefetch={false}>
             {english ? "日本語" : "English"}
           </EditorialLink>
           <EditorialLink href="/free" purpose="free" placement="site_header" className="editorial-compact-button">
-            {english?"Kit (JA)":editorialDestinations.free.ja}
+            {english ? "Kit (JA)" : editorialDestinations.free.ja}
           </EditorialLink>
         </div>
         <details key={pathname + language} className="editorial-mobile-nav">
@@ -60,11 +72,22 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
             <ul>
               {nav}
               <li className="editorial-menu-free">
-                <EditorialLink href="/free" purpose="free" placement="site_header"
-                  onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}>
-                  {english?"Kit (JA)":editorialDestinations.free.ja}
+                <EditorialLink href="/free" purpose="free" placement="site_header" onClick={closeMenu}>
+                  {english ? "Kit (JA)" : editorialDestinations.free.ja}
                 </EditorialLink>
               </li>
+              <li className="editorial-menu-sub">
+                <EditorialLink href={editorialDestinations.updates.href} purpose="updates" placement="site_header" onClick={closeMenu}>
+                  {editorialDestinations.updates[language]}{english ? " (JA)" : ""}
+                </EditorialLink>
+              </li>
+              {about ? (
+                <li className="editorial-menu-sub">
+                  <EditorialLink href={about.href} purpose="about" placement="site_header" onClick={closeMenu}>
+                    {about[language]}{english ? " (JA)" : ""}
+                  </EditorialLink>
+                </li>
+              ) : null}
             </ul>
           </nav>
         </details>

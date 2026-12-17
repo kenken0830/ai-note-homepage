@@ -1,9 +1,9 @@
 export function PracticeExamples() {
   return (
     <section className="space-y-3" aria-labelledby="examples-title">
-      <h2 id="examples-title" className="text-2xl font-semibold text-stone-950">例題で練習する</h2>
+      <h2 id="examples-title" className="text-2xl font-bold text-stone-950">例題で練習する</h2>
       <article className="space-y-2 border-t border-stone-200 pt-4">
-        <h3 className="text-lg font-semibold text-stone-950">1. 陶芸の皿は平均で何分乾かす？</h3>
+        <h3 className="text-lg font-bold text-stone-950">1. 陶芸の皿は平均で何分乾かす？</h3>
         <p>同じ条件で作った皿から無作為に6枚を選びました。乾燥にかかった時間は 24、26、27、29、30、32分。値は互いに影響せず、正規分布に従うとします。全体の標準偏差（ばらつきの大きさ）は不明です。全体の平均に対する95％信頼区間を求めましょう。</p>
         <details>
           <summary className="min-h-11 w-fit cursor-pointer py-2 font-semibold text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">答えと計算を見る</summary>
@@ -17,7 +17,7 @@ export function PracticeExamples() {
         </details>
       </article>
       <article className="space-y-2 border-t border-stone-200 pt-4">
-        <h3 className="text-lg font-semibold text-stone-950">2. 案内板を替えると、道を探す時間は変わる？</h3>
+        <h3 className="text-lg font-bold text-stone-950">2. 案内板を替えると、道を探す時間は変わる？</h3>
         <p>無作為に選んだ5人が、案内板を替える前と後に入口までの道を探しました。差は「後 − 前」で、順に −1、1、2、3、5秒。人ごとの結果は互いに影響せず、差は正規分布に従うとします。全体での差の標準偏差は不明です。平均の差が0秒と違うといえるか、5％を基準に調べましょう。</p>
         <details>
           <summary className="min-h-11 w-fit cursor-pointer py-2 font-semibold text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">答えと計算を見る</summary>
@@ -46,7 +46,7 @@ export function PracticeExamples() {
         </details>
       </article>
       <article className="space-y-2 border-t border-stone-200 pt-4">
-        <h3 className="text-lg font-semibold text-stone-950">3. 紙テープの長さは基準の80 cmと違う？</h3>
+        <h3 className="text-lg font-bold text-stone-950">3. 紙テープの長さは基準の80 cmと違う？</h3>
         <p>機械で切る紙テープの長さは正規分布に従い、全体の標準偏差は10 cmと分かっています。無作為に選んだ16本の平均は74 cmで、長さは互いに影響しないとします。全体の平均が80 cmと違うといえるか、5％を基準に調べましょう。</p>
         <details>
           <summary className="min-h-11 w-fit cursor-pointer py-2 font-semibold text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">答えと計算を見る</summary>

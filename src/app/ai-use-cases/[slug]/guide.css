@@ -1,0 +1,525 @@
+/*
+  手順記事（/ai-use-cases/[slug]）の組版。
+
+  記事本体（page.tsx）は承認済みの内容として固定されているため、
+  ここでは文言も要素も変えず、見た目だけを上書きする。
+  - 広告の表示（記事冒頭の帯、リンク直前の囲み）は隠さず、位置も動かさない。
+  - 隠しているのは、読者向けでない英語の飾りラベルと、直前と同じ文の重複だけ。
+  レイヤーなしで書くことで、Tailwind のユーティリティより優先させる。
+*/
+
+.tm-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tm-guide > main {
+  min-width: 0;
+}
+
+/* ---- 記事の柱 ---- */
+
+.tm-guide main > section:not(.tm-revenue) {
+  background: transparent;
+  padding-block: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.tm-guide main > section:not(.tm-hero) + section:not(.tm-revenue) {
+  border-top: 1px solid var(--line);
+}
+
+.tm-guide main > section > div {
+  max-width: none;
+}
+
+/* 左右の余白をヘッダーの版面に合わせる（冒頭の広告表示の帯も同じ位置から始める） */
+.tm-guide main > section,
+.tm-guide main > aside {
+  padding-inline: var(--gutter);
+}
+
+.tm-guide main h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  line-height: 1.5;
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
+.tm-guide main h3 {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* 読者向けでない英語の飾りラベル（How to Use / Prompt / Related など） */
+.tm-guide main p.uppercase {
+  display: none;
+}
+
+.tm-guide main :is(div, article, li).shadow-sm {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- 題字 ---- */
+
+.tm-guide .tm-hero {
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.tm-guide .tm-hero > div {
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.tm-guide .tm-hero > div > .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.tm-guide .tm-hero h1 {
+  max-width: none;
+  font-size: clamp(1.6rem, 4.2vw, 2.5rem);
+  line-height: 1.38;
+}
+
+/* ---- 難易度・試す時間・タグ: 3枚のタイルを1行の要約にする ---- */
+
+.tm-guide main > .tm-hero + section:not(.tm-revenue) {
+  padding-block: 0.85rem 1rem;
+}
+
+.tm-guide .tm-hero + section > div > .grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 2rem;
+}
+
+.tm-guide .tm-hero + section .bg-stone-100 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.65rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.tm-guide .tm-hero + section .bg-stone-100 > p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+.tm-guide .tm-hero + section .bg-stone-100 > p + p {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.tm-guide .tm-hero + section .bg-stone-100 > p.text-teal-700 {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+/* ---- 手順: 番号つきの段 ---- */
+
+.tm-guide .tm-hero + section + section > div > .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* 題字の直後に同じ説明文が繰り返されるため、2つ目を表示しない */
+.tm-guide .tm-hero + section + section h2 + p {
+  display: none;
+}
+
+.tm-guide .tm-hero + section + section ol {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.tm-guide .tm-hero + section + section ol > li {
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
+  background: none;
+}
+
+.tm-guide .tm-hero + section + section ol > li > span {
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+  border-radius: 0;
+  background: none;
+  color: var(--shu);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.tm-guide .tm-hero + section + section ol > li > p {
+  padding-top: 0;
+  color: var(--ink);
+  line-height: 1.85;
+}
+
+/* ---- 向いている人・場面・準備 / 入力例・出力例: 枠をやめて罫線の段にする ---- */
+
+.tm-guide main .grid.gap-6 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tm-guide main .grid.gap-6:has(> .shadow-sm) {
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0 1.1rem;
+  background: none;
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm > h2 {
+  font-size: 1.0625rem;
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm > :is(p, ul) {
+  margin-top: 0.4rem;
+  color: var(--ink);
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm > ul {
+  gap: 0.15rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm > ul > li {
+  color: var(--ink);
+}
+
+.tm-guide main pre {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.tm-guide main .grid.gap-6 > .shadow-sm > pre {
+  margin-top: 0.6rem;
+  border-left: 3px solid var(--line-firm);
+  border-radius: 0;
+  background: var(--paper-deep);
+}
+
+/* ---- 依頼文（プロンプト） ---- */
+
+.tm-guide #prompt > div > .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.tm-guide #prompt .bg-stone-50 {
+  border: 0;
+  border-left: 3px solid var(--blue);
+  border-radius: 0;
+  background: var(--paper-card);
+  padding: 1rem 1.1rem;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* ---- 確認ポイントと、よくある失敗 ---- */
+
+.tm-guide main .grid.gap-8 {
+  gap: 1.75rem 2.25rem;
+}
+
+.tm-guide main .grid.gap-8 > .shadow-sm {
+  padding: 0;
+  background: none;
+}
+
+.tm-guide main .grid.gap-8 ul {
+  gap: 0;
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--ink);
+}
+
+.tm-guide main .grid.gap-8 li {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0.7rem 0 0.7rem 1.9rem;
+  background: none;
+  color: var(--ink);
+}
+
+.tm-guide main .grid.gap-8 li::before {
+  position: absolute;
+  top: 1.1rem;
+  left: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px solid var(--blue);
+  content: "";
+}
+
+.tm-guide main .grid.gap-8 > div + div li::before {
+  top: 0.62rem;
+  width: auto;
+  height: auto;
+  border: 0;
+  color: var(--shu);
+  font-weight: 700;
+  content: "×";
+}
+
+/* ---- 関連コンテンツ ---- */
+
+.tm-guide main .grid.gap-5:has(> article) {
+  gap: 0 2rem;
+  border-top: 1px solid var(--ink);
+}
+
+.tm-guide main .grid.gap-5 > article {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0 1.1rem;
+  background: none;
+}
+
+.tm-guide main .grid.gap-5 > article h3 {
+  margin-top: 0.4rem;
+}
+
+.tm-guide main .grid.gap-5 > article a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+.tm-guide main .mb-8.max-w-3xl > p.leading-8 {
+  font-size: 0.9375rem;
+}
+
+/* ---- 無料キットの帯 ---- */
+
+.tm-guide main > .tm-revenue {
+  padding-block: clamp(1.5rem, 4vw, 2rem);
+}
+
+.tm-guide main > .tm-revenue + section {
+  border-top: 0;
+}
+
+/* 無料キットの帯と「編集・検証について」のボタンは、広い画面では文字幅にする（段の幅いっぱいに伸ばさない）。
+   帯は section の直下、「編集・検証について」は section > div の下に並びがある。 */
+@media (min-width: 40rem) {
+  .tm-guide main > section > .grid.gap-6 > a,
+  .tm-guide main > section > div > .grid.gap-6 > a {
+    justify-self: start;
+  }
+}
+
+/* ---- 末尾: 次に読むページを先に、書き分けの補足は控えめに ---- */
+
+.tm-guide main > section:last-child .grid.gap-10 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.tm-guide main > section:last-child .grid.gap-10 > div:first-child {
+  order: 2;
+  border-left: 3px solid var(--line-firm);
+  padding-left: 1rem;
+}
+
+.tm-guide main > section:last-child .grid.gap-10 > div:first-child h2 {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.tm-guide main > section:last-child .grid.gap-10 > div:first-child p {
+  /* 広い段でも1行が長くなりすぎないようにする（14pxでおよそ48字） */
+  max-width: 42rem;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+
+/* ---- 目次とコピーの補助 ---- */
+
+.tm-guide-aid {
+  min-width: 0;
+}
+
+.tm-guide-rail {
+  display: none;
+}
+
+.tm-guide-bar {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  border-top: 1px solid var(--ink);
+  background: var(--paper);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  transition: transform 0.2s ease-out;
+}
+
+.tm-guide-bar[data-hidden="true"] {
+  visibility: hidden;
+  transform: translateY(100%);
+}
+
+.tm-guide-bar-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+}
+
+.tm-guide-bar-row button {
+  min-height: 3.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tm-guide-bar-row button + button {
+  background: var(--blue);
+  color: #fff;
+}
+
+.tm-guide-bar-row button:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.tm-guide-sheet {
+  max-height: min(60svh, 24rem);
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line);
+  padding: 0.25rem var(--gutter);
+}
+
+.tm-guide-sheet li + li {
+  border-top: 1px solid var(--line);
+}
+
+.tm-guide-sheet a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.tm-guide-sheet a[aria-current],
+.tm-guide-rail a[aria-current] {
+  color: var(--blue);
+}
+
+/* 画面下の帯が本文の最後に重ならないようにする */
+.tm-guide > main {
+  padding-bottom: 3.25rem;
+}
+
+@media (min-width: 66rem) {
+  .tm-guide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 56rem) 20rem minmax(0, 1fr);
+  }
+
+  .tm-guide > main {
+    grid-column: 2;
+    grid-row: 1;
+    border-right: 1px solid var(--line);
+    padding-bottom: 0;
+  }
+
+  .tm-guide > .tm-guide-aid {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .tm-guide-bar {
+    display: none;
+  }
+
+  .tm-guide-rail {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    display: block;
+    max-height: calc(100vh - var(--header-h) - 3rem);
+    margin-top: clamp(1.5rem, 4vw, 2.75rem);
+    overflow-y: auto;
+    padding: 0 var(--gutter) 1rem 1.75rem;
+  }
+
+  .tm-guide-back a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--blue);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .tm-guide-rail-label {
+    margin-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .tm-guide-rail ol {
+    margin-top: 0.3rem;
+  }
+
+  .tm-guide-rail li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tm-guide-rail ol a {
+    display: flex;
+    min-height: 2.6rem;
+    align-items: center;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .tm-guide-rail ol a:hover {
+    color: var(--blue);
+  }
+
+  .tm-guide-rail ol a[aria-current] {
+    box-shadow: inset 2px 0 var(--shu);
+    padding-left: 0.6rem;
+    font-weight: 700;
+  }
+
+  .tm-guide-copy {
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tm-guide-copy:hover {
+    background: var(--blue-deep);
+  }
+
+  .tm-guide-rail-note {
+    margin-top: 0.6rem;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.75;
+  }
+}

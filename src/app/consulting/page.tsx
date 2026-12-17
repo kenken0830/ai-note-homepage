@@ -18,9 +18,9 @@ export default function ConsultingPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Consulting"
+        eyebrow="個別相談"
         title="個別相談・導入支援は現在停止しています。"
-        description="顧客対応を伴わない、無料キット、有料note、BOOTHの買い切り商品に運営資源を集中しています。"
+        description="個別の相談や導入支援は受け付けていません。いま入手できる無料キットと販売中の商品は、商品一覧にまとめています。"
         primaryCta={{ label: "商品一覧へ", href: "/products", trackingId: "consulting_hero_products" }}
         secondaryCta={{ label: "無料キットを見る", href: "/free", trackingId: "consulting_hero_free", eventName: "free_kit_click" }}
       />
@@ -39,9 +39,9 @@ export default function ConsultingPage() {
         </Section>
       ) : null}
       <Section>
-        <div className="mx-auto max-w-3xl border-l-4 border-teal-700 bg-stone-50 p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold text-stone-950">現在の販売方針</h2>
-          <p className="mt-4 leading-8 text-stone-600">
+        <div className="max-w-[46rem]">
+          <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold leading-[1.5] text-stone-950">現在の販売方針</h2>
+          <p className="tm-note mt-4">
             記事から必要なテンプレートを選び、販売ページで購入し、同梱手順だけで使い始められる商品を順次追加します。
           </p>
         </div>

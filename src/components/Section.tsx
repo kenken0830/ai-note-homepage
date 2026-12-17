@@ -12,14 +12,14 @@ export function Section({
   className = "",
 }: SectionProps) {
   const toneClass = {
-    white: "bg-white text-stone-950",
+    white: "text-stone-950",
     soft: "bg-stone-50 text-stone-950",
     dark: "bg-stone-950 text-white",
   }[tone];
 
   return (
-    <section id={id} className={`${toneClass} px-5 py-20 sm:px-8 sm:py-24 ${className}`}>
-      <div className="mx-auto max-w-7xl">{children}</div>
+    <section id={id} className={`tm-section tm-band ${toneClass} scroll-mt-24 py-11 sm:py-16 ${className}`}>
+      <div className="tm-band-inner">{children}</div>
     </section>
   );
 }
