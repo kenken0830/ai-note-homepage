@@ -81,14 +81,22 @@ export default function Home() {
   return (
     <main className="tm-home">
       <section className="tm-home-hero">
+        <div className="studio-opening">
+          <Image src="/studio-hero.webp" alt="" priority fill sizes="100vw" className="object-cover" />
+          <div className="tm-shell">
+            <p lang="en">Tasmio AI</p>
+            <h1 className="tm-home-title">AIでつくる。<br />作品から学ぶ。</h1>
+            <div className="opening-links">
+              <Link href="/works">映像・音楽・3Dを見る <span aria-hidden="true">↗</span></Link>
+              <Link href="/tools">道具を比較する</Link>
+            </div>
+          </div>
+        </div>
         <div className="tm-shell">
           <div className="tm-home-top">
             <div>
-              <p className="tm-kicker">仕事で使うAIの実践ガイド</p>
-              <h1 className="tm-home-title">
-                <span className="tm-ph">やりたい仕事から、</span>
-                <span className="tm-ph">AIの手順と道具を選ぶ。</span>
-              </h1>
+              <h2 className="tm-kicker">仕事で使うAIの実践ガイド</h2>
+              <p className="tm-job-title">やりたい仕事から、<br />手順と道具を選ぶ。</p>
             </div>
             <div>
               <p className="tm-lead">
@@ -286,7 +294,7 @@ export default function Home() {
             <div>
               <h3>いまの到達点</h3>
               <p>
-                ElevenLabsの記事は、公開した自社動画{sample.videoCount}本（対象期間 {sample.period}）の台本の字数を数えたものです。Meshyの記事は、公式の料金表と利用条件をもとにした見積もりです。動画生成サービスを同じ条件で比べた数値は、まだ計測していません。
+                ElevenLabsの記事は、公開した自社動画{sample.videoCount}本の台本の字数を数えたものです。Meshyの記事は、公式の料金表と利用条件をもとにした見積もりです。動画生成サービスを同じ条件で比べた数値は、まだ計測していません。
               </p>
             </div>
             <div>

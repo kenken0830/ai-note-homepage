@@ -188,7 +188,7 @@ export default function AboutPage() {
                       ElevenLabsの記事
                       <sup aria-hidden="true">※</sup>
                     </Link>
-                    は、公開した自社動画{sample.videoCount}本（対象期間 {sample.period}）の台本の字数を数えたものです。
+                    は、公開した自社動画{sample.videoCount}本の台本の字数を数えたものです。
                   </span>
                 </li>
                 <li>

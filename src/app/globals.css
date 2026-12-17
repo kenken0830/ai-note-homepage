@@ -731,6 +731,8 @@ a.tm-index-row:hover .tm-index-arrow {
     align-items: flex-start;
   }
 
+  .editorial-footer-nav > div:last-child { grid-column: 1 / -1; }
+
   .editorial-footer-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -958,7 +960,43 @@ a.tm-index-row:hover .tm-index-arrow {
 /* ---------- トップページ ---------- */
 
 .tm-home-hero {
-  padding-block: clamp(1.75rem, 4.5vw, 3.75rem) clamp(2.25rem, 5vw, 4rem);
+  padding-bottom: clamp(2.25rem, 5vw, 4rem);
+}
+.studio-opening {
+  background: #07182b;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.studio-opening img { z-index:-2; object-position: 65% center; }
+.studio-opening::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#051628ed, #061627a6 36%, transparent 72%);
+}
+.studio-opening .tm-shell {padding-block:clamp(3rem,6vw,6rem)}
+.studio-opening p {font:600 1.15rem/1.3 system-ui;letter-spacing:.08em;color:#fff}
+.studio-opening .tm-home-title {
+  font-size:clamp(2.5rem,5.1vw,5rem);line-height:1.23;color:white;
+  margin:1.25rem 0 2rem;letter-spacing:.015em;
+}
+.opening-links {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.opening-links a {display:inline-flex;align-items:center;min-height:48px;color:white;font-weight:700;text-decoration:underline;text-underline-offset:.35em}
+.opening-links a:first-child {background:#af391e;padding:.75rem 1.1rem;gap:1rem;text-decoration:none}
+.opening-links a:focus-visible {outline:3px solid white;outline-offset:4px}
+@media(max-width:44rem){
+ .studio-opening img {object-position:78% center}
+ .studio-opening::before {background:linear-gradient(90deg,#051628e8,transparent 98%),linear-gradient(0deg,#051628e0,transparent 60%)}
+ .studio-opening .tm-shell {padding-block:2rem 1.5rem}
+ .studio-opening .tm-home-title {font-size:clamp(2rem,8vw,2.7rem);margin-bottom:5.5rem}
+ .opening-links {gap:.35rem .85rem;font-size:.875rem}
+ .opening-links a:first-child {padding:.7rem;gap:.4rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio-opening .tm-shell {animation:studio-intro .48s ease-out}
+ @keyframes studio-intro {from {transform:translateY(8px);opacity:.5}}
+ .opening-links span {transition:transform .2s}
+ .opening-links a:hover span {transform:translate(3px,-3px)}
 }
 
 .tm-home-top {
@@ -966,7 +1004,7 @@ a.tm-index-row:hover .tm-index-arrow {
   gap: 1rem;
 }
 
-.tm-home-title {
+.tm-job-title {
   margin-top: 0.85rem;
   font-size: clamp(1.7rem, 5.2vw, 3.6rem);
   font-weight: 700;
@@ -2571,3 +2609,5 @@ progress::-moz-progress-bar {
   align-items: center;
   padding-block: 0.3rem;
 }
+
+aside[aria-labelledby="notta-ad-heading"] a { min-height: 44px; padding-block: 12px; }

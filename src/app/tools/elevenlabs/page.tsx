@@ -64,7 +64,7 @@ export default function ElevenLabsReviewPage() {
           <strong>広告</strong>　{elevenLabsReview.referral.disclosure}
         </p>
         <p className="tm-article-lead">
-          5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。{sample.period}に公開した{sample.videoCount}本を測った目安です。
+          5分くらいの英語の解説動画なら、台本は1本あたり約{number.format(roundedAverageCharacters)}字です。月{starter.monthlyPrice}ドルの Starter で約{videosPerMonth(starter.monthlyCharacters)}本、月{creator.monthlyPrice}ドルの Creator で約{videosPerMonth(creator.monthlyCharacters)}本、月{pro.monthlyPrice}ドルの Pro で約{videosPerMonth(pro.monthlyCharacters)}本作れます。自社の英語動画{sample.videoCount}本を測った目安です。
         </p>
         <dl className="tm-article-meta">
           <div>
@@ -73,7 +73,7 @@ export default function ElevenLabsReviewPage() {
           </div>
           <div>
             <dt>字数を数えた台本</dt>
-            <dd>公開した{sample.videoCount}本（対象期間 {sample.period}）</dd>
+            <dd>公開した{sample.videoCount}本</dd>
           </div>
         </dl>
       </header>

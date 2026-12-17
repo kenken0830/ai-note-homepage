@@ -46,7 +46,7 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
         <a className="editorial-skip" href="#main-content">
           {english ? "Skip to content" : "本文へ移動"}
         </a>
-        <EditorialLink href={home} className="editorial-brand" purpose="home" placement="site_header">
+        <EditorialLink href={home} prefetch={pathname === "/works" || pathname === "/en/works" ? false : undefined} className="editorial-brand" purpose="home" placement="site_header">
           <b>Tasmio<span> AI</span></b>
           {english ? null : <small>タスミオAI</small>}
         </EditorialLink>

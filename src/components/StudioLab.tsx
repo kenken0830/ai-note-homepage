@@ -123,33 +123,54 @@ export type VoicePlan = { name: string; monthlyPrice: number; monthlyCharacters:
 export function VoiceLab({en=false,plans,checkedDate,averageCharacters=4916,headingLevel:Heading="h2"}:{
  en?:boolean;plans?:readonly VoicePlan[];checkedDate?:string;averageCharacters?:number;headingLevel?:"h2"|"h3";
 }){
- const [n,count]=useState(4),[retry,change]=useState(10);
- const needed=Math.ceil(averageCharacters*n*(100+retry)/100);
+ const [n,count]=useState(plans?6:4),[retry,change]=useState(10);
+ const [rate,setRate]=useState(1);
+ const [carry,setCarry]=useState("0");
+ const [planIndex,setPlanIndex]=useState(plans && plans.length>1?1:0);
+ const selected=plans?.[planIndex];
+ const paid=!!selected && selected.monthlyPrice>0;
+ const valid=!paid || /^[0-9]{1,9}$/.test(carry);
+ const characters=Math.ceil(averageCharacters*n*(100+retry)/100);
+ const needed=Math.ceil(averageCharacters*n*(100+retry)*rate/100);
+ const balance=(selected?.monthlyCharacters??0)+(paid?Number(carry):0)-needed;
+ const control="block w-full min-w-0 min-h-12 border border-stone-500 bg-white px-2 text-base text-stone-950";
  const format=(value:number)=>value.toLocaleString("en-US");
  const fit=plans?.find(plan=>plan.monthlyCharacters>=needed);
  return <div className="tryLab">
  <Heading>{en?"How much will you record?":"月に何文字、読み上げますか？"}</Heading>
  <p>{en?"15 English scripts averaged 4,916 characters. Adjust for pickups.":"英語動画15本の台本は平均"+format(averageCharacters)+"字。言い直す分も含めて見積もれます。"}</p>
- <label>{en?"Videos per month":"月の本数"}　{n}<input type="range" min="1" max="60" value={n} onChange={e=>count(+e.target.value)}/></label>
- <label>{en?"Retakes":"録り直し"}　{retry}%<input type="range" min="0" max="100" step="5" value={retry} onChange={e=>change(+e.target.value)}/></label>
- <output aria-live="polite">{format(needed)} {en?"characters per month":"字／月"}
+ <label>{en?"Videos per month":"月の本数"}　{n}<input type="range" min="0" max="60" value={n} onChange={e=>count(+e.target.value)}/></label>
+ <label>{en?"Retakes":"修正で追加消費する割合"}　{retry}%<input type="range" min="0" max="100" step="1" value={retry} onChange={e=>change(+e.target.value)}/></label>
+ {plans&&selected&&!en&&<>
+ <p>無料の再生成は除きます。繰越は今月使える分だけ入力してください。プランを変えると繰越はゼロに戻ります。</p>
+ <div className="grid gap-x-4 sm:grid-cols-3">
+ <label>月間枠の例<select className={control} value={planIndex} onChange={e=>{setPlanIndex(+e.target.value);setCarry("0")}}>
+ {plans.map((p,i)=><option key={p.name} value={i}>{p.name} · {format(p.monthlyCharacters)}</option>)}</select></label>
+ <label>1字の消費量<select className={control} value={rate} onChange={e=>setRate(+e.target.value)}><option value={1}>1 · Eleven v4</option><option value={0.5}>0.5 · 仮定</option></select></label>
+ <label>繰越クレジット<input className={control} inputMode="numeric" disabled={!paid} value={carry} aria-invalid={!valid} onChange={e=>setCarry(e.target.value)} /></label>
+ </div>
+ <output aria-live="polite" className="block break-words">{valid?<>{selected.name}で{balance<0?"不足 ":"残り "}{format(Math.abs(balance))} クレジット
+ <span className="block text-base">月の消費 {format(needed)} クレジット{!paid&&" · Freeは商用利用不可"}</span></>:"繰越は半角数字で0〜999999999の整数を入力してください。"}</output>
+ <p>以下は繰越なしで毎月必要な枠です。0.5は別モデルを仮定した試算です。実際の消費量や他の用途で使った分もご確認ください。</p>
+ </>}
+ <output aria-live="polite">{format(characters)} {en?"characters per month":"字／月"}
  {plans&&!en&&<span className="tryVerdict">{fit
   ?(fit.monthlyPrice===0
-   ?"字数は "+fit.name+"（月0ドル）の枠に収まります。"+(fit.commercialUse==="不可"?"ただし "+fit.name+" は商用利用できません。":"")
-   :"この字数が収まる最小のプランは "+fit.name+"（月"+fit.monthlyPrice+"ドル）です。")
-  :"どのプランの毎月の字数も超えます。本数か録り直しを減らして見直してください。"}</span>}</output>
- {plans&&!en&&<ul className="tryPlans" aria-label="プラン別の毎月の字数">
+   ?"消費量は "+fit.name+"（月0ドル）の枠に収まります。"+(fit.commercialUse==="不可"?"ただし "+fit.name+" は商用利用できません。":"")
+   :"この消費量が収まる最小のプランは "+fit.name+"（月"+fit.monthlyPrice+"ドル）です。")
+  :"どのプランの毎月の枠も超えます。本数か録り直しを減らして見直してください。"}</span>}</output>
+ {plans&&!en&&<ul className="tryPlans" aria-label="プラン別の毎月の枠">
   {plans.map(plan=>{
    const enough=plan.monthlyCharacters>=needed;
    return <li key={plan.name} data-fit={plan===fit?"min":enough?"yes":"no"}>
     <b>{plan.name}</b>
-    <span>月{plan.monthlyPrice}ドル・{format(plan.monthlyCharacters)}字・商用{plan.commercialUse}</span>
+    <span>月{plan.monthlyPrice}ドル・{format(plan.monthlyCharacters)}クレジット・商用{plan.commercialUse}</span>
     <i aria-hidden="true"><em style={{width:Math.min(100,Math.round(needed/plan.monthlyCharacters*100))+"%"}}/></i>
-    <strong>{enough?"収まる":format(needed-plan.monthlyCharacters)+"字不足"}</strong>
+    <strong>{enough?"収まる":format(needed-plan.monthlyCharacters)+"クレジット不足"}</strong>
    </li>})}
  </ul>}
  <p>{en?"Estimates only. Credits vary by model. Check commercial rights before publishing.":plans
-  ?"Eleven v4（1字で1クレジット）で数えた目安です。消費クレジットはモデルで変わります。月額は米ドル・税別"+(checkedDate?"、"+checkedDate+"に公式の料金表で確認":"")+"。契約前に公式の料金表をご確認ください。"
+  ?"Eleven v4の例は1字で1クレジットです。消費クレジットはモデルで変わります。月額は米ドル・税別"+(checkedDate?"、"+checkedDate+"に公式の料金表で確認":"")+"。契約前に公式の料金表をご確認ください。"
   :"文字数の試算です。消費クレジットはモデルで変わります。収益化する場合はプランの商用条件もご確認ください。"}</p></div>
 }
 
