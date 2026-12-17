@@ -1,0 +1,113 @@
+import { publishedAiUseCases } from "@/data/aiUseCaseRegistry";
+import { comparisonGuides } from "@/data/comparisonGuides";
+import { fields } from "@/data/comparisonLibrary";
+import { calculators, freeTierArticles, hasAd } from "@/data/jobs";
+
+/**
+ * サイト内検索の索引。公開中のページだけを、既存データから組み立てる。
+ * サーバー側で作り、検索部品（SiteSearch）へそのまま渡す。
+ */
+export type SearchEntry = {
+  title: string;
+  text: string;
+  href: string;
+  kind: string;
+  /** 検索だけに使う語（分類、タグ、製品名など） */
+  keys: string;
+  /** 広告を含む記事へのリンク */
+  ad?: boolean;
+};
+
+const guideEntries: SearchEntry[] = publishedAiUseCases.map((guide) => {
+  const href = `/ai-use-cases/${guide.slug}`;
+  return {
+    title: guide.title,
+    text: guide.description,
+    href,
+    kind: "手順",
+    keys: [guide.category, ...(guide.tags ?? [])].join(" "),
+    ad: hasAd(href) || undefined,
+  };
+});
+
+const comparisonEntries: SearchEntry[] = comparisonGuides.map((guide) => {
+  const candidates = fields[guide.id]?.candidates ?? [];
+  return {
+    title: `${guide.title.ja}のツール比較`,
+    text: `比べる候補　${candidates.map((candidate) => candidate.name).join("／")}`,
+    href: `/tools#${guide.id}`,
+    kind: "比較",
+    keys: [guide.title.en, guide.choices.ja, ...candidates.flatMap((candidate) => candidate.ja)].join(" "),
+  };
+});
+
+const toolEntries: SearchEntry[] = [...freeTierArticles, ...calculators].map((item) => ({
+  title: item.job,
+  text: item.gain,
+  href: item.href,
+  kind: item.kind,
+  keys: item.id,
+  ad: item.hasAd || undefined,
+}));
+
+const pageEntries: SearchEntry[] = [
+  {
+    title: "無料スターターキット",
+    text: "基本テンプレート、プロンプト10個、1週間導入ガイドをその場で開けます。",
+    href: "/free",
+    kind: "無料配布",
+    keys: "テンプレート プロンプト 無料 ダウンロード キット",
+  },
+  {
+    title: "はじめての方へ",
+    text: "最初に読む順番と、無料で試せるものをまとめています。",
+    href: "/start",
+    kind: "案内",
+    keys: "初心者 入門 読む順番",
+  },
+  {
+    title: "プロンプト集",
+    text: "仕事の場面ごとに、そのまま貼って使える依頼文。",
+    href: "/prompts",
+    kind: "資料",
+    keys: "依頼文 コピペ テンプレート",
+  },
+  {
+    title: "ワークフロー",
+    text: "情報収集から共有まで、作業の流れごとの進め方。",
+    href: "/workflows",
+    kind: "資料",
+    keys: "手順 流れ 業務",
+  },
+  {
+    title: "作品と販売先",
+    text: "映像、音楽、3D素材の公開作品と、掲載しているストア。",
+    href: "/works",
+    kind: "作品",
+    keys: "3D BOOTH YouTube 映像 音楽 素材 よるべマート",
+  },
+  {
+    title: "運営・編集・広告の方針",
+    text: "運営者、記事の確かめ方、広告の表示、問い合わせ先。",
+    href: "/about",
+    kind: "案内",
+    keys: "運営者 編集方針 広告 問い合わせ 訂正",
+  },
+  {
+    title: "更新情報",
+    text: "追加・変更したページの記録。",
+    href: "/updates",
+    kind: "案内",
+    keys: "新着 変更履歴",
+  },
+];
+
+export const siteSearchEntries: SearchEntry[] = [
+  ...guideEntries,
+  ...comparisonEntries,
+  ...toolEntries,
+  ...pageEntries,
+];
+
+/** 手順記事だけの索引（手順一覧ページ用）。 */
+export const guideSearchEntries = guideEntries;

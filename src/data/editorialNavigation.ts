@@ -27,23 +27,42 @@ export const editorialDestinations = {
     href: "/updates", ja: "更新情報", en: "Updates",
     description: "新着記事とサイトの更新を確認する。",
   },
-  cases: { href: "/ai-use-cases", ja: "AIでできること", en: "Use cases", description: "" },
+  cases: {
+    href: "/ai-use-cases", ja: "仕事別の手順", en: "Step-by-step guides",
+    description: "会議メモ、メール返信、週報など、仕事別の手順とプロンプトを探す。",
+  },
   free: { href: "/free", ja: "無料キット", en: "Free kit", description: "" },
 } as const;
 
 export type EditorialDestination = keyof typeof editorialDestinations;
 
-export const mainDestinations = ["works", "tools", "products", "start"] as const;
-export const footerDestinations = [...mainDestinations, "media", "updates", "cases"] as const;
+export const mainDestinations = ["cases", "tools", "works", "products", "start"] as const;
+export const footerDestinations = [...mainDestinations, "media", "updates"] as const;
 
 export const footerReferences = [
   { href: "/workflows", ja: "ワークフロー", en: "Workflows" },
   { href: "/guides", ja: "ガイド", en: "Guides" },
   { href: "/prompts", ja: "プロンプト", en: "Prompts" },
   { href: "/library", ja: "記事一覧", en: "Library" },
-  { href: "/about", ja: "運営・検証方針", en: "About & editorial policy" },
+  { href: "/about", ja: "運営・編集・広告の方針", en: "About, editorial & advertising policy" },
   { href: "/legal", ja: "法務・ポリシー", en: "Legal & policies" },
 ] as const;
+
+// フッターの見出しつきリンク。項目は editorialDestinations と footerReferences から引く。
+export const footerGroups = [
+  { id: "find", ja: "探す", en: "Find", destinations: ["cases", "tools", "start"], references: ["/library"] },
+  { id: "read", ja: "読む・使う", en: "Read & use", destinations: ["updates"], references: ["/guides", "/prompts", "/workflows"] },
+  { id: "site", ja: "このサイト", en: "This site", destinations: ["works", "products", "media"], references: ["/about", "/legal"] },
+] as const satisfies readonly {
+  id: string;
+  ja: string;
+  en: string;
+  destinations: readonly EditorialDestination[];
+  references: readonly (typeof footerReferences)[number]["href"][];
+}[];
+
+// 日本語版だけにあるページ（英語表示のときに「日本語」と添える）
+export const japaneseOnly = (purpose: EditorialDestination) => purpose !== "tools" && purpose !== "works";
 
 export function editorialLocale(pathname: string, queryLanguage: string | null) {
   const onTools = pathname === "/tools";

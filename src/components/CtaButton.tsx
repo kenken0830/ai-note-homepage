@@ -26,14 +26,14 @@ export function CtaButton({
 }: CtaButtonProps) {
   const variantClass = {
     primary:
-      "bg-teal-700 text-white hover:bg-teal-800",
+      "border border-teal-700 bg-teal-700 text-white hover:border-teal-900 hover:bg-teal-900",
     secondary:
-      "border border-stone-300 bg-white text-stone-950 hover:border-teal-500 hover:text-teal-800",
-    light: "bg-teal-300 text-stone-950 hover:bg-teal-200",
-    dark: "bg-stone-950 text-white hover:bg-stone-800",
+      "border border-stone-900 bg-white text-stone-950 hover:border-teal-700 hover:text-teal-700",
+    light: "border border-white bg-white text-stone-950 hover:bg-teal-100",
+    dark: "border border-stone-950 bg-stone-950 text-white hover:bg-stone-800",
   }[variant];
 
-  const classes = `inline-flex min-h-12 max-w-full items-center justify-center rounded-[4px] px-5 py-3 text-center text-sm font-bold transition ${variantClass} ${className}`;
+  const classes = `inline-flex min-h-12 max-w-full items-center justify-center rounded-[2px] px-5 py-3 text-center text-sm font-bold leading-6 transition-colors ${variantClass} ${className}`;
   const recordClick = () =>
     track(eventName, {
       placement: trackingId,
