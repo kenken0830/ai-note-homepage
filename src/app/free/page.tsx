@@ -5,13 +5,13 @@ import { JobIndex } from "@/components/JobIndex";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
-import { freeKitFiles } from "@/data/freeKit";
+import { freeGuides, freeKitFiles } from "@/data/freeKit";
 import { guideJobs, kitCompanionSlugs } from "@/data/jobs";
 
 export const metadata: Metadata = {
   title: "無料スターターキット",
   description:
-    "AIノート基本テンプレート、プロンプト10個、1週間導入ガイド、関連記事をまとめた無料スターターキットです。登録なしで、ファイルをそのまま開けます。",
+    "AIノート基本テンプレート、プロンプト10個、1週間導入ガイドをまとめた無料スターターキットと、AIアニメ動画の作り方などの無料PDFガイドです。登録なしで、ファイルをそのまま開けます。",
   alternates: { canonical: "/free" },
 };
 
@@ -71,6 +71,47 @@ export default function FreePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </Section>
+
+      <Section id="free-guides">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="無料PDFガイド"
+              title="テーマごとの作り方を、1冊のPDFに"
+              description="調べた内容を、手順・テンプレート・チェックリストにまとめたPDFです。メールアドレスの登録なしで開けます。"
+            />
+            <p className="tm-note mt-5">
+              料金や仕様は、各ガイドに書いた調査日の時点の情報です。使う前に、各サービスの公式ページで確認してください。
+            </p>
+          </div>
+          <ul className="tm-steps">
+            {freeGuides.map((guide) => (
+              <li key={guide.id}>
+                <p className="text-sm font-bold text-stone-500">
+                  {guide.format}・{guide.researchedAt}時点
+                </p>
+                <h3 className="text-lg font-bold leading-snug text-stone-950">{guide.title}</h3>
+                <p className="tm-steps-text mt-1">{guide.description}</p>
+                <ul className="tm-points mt-3">
+                  {guide.contents.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <CtaButton
+                    href={guide.href}
+                    file
+                    eventName="free_kit_click"
+                    trackingId={`free_guide_${guide.id}`}
+                  >
+                    {`${guide.title.replace(/（.*）$/, "")}のPDFを開く`}
+                  </CtaButton>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
