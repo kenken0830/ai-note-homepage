@@ -123,6 +123,7 @@
   .sources { font-size: 7.6pt; line-height: 1.55; columns: 1; padding-left: 2.2em; color: var(--ink-soft); }
   .sources li { margin-bottom: 0.9mm; word-break: break-all; }
   .sources li span { color: var(--ink); }
+  .sources a { color: var(--ink-soft); }
   .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; color: var(--shu); border: 0.7pt solid var(--shu); border-radius: 1mm; padding: 0 1.2mm; margin-right: 1mm; line-height: 1.5; vertical-align: 0.1em; }
   .back { margin-top: 6mm; background: var(--blue-deep); color: #fff; border-radius: 2mm; padding: 5mm 6mm; break-inside: avoid; }
   .back p { margin: 0 0 1.5mm; }
@@ -196,7 +197,7 @@
 <section class="chapter">
   <p class="chapter-no">第1章</p>
   <h2>全体像：画像で決めて、動画には動きだけを任せる</h2>
-  <p class="lead">話題になっているAIアニメ動画の多くは、次の6段階で作られています。動画AIに渡す前の①〜③で、作品の見た目はほぼ決まります。</p>
+  <p class="lead">話題になっているAIアニメ動画の多くは、次の6段階で作られています。動画AIに渡す前の STEP 1〜3 で、作品の見た目はほぼ決まります。</p>
 
   <div class="flow">
     <div><b>STEP 1</b><strong>企画・脚本・絵コンテ</strong><span>一行ストーリーを決め、ChatGPT や Claude でカット表を作る</span></div>
@@ -227,7 +228,7 @@
   </table>
   <div class="box done">
     <p class="box-title">作例から分かること</p>
-    <p>X で共有されている作例の多くは、「画像AIで絵を作る → Kling の開始フレームと終了フレームに同じ絵を入れてループさせる」「Midjourney で絵柄を決め、GPT Image で整え、背景は手で描き直し、Seedance で動かす」のように、<strong>複数のツールをつないで</strong>作られています。1つのツールで完結させている例は、ほとんど見当たりませんでした。</p>
+    <p>X で共有されている作例の多くは、「画像AIで絵を作る → Kling の開始フレームと終了フレームに同じ絵を入れてループさせる」「Midjourney で絵柄を決め、GPT Image で整え、背景は手で描き直し、Seedance で動かす」のように、<strong>複数のツールをつないで</strong>作られています。</p>
   </div>
 </section>
 
@@ -235,7 +236,7 @@
 <section class="chapter">
   <p class="chapter-no">第2章</p>
   <h2>ツールの選び方</h2>
-  <p class="lead">2026年後半の有料動画AIは、1回で15〜45秒、音声つき、参照画像を何枚も入れられるのが当たり前になりました。アニメ用途の評価は「<strong>元絵の画風を保つなら Seedance、演技や連続カットなら Kling</strong>」という見方に、比較記事がおおむねそろっています。</p>
+  <p class="lead">2026年後半の有料動画AIでは、1回で15〜45秒、音声つき、参照画像を何枚も入れられるモデルが増えました。アニメ用途の評価は「<strong>元絵の画風を保つなら Seedance、演技や連続カットなら Kling</strong>」という見方に、比較記事がおおむねそろっています。</p>
 
   <h3>有料のWebサービス</h3>
   <table>
@@ -261,7 +262,7 @@
   </div>
   <p>Higgsfield、Krea、OpenArt、Freepik のように、<strong>1つのアカウントで複数の動画AIを使えるサービス</strong>も人気です。いろいろ試すのには便利ですが、主力モデルや商用利用は上位プラン限定のことが多いので、使うモデルが決まったら公式サービスに一本化した方が安くなる場合があります。</p>
 
-  <h3>オープンモデル（Hugging Face・ComfyUI）</h3>
+  <h3 style="break-before: page; margin-top: 0;">オープンモデル（Hugging Face・ComfyUI）</h3>
   <table>
     <thead><tr><th style="width:24%">モデル</th><th style="width:26%">ライセンス</th><th style="width:20%">VRAMの目安</th><th>位置づけ</th></tr></thead>
     <tbody>
@@ -407,10 +408,10 @@
   <div class="tpl">
     <div class="tpl-head">テンプレート1　キャラ定義文<span>毎回、全文をそのまま貼る</span></div>
 <pre>【キャラ定義：（名前）】
-年齢・体格：（例：16歳くらい、小柄）
+年齢・体格：（例：20代前半、細身）
 髪：（色／長さ／形　例：肩までの黒髪ボブ、前髪は眉の上でそろえる）
 目：（色／形　例：大きめのつり目、濃い青）
-服装：（上／下／靴を色つきで　例：白いセーラー服、紺のスカート、茶色のローファー）
+服装：（上／下／靴を色つきで　例：白いパーカー、紺のワイドパンツ、茶色のブーツ）
 目印：（必ず映る特徴を1〜2個　例：左耳の赤いヘアピン）
 絵柄：2Dアニメ、フラットなセル画、はっきりした主線</pre>
   </div>
@@ -541,7 +542,7 @@
 
   <div class="box note">
     <p class="box-title">アニメらしさは「コマを減らす」ことで出る場合がある</p>
-    <p>手描きのアニメは、1秒24コマの中で同じ絵を2コマずつ使う「2コマ打ち」（1秒12枚相当）が基本です。AI動画を60fpsにヌルヌル補間すると、かえって「AIっぽさ」が強まることがあります。逆に<strong>24fpsを基準にして2コマ打ちに間引く</strong>と、ちらつきの多い中間のコマが捨てられ、アニメらしい見た目になります。</p>
+    <p>手描きのアニメは、1秒24コマの中で同じ絵を2コマずつ使う「2コマ打ち」（1秒12枚相当）がよく使われます。AI動画を60fpsにヌルヌル補間すると、かえって「AIっぽさ」が強まることがあります。逆に<strong>24fpsを基準にして2コマ打ちに間引く</strong>と、ちらつきの多い中間のコマが捨てられ、アニメらしい見た目になります。</p>
   </div>
 
   <h3>編集</h3>
@@ -570,7 +571,7 @@
     <thead><tr><th style="width:32%">項目</th><th>目安（2026年12月時点の公開情報。要確認）</th></tr></thead>
     <tbody>
       <tr><td>Kling Pro プラン</td><td>月26〜33ドル程度で約3,000クレジット。1080p・音声つき10秒なら約25本分</td></tr>
-      <tr><td>複数モデルが使えるサービス</td><td>月9〜35ドル程度から。主力の動画モデルは上位プランからのことが多い</td></tr>
+      <tr><td>複数モデルが使えるサービス</td><td>月9ドル程度から。主力の動画モデルや商用利用は上位プランからのことが多い</td></tr>
       <tr><td>クラウドGPU（ルートB）</td><td>RunPod の RTX 5090 が1時間約1.4ドル、H100 が1時間約2.9〜4.4ドル。Wan 2.2 の720p・5秒をホスト型で生成すると1回約0.3ドル</td></tr>
       <tr><td>自分のPC（ルートB）</td><td>VRAM 12GB以上、快適に使うなら24GB（RTX 4090 クラス）</td></tr>
     </tbody>
@@ -641,43 +642,43 @@
 
   <h3>主な出典</h3>
   <ol class="sources">
-    <li><span>Wan 2.2（公式GitHub）</span> https://github.com/Wan-Video/Wan2.2</li>
-    <li><span>ComfyUI 公式ドキュメント：Wan 2.2</span> https://docs.comfy.org/tutorials/video/wan/wan2_2</li>
-    <li><span>ComfyUI 公式ドキュメント：Wan 2.2 Animate</span> https://docs.comfy.org/tutorials/video/wan/wan2-2-animate</li>
-    <li><span>Kijai / ComfyUI-WanVideoWrapper</span> https://github.com/kijai/ComfyUI-WanVideoWrapper</li>
-    <li><span>Bilibili / Index-AniSora</span> https://github.com/bilibili/Index-anisora</li>
-    <li><span>ComfyUI-Frame-Interpolation</span> https://github.com/Fannovel16/ComfyUI-Frame-Interpolation</li>
-    <li><span>Kling 4.5 Preview（Kling 公式ブログ）</span> https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</li>
-    <li><span>Seedance 2.5（ByteDance Seed 公式ブログ）</span> https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5</li>
-    <li><span>Kling 4.0 のアニメ検証（Animey）</span> https://www.animey.ai/blog/kling-4-anime-test</li>
-    <li><span>Kling の料金（CloudZero）</span> https://www.cloudzero.com/blog/kling-ai-pricing/</li>
-    <li><span>Sora 終了の報道（Axios）</span> https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app</li>
-    <li><span>アニメ動画での Seedance と Kling の比較（note）</span> https://note.com/ai_mitsukaru/n/na58654b1f71b</li>
-    <li><span>Kling で3D化を防ぐ検証（note：ReeX Japan）</span> https://note.com/reex_japan/n/n7acc618c13bf</li>
-    <li><span>AIアニメの工数（note：yachimat）</span> https://note.com/yachimat/n/n5390c9c3900e</li>
-    <li><span>Claude Code で動画制作を進行する方法（Zenn）</span> https://zenn.dev/horatjp/articles/ai-video-with-claude-code</li>
-    <li><span>AIアニメの制作ワークフロー（poke-ani）</span> https://poke-ani.com/ai-anime-production-workflow/</li>
-    <li><span>AI動画のキャラ一貫性（PixAI ブログ）</span> https://blog.pixai.art/en/character-consistency-in-ai-video/</li>
-    <li><span>Seedance の複数参照の使い方（seedancetips）</span> https://seedancetips.com/guides/seedance-2-omni-reference/</li>
-    <li><span>AI動画のちらつき対策（loopsprite）</span> https://loopsprite.com/extract/guide-fix-ai-video-flicker</li>
-    <li><span>Wan 2.2 用アニメ調LoRA（Civitai）</span> https://civitai.com/models/2222779/anime-style-wan-22-i2v</li>
-    <li><span>RunPod 料金</span> https://www.runpod.io/pricing</li>
-    <li><span>文化庁「AIと著作権」</span> https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html</li>
-    <li><span>生成AIポスター販売の書類送検（神奈川新聞）</span> https://www.kanaloco.jp/news/social/case/article-1142687.html</li>
-    <li><span>Sora 2 をめぐる政府の対応（PC Watch）</span> https://pc.watch.impress.co.jp/docs/news/2054385.html</li>
-    <li><span>にじボイスの終了（PC Watch）</span> https://pc.watch.impress.co.jp/docs/news/2065958.html</li>
-    <li><span>日本俳優連合の生成AIガイドライン（報道）</span> https://www.ben54.jp/news/4020</li>
-    <li><span>YouTube の inauthentic content の更新（Tubefilter）</span> https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/</li>
-    <li><span>Animagine XL 4.0（Hugging Face）</span> https://huggingface.co/cagliostrolab/animagine-xl-4.0</li>
-    <li><span>NoobAI XL（Hugging Face）</span> https://huggingface.co/Laxhar/noobai-XL-1.0</li>
+    <li><span>Wan 2.2（公式GitHub）</span> <a href="https://github.com/Wan-Video/Wan2.2">https://github.com/Wan-Video/Wan2.2</a></li>
+    <li><span>ComfyUI 公式ドキュメント：Wan 2.2</span> <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">https://docs.comfy.org/tutorials/video/wan/wan2_2</a></li>
+    <li><span>ComfyUI 公式ドキュメント：Wan 2.2 Animate</span> <a href="https://docs.comfy.org/tutorials/video/wan/wan2-2-animate">https://docs.comfy.org/tutorials/video/wan/wan2-2-animate</a></li>
+    <li><span>Kijai / ComfyUI-WanVideoWrapper</span> <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper">https://github.com/kijai/ComfyUI-WanVideoWrapper</a></li>
+    <li><span>Bilibili / Index-AniSora</span> <a href="https://github.com/bilibili/Index-anisora">https://github.com/bilibili/Index-anisora</a></li>
+    <li><span>ComfyUI-Frame-Interpolation</span> <a href="https://github.com/Fannovel16/ComfyUI-Frame-Interpolation">https://github.com/Fannovel16/ComfyUI-Frame-Interpolation</a></li>
+    <li><span>Kling 4.5 Preview（Kling 公式ブログ）</span> <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</a></li>
+    <li><span>Seedance 2.5（ByteDance Seed 公式ブログ）</span> <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5</a></li>
+    <li><span>Kling 4.0 のアニメ検証（Animey）</span> <a href="https://www.animey.ai/blog/kling-4-anime-test">https://www.animey.ai/blog/kling-4-anime-test</a></li>
+    <li><span>Kling の料金（CloudZero）</span> <a href="https://www.cloudzero.com/blog/kling-ai-pricing/">https://www.cloudzero.com/blog/kling-ai-pricing/</a></li>
+    <li><span>Sora 終了の報道（Axios）</span> <a href="https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app">https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app</a></li>
+    <li><span>アニメ動画での Seedance と Kling の比較（note）</span> <a href="https://note.com/ai_mitsukaru/n/na58654b1f71b">https://note.com/ai_mitsukaru/n/na58654b1f71b</a></li>
+    <li><span>Kling で3D化を防ぐ検証（note：ReeX Japan）</span> <a href="https://note.com/reex_japan/n/n7acc618c13bf">https://note.com/reex_japan/n/n7acc618c13bf</a></li>
+    <li><span>AIアニメの工数（note：yachimat）</span> <a href="https://note.com/yachimat/n/n5390c9c3900e">https://note.com/yachimat/n/n5390c9c3900e</a></li>
+    <li><span>Claude Code で動画制作を進行する方法（Zenn）</span> <a href="https://zenn.dev/horatjp/articles/ai-video-with-claude-code">https://zenn.dev/horatjp/articles/ai-video-with-claude-code</a></li>
+    <li><span>AIアニメの制作ワークフロー（poke-ani）</span> <a href="https://poke-ani.com/ai-anime-production-workflow/">https://poke-ani.com/ai-anime-production-workflow/</a></li>
+    <li><span>AI動画のキャラ一貫性（PixAI ブログ）</span> <a href="https://blog.pixai.art/en/character-consistency-in-ai-video/">https://blog.pixai.art/en/character-consistency-in-ai-video/</a></li>
+    <li><span>Seedance の複数参照の使い方（seedancetips）</span> <a href="https://seedancetips.com/guides/seedance-2-omni-reference/">https://seedancetips.com/guides/seedance-2-omni-reference/</a></li>
+    <li><span>AI動画のちらつき対策（loopsprite）</span> <a href="https://loopsprite.com/extract/guide-fix-ai-video-flicker">https://loopsprite.com/extract/guide-fix-ai-video-flicker</a></li>
+    <li><span>Wan 2.2 用アニメ調LoRA（Civitai）</span> <a href="https://civitai.com/models/2222779/anime-style-wan-22-i2v">https://civitai.com/models/2222779/anime-style-wan-22-i2v</a></li>
+    <li><span>RunPod 料金</span> <a href="https://www.runpod.io/pricing">https://www.runpod.io/pricing</a></li>
+    <li><span>文化庁「AIと著作権」</span> <a href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html">https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html</a></li>
+    <li><span>生成AIポスター販売の書類送検（神奈川新聞）</span> <a href="https://www.kanaloco.jp/news/social/case/article-1142687.html">https://www.kanaloco.jp/news/social/case/article-1142687.html</a></li>
+    <li><span>Sora 2 をめぐる政府の対応（PC Watch）</span> <a href="https://pc.watch.impress.co.jp/docs/news/2054385.html">https://pc.watch.impress.co.jp/docs/news/2054385.html</a></li>
+    <li><span>にじボイスの終了（PC Watch）</span> <a href="https://pc.watch.impress.co.jp/docs/news/2065958.html">https://pc.watch.impress.co.jp/docs/news/2065958.html</a></li>
+    <li><span>日本俳優連合の生成AIガイドライン（報道）</span> <a href="https://www.ben54.jp/news/4020">https://www.ben54.jp/news/4020</a></li>
+    <li><span>YouTube の inauthentic content の更新（Tubefilter）</span> <a href="https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/">https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/</a></li>
+    <li><span>Animagine XL 4.0（Hugging Face）</span> <a href="https://huggingface.co/cagliostrolab/animagine-xl-4.0">https://huggingface.co/cagliostrolab/animagine-xl-4.0</a></li>
+    <li><span>NoobAI XL（Hugging Face）</span> <a href="https://huggingface.co/Laxhar/noobai-XL-1.0">https://huggingface.co/Laxhar/noobai-XL-1.0</a></li>
   </ol>
   <p class="small">出典の多くは2026年12月18日時点で検索結果の要約から確認したもので、一部はページ本文を直接確認できていません。</p>
 
   <div class="back">
     <p><strong>このガイドについて</strong></p>
     <p class="small">利用条件：個人利用、社内利用、学習目的での利用ができます。ファイルの再配布、販売、内容をほぼそのまま使った別商品の販売はできません。これは正式な規約の前の暫定版です。</p>
-    <p class="small">誤りのご指摘は、note の「クリエイターへのお問い合わせ」からお送りください：https://note.com/life_to_ai/message</p>
-    <p class="small">最新版と、ほかの無料配布物：https://www.ai-compass-journal.com/free</p>
+    <p class="small">誤りのご指摘は、note の「クリエイターへのお問い合わせ」からお送りください：<a href="https://note.com/life_to_ai/message">https://note.com/life_to_ai/message</a></p>
+    <p class="small">最新版と、ほかの無料配布物：<a href="https://www.ai-compass-journal.com/free">https://www.ai-compass-journal.com/free</a></p>
   </div>
 </section>
 
