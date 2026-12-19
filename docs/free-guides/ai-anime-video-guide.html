@@ -120,15 +120,27 @@
   .toc li b { color: var(--shu); width: 12mm; flex: none; font-size: 9pt; }
   .toc li span small { display: block; color: var(--ink-soft); font-size: 8.3pt; }
 
-  .sources { font-size: 7.6pt; line-height: 1.55; columns: 1; padding-left: 2.2em; color: var(--ink-soft); }
-  .sources li { margin-bottom: 0.9mm; word-break: break-all; }
+  .sources { font-size: 7.3pt; line-height: 1.45; columns: 1; padding-left: 2.2em; color: var(--ink-soft); }
+  .sources li { margin-bottom: 0.5mm; word-break: break-all; }
   .sources li span { color: var(--ink); }
   .sources a { color: var(--ink-soft); }
   .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; color: var(--shu); border: 0.7pt solid var(--shu); border-radius: 1mm; padding: 0 1.2mm; margin-right: 1mm; line-height: 1.5; vertical-align: 0.1em; }
-  .back { margin-top: 6mm; background: var(--blue-deep); color: #fff; border-radius: 2mm; padding: 5mm 6mm; break-inside: avoid; }
+  .back { margin-top: 6mm; background: var(--blue-deep); color: #fff; border-radius: 2mm; padding: 3.5mm 5mm; break-inside: avoid; }
   .back p { margin: 0 0 1.5mm; }
   .back a { color: #fff; text-decoration: underline; }
   .back .small { color: #c3cfe2; }
+
+  .tag.tk { color: var(--blue); border-color: var(--blue); }
+  .tag.tt { color: #2f6b3a; border-color: #2f6b3a; }
+  .tag.tg { color: var(--ink-soft); border-color: var(--ink-soft); }
+  .principles.four { grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .principles.four div { padding: 3mm; }
+  .principles.four strong { font-size: 9.6pt; }
+  .rules { padding-left: 1.6em; margin: 2mm 0 3mm; }
+  .rules li { margin-bottom: 1.6mm; break-inside: avoid; }
+  table.vocab td, table.vocab th { font-size: 8.1pt; padding-top: 1mm; padding-bottom: 1mm; }
+  table.shotlist td, table.shotlist th { font-size: 7.7pt; padding: 1mm 1.2mm; }
+  td.en { font-size: 7.9pt; }
 </style>
 </head>
 <body>
@@ -136,26 +148,26 @@
 <!-- ======================= 表紙 ======================= -->
 <section class="cover">
   <div class="cover-band">
-    <p class="cover-kicker">タスミオAI 無料ガイド ／ 2026年12月版</p>
-    <h1>AIアニメ動画の作り方<span>実践ガイド：静止画で決めてから、動かす</span></h1>
-    <p class="cover-lead">X・note・YouTube・Hugging Face で共有されている「AIアニメ動画」の作り方を調べ、初めての1本を作るための手順・テンプレート・チェックリストにまとめました。</p>
+    <p class="cover-kicker">タスミオAI 無料ガイド ／ 2026年12月版（12月19日更新）</p>
+    <h1>AIアニメ動画の作り方<span>実践ガイド：秒刻みの台本で、カメラを演出する</span></h1>
+    <p class="cover-lead">Kling 4.5、Seedance、MiniMax H3、Wan など最新の動画AIで、アニメ風の動画をどう作るか。公式ドキュメントと、作り手が note に公開した検証記事を読み込み、手順・カメラワークの書き方・テンプレートにまとめました。</p>
   </div>
   <div class="cover-body">
     <ul class="cover-list">
-      <li>全体の流れ<small>話題の作品に共通する6段階の作り方</small></li>
-      <li>ツールの選び方<small>有料サービスとオープンモデルの比較</small></li>
-      <li>2つの最短ルート<small>GPU不要のルートAと、ComfyUIのルートB</small></li>
-      <li>キャラを揃えるテンプレート<small>キャラ定義文と設定画のプロンプト</small></li>
-      <li>3D化を防ぐプロンプト<small>動画化プロンプトの雛形と書き方の表</small></li>
-      <li>失敗と対処・公開前チェック<small>よくある崩れ方と、権利まわりの確認項目</small></li>
+      <li>ツールの選び方<small>Kling 4.5・Seedance・H3・Vidu など最新モデルの比較</small></li>
+      <li>Kling 4.5 で45秒を作る<small>最初の1枚と、秒刻みの台本プロンプト</small></li>
+      <li>カメラワークの指定<small>5つのルール、モデル別の語彙表、アニメ用語の言い換え</small></li>
+      <li>コピーして使えるテンプレート<small>Kling・H3・Veo・日本語・スタイル固定文など</small></li>
+      <li>制作マニュアル<small>10工程、カット割り表、AIに助監督を頼む依頼文</small></li>
+      <li>失敗と対処・公開前チェック<small>3D化・キャラ崩れの対策と、権利の確認項目</small></li>
     </ul>
     <div class="cover-goal">
       <p class="cover-goal-label">最初のゴール</p>
-      <p class="cover-goal-text">30秒・4カット・オリジナルキャラ1人の短い動画を、1本仕上げる</p>
+      <p class="cover-goal-text">オリジナルキャラ1人で、30〜45秒の短い動画を1本仕上げる</p>
     </div>
   </div>
   <div class="cover-foot">
-    <p><strong>このガイドは2026年12月18日時点の調査にもとづきます。</strong>動画生成AIは、バージョン名・料金・利用規約が数週間単位で変わります。調査の多くは公開記事や投稿の要約から集めたもので、情報源どうしで食い違う点もあります。使う前に、各サービスの公式ページで最新の内容を確認してください。本書は法的助言ではありません。</p>
+    <p><strong>このガイドは2026年12月19日時点の調査にもとづきます。</strong>動画生成AIは、バージョン名・料金・利用規約が週単位で変わります。公式ページで確認できた情報と、作り手の検証、推定を区別して書いていますが、使う前に各サービスの公式ページで最新の内容を確認してください。本書は法的助言ではありません。</p>
     <p>発行：タスミオAI（https://www.ai-compass-journal.com）／ 利用条件は最終ページを参照</p>
   </div>
 </section>
@@ -164,71 +176,75 @@
 <section>
   <p class="chapter-no">はじめに</p>
   <h2>このガイドの使い方</h2>
-  <p class="lead">Kling や Seedance、Hugging Face の Wan などで作られた高品質なアニメ動画は、テキストを1行入れて一発で出てきたものではありません。多くの作り手は、<strong>キャラクターと絵を静止画の段階で決めてから、動画AIには「動き」だけを任せる</strong>、という段階型の作り方をしています。</p>
-  <p>このガイドでは、その作り方を初めての人がたどれる順番に並べ直しました。最初のゴールは、<strong>30秒・4カット前後・オリジナルキャラ1人</strong>の短い動画です。初心者向けの作り方ガイドの多くが、まずこの規模から始めることを勧めています。</p>
-
+  <p class="lead">X や note で「すごい」と話題になるAIアニメ動画は、テキストを1行入れて一発で出てきたものではありません。作り手は、<strong>キャラクターと絵を静止画で決め、カメラの動きと出来事を秒単位で書いた「台本」を動画AIに渡して</strong>います。</p>
+  <p>2026年12月には、Kling 4.5 Preview などが1回で最長45秒を生成できるようになりました。作り方は大きく2つに分かれています。</p>
   <div class="two">
     <div class="box note">
-      <p class="box-title">GPUがない・すぐ作りたい人</p>
-      <p>→ <strong>ルートA（第3章）</strong>。Web の有料サービスで作ります。月数千円から始められ、最新モデルの演技力や音声生成を使えます。</p>
+      <p class="box-title">長い1本を一発で撮る（新しい型）</p>
+      <p>設定シートや絵コンテを詰めた「最初の1枚」と、秒刻みの台本プロンプトで、30〜45秒を1回で生成します。→ <strong>第3章・第4章</strong></p>
     </div>
     <div class="box note">
-      <p class="box-title">12GB以上のGPUがある・何度でも回したい人</p>
-      <p>→ <strong>ルートB（第4章）</strong>。ComfyUI と Wan 2.2 で作ります。生成ごとの課金がなく、モデルのライセンスが明快です。</p>
+      <p class="box-title">短いカットを積み重ねる（これまでの型）</p>
+      <p>キー画像を1カットずつ動かし、編集でつなぎます。キャラを参照画像で固めやすく、ローカルGPUでも作れます。→ <strong>第5章・第6章</strong></p>
     </div>
   </div>
+  <p class="small">本文の <span class="tag tk">公式</span> は公式ページやモデルカードで確認した情報、<span class="tag tt">検証</span> は作り手が実際に生成して結果を公開した情報、<span class="tag tg">推定</span> は本書の推論です。印のないものは、複数の解説記事に共通する一般的な情報です。</p>
 
   <ol class="toc">
-    <li><b>第1章</b><span>全体像：画像で決めて、動画には動きだけを任せる<small>6段階の流れと3つの原則</small></span></li>
-    <li><b>第2章</b><span>ツールの選び方<small>有料サービス・オープンモデルの比較と料金の目安</small></span></li>
-    <li><b>第3章</b><span>ルートA：Webサービスで作る<small>GPU不要。6ステップ</small></span></li>
-    <li><b>第4章</b><span>ルートB：ComfyUI＋Wan 2.2 で作る<small>ローカルまたはクラウドGPU。7ステップ</small></span></li>
-    <li><b>第5章</b><span>キャラクターを揃える<small>キャラ定義文と設定画のテンプレート</small></span></li>
-    <li><b>第6章</b><span>動画化プロンプトの書き方<small>3D化を防ぐ雛形と書き方の表</small></span></li>
-    <li><b>第7章</b><span>よくある失敗と対処<small>顔崩れ・ちらつき・3D化</small></span></li>
-    <li><b>第8章</b><span>音と仕上げ<small>セリフ・音楽・アップスケール・コマ打ち</small></span></li>
-    <li><b>第9章</b><span>時間とお金の目安</span></li>
-    <li><b>第10章</b><span>公開前の権利チェックリスト<small>規約・著作権・声・プラットフォーム</small></span></li>
-    <li><b>付録</b><span>情報が食い違っている点と、主な出典</span></li>
+    <li><b>第1章</b><span>全体像：絵は静止画で、動きは台本で<small>6段階の流れと4つの原則</small></span></li>
+    <li><b>第2章</b><span>ツールの選び方<small>最新モデルの比較、用途別の選び方、オープンモデル</small></span></li>
+    <li><b>第3章</b><span>Kling 4.5 で45秒のアニメを作る<small>確認できた仕様、5つの手順、料金の考え方</small></span></li>
+    <li><b>第4章</b><span>カメラワークの指定<small>5つのルール、語彙表、ショットの区切り方、アニメ用語</small></span></li>
+    <li><b>第5章</b><span>Webサービスで短いカットを積む<small>GPU不要。6ステップ</small></span></li>
+    <li><b>第6章</b><span>ComfyUI で作る（Wan 2.2・MiniMax H3）<small>ローカルまたはクラウドGPU</small></span></li>
+    <li><b>第7章</b><span>キャラクターと画風を揃える<small>キャラ定義文・設定画・崩れ対策の表</small></span></li>
+    <li><b>第8章</b><span>コピーして使えるプロンプトテンプレート<small>10本</small></span></li>
+    <li><b>第9章</b><span>制作マニュアル<small>10工程、カット割り表、AIへの依頼文、検品</small></span></li>
+    <li><b>第10章</b><span>よくある失敗と、音・仕上げ</span></li>
+    <li><b>第11章</b><span>時間とお金の目安</span></li>
+    <li><b>第12章</b><span>公開前の権利チェックリスト</span></li>
+    <li><b>付録</b><span>まだ分からないこと、主な出典</span></li>
   </ol>
 </section>
 
 <!-- ======================= 第1章 ======================= -->
 <section class="chapter">
   <p class="chapter-no">第1章</p>
-  <h2>全体像：画像で決めて、動画には動きだけを任せる</h2>
-  <p class="lead">話題になっているAIアニメ動画の多くは、次の6段階で作られています。動画AIに渡す前の STEP 1〜3 で、作品の見た目はほぼ決まります。</p>
+  <h2>全体像：絵は静止画で、動きは台本で</h2>
+  <p class="lead">話題になっているAIアニメ動画の多くは、次の6段階で作られています。STEP 1〜3 で作品の見た目と流れはほぼ決まり、動画AIにはその通りに「撮影」させます。</p>
 
   <div class="flow">
-    <div><b>STEP 1</b><strong>企画・脚本・絵コンテ</strong><span>一行ストーリーを決め、ChatGPT や Claude でカット表を作る</span></div>
-    <div class="key"><b>STEP 2</b><strong>キャラ設定画</strong><span>三面図＋顔アップ＋表情差分のシートを1枚作る</span></div>
-    <div class="key"><b>STEP 3</b><strong>キー画像（原画）</strong><span>カットごとの開始フレームを画像AIで作り、必要なら手直しする</span></div>
-    <div><b>STEP 4</b><strong>動画化（Image to Video）</strong><span>1カットずつ動かし、何回か生成して良いものを選ぶ</span></div>
-    <div><b>STEP 5</b><strong>音声・音楽・口パク</strong><span>曲、セリフ、効果音を付け、口の動きを合わせる</span></div>
-    <div><b>STEP 6</b><strong>編集・仕上げ</strong><span>つなぎ、字幕、アップスケール、コマ打ち化</span></div>
+    <div><b>STEP 1</b><strong>企画・秒数化</strong><span>1〜2文のストーリーを決め、尺を秒に割り振る。見せ場を3〜5個決める</span></div>
+    <div class="key"><b>STEP 2</b><strong>カット割り表</strong><span>1行1カットで、秒・サイズ・カメラ・出来事を書く（第9章）</span></div>
+    <div class="key"><b>STEP 3</b><strong>設定シート・最初の1枚</strong><span>キャラの設定画や絵コンテを画像AIで作り、最初のフレームにする</span></div>
+    <div><b>STEP 4</b><strong>動画化</strong><span>カット割り表を秒刻みのプロンプトに直し、安い設定で下書きしてから本番</span></div>
+    <div><b>STEP 5</b><strong>音声・音楽</strong><span>動画AIの音声生成か、別に作った声と曲を合わせる</span></div>
+    <div><b>STEP 6</b><strong>編集・検品</strong><span>不要なコマを切り、拍に合わせ、崩れを検品してから公開</span></div>
   </div>
 
-  <h3>作り手が共通して守っている3つの原則</h3>
-  <div class="principles">
-    <div><strong>1. 絵は静止画で決める</strong><span>キャラ設定画とキー画像を先に作り、動画AIに絵柄を決めさせない。生成画像をそのまま使わず、気になる所は手で直す。</span></div>
-    <div><strong>2. 1カット1アクション</strong><span>1回の生成で頼む動きは1〜2つ、カメラの動きは1つ。短いカットを何度か生成して、良いテイクを選ぶ。</span></div>
-    <div><strong>3. 仕上げでアニメらしくする</strong><span>ヌルヌルの補間より、2コマ打ち（1秒12コマ相当）に間引く方がアニメらしく見えることがある。</span></div>
+  <h3>作り手が共通して守っている4つの原則</h3>
+  <div class="principles four">
+    <div><strong>1. 絵は静止画で決める</strong><span>キャラ設定画と最初のフレームを先に作る。動画AIに絵柄を決めさせない。</span></div>
+    <div><strong>2. 演出語ではなく出来事で書く</strong><span>「ダイナミックなカメラ」は効かない。秒ごとに「カメラの動き＋起きること」を書く。</span></div>
+    <div><strong>3. 1区切りにカメラ1つ</strong><span>主なカメラの動きは1区切りに1つ。止まる位置まで書く。</span></div>
+    <div><strong>4. 下書きしてから本番</strong><span>480p などの安い設定で流れを確かめ、良いものだけを高画質にする。</span></div>
   </div>
 
-  <h3>ツールの組み合わせの例</h3>
+  <h3>ツールの組み合わせの例（2026年12月時点）</h3>
   <table>
-    <thead><tr><th style="width:24%">段階</th><th>よく使われているツール（2026年12月時点）</th></tr></thead>
+    <thead><tr><th style="width:24%">段階</th><th>よく使われているツール</th></tr></thead>
     <tbody>
-      <tr><td>企画・脚本・絵コンテ</td><td>ChatGPT、Claude、Gemini。Claude Code に「キャラの決まり」を書いたファイルを読ませ、絵コンテから結合までを進行させる例も出てきている</td></tr>
-      <tr><td>キャラ設定画・キー画像</td><td>Nano Banana（Gemini の画像生成）、Midjourney（niji）、GPT Image。ローカルなら Animagine など SDXL 系のアニメ画像モデル</td></tr>
-      <tr><td>動画化</td><td>Kling、Seedance、Vidu。ローカルなら Wan 2.2</td></tr>
-      <tr><td>音声・音楽・口パク</td><td>Suno（曲）、ElevenLabs（効果音・音声）、動画AIの音声生成、Hedra や HeyGen（口パク合わせ）</td></tr>
-      <tr><td>編集・仕上げ</td><td>CapCut、Premiere Pro、DaVinci Resolve。SeedVR2（動画の高解像度化）、RIFE・GMFSS（補間）</td></tr>
+      <tr><td>企画・カット割り表</td><td>ChatGPT、Claude、Gemini（Google AI Studio で曲を解析して秒数化する例あり）。Claude Code に制作進行を任せる例もある</td></tr>
+      <tr><td>設定シート・絵コンテ画像</td><td>Nano Banana（Gemini の画像生成）、Midjourney（niji）、GPT Image。ローカルなら Animagine など SDXL 系</td></tr>
+      <tr><td>カメラの下見（任意）</td><td>Blender や three.js で簡単な3Dの下見映像（プリビズ）を作り、カメラの通り道を決める</td></tr>
+      <tr><td>動画化</td><td>Kling 4.5／4.0、Seedance 2.5／2.6、HappyWan、Vidu Q3。ローカルなら MiniMax H3、Wan 2.2</td></tr>
+      <tr><td>音声・音楽</td><td>動画AIの音声生成、Suno（曲）、ElevenLabs（効果音・音声）、Hedra や HeyGen（口パク合わせ）</td></tr>
+      <tr><td>編集・仕上げ</td><td>CapCut、Premiere Pro、DaVinci Resolve、Filmora。SeedVR2（高解像度化）、RIFE・GMFSS（補間）</td></tr>
     </tbody>
   </table>
   <div class="box done">
-    <p class="box-title">作例から分かること</p>
-    <p>X で共有されている作例の多くは、「画像AIで絵を作る → Kling の開始フレームと終了フレームに同じ絵を入れてループさせる」「Midjourney で絵柄を決め、GPT Image で整え、背景は手で描き直し、Seedance で動かす」のように、<strong>複数のツールをつないで</strong>作られています。</p>
+    <p class="box-title">作り手の仕事は「何を、どの順で、どこから見せるか」の設計に移った</p>
+    <p>最新モデルは、構図やカメラの動きそのものをかなりうまくこなします。そのぶん、差が出るのはストーリーと演出の設計です。逆に、長い生成では後半で線が溶ける、カットをまたいでデザインが変わる、といった批判もあります。「1回で完璧」とは考えず、検品と作り直しを前提に進めます。</p>
   </div>
 </section>
 
@@ -236,383 +252,580 @@
 <section class="chapter">
   <p class="chapter-no">第2章</p>
   <h2>ツールの選び方</h2>
-  <p class="lead">2026年後半の有料動画AIでは、1回で15〜45秒、音声つき、参照画像を何枚も入れられるモデルが増えました。アニメ用途の評価は「<strong>元絵の画風を保つなら Seedance、演技や連続カットなら Kling</strong>」という見方に、比較記事がおおむねそろっています。</p>
+  <p class="lead">12月の新モデルは仕様表だけでは違いが分かりにくいので、作り手の検証結果と合わせて比べます。料金はどれも変動が大きいため、必ず公式ページで確認してください。</p>
 
-  <h3>有料のWebサービス</h3>
+  <h3>有料のWebサービス（2026年12月19日時点）</h3>
   <table>
-    <thead><tr><th style="width:17%">サービス</th><th style="width:30%">アニメでの評価</th><th>押さえておく点（2026年12月時点の報道ベース）</th></tr></thead>
+    <thead><tr><th style="width:19%">モデル</th><th style="width:38%">確認できた仕様</th><th>アニメでの評価・検証結果</th></tr></thead>
     <tbody>
-      <tr><td>Kling<br><span class="small">快手（Kuaishou）</span></td><td>演技・感情表現・連続カットに強い</td><td>最新は 4.0。4.5 は有料会員向けのプレビュー版で、1回45秒まで。参照画像、開始・終了フレーム、音声生成に対応</td></tr>
-      <tr><td>Seedance<br><span class="small">ByteDance（Dreamina・CapCut）</span></td><td>元絵の画風を保つ力が高いという評価が多い</td><td>2.5 は1回30秒・音声つき・多数の参照と報じられている。2026年2月以降、有名キャラの生成は制限されている</td></tr>
-      <tr><td>Vidu<br><span class="small">生数科技（ShengShu）</span></td><td>低コストできれいなアニメ調</td><td>Q3 は16秒・音声つき、複数キャラの参照に対応。アニメシリーズ制作向けとして発表された</td></tr>
-      <tr><td>Hailuo<br><span class="small">MiniMax</span></td><td>デフォルメされた動きに強い（旧版の評価）</td><td>最新は Hailuo 03（MiniMax H3）。4〜15秒、最大2K</td></tr>
-      <tr><td>Veo・Gemini<br><span class="small">Google</span></td><td>写実寄り。アニメに使うには工夫が要る</td><td>Gemini アプリでは後継モデルへの移行が報じられている</td></tr>
-      <tr><td>Runway</td><td>アニメ生成の評価は低め</td><td>動画編集の機能は強い</td></tr>
-      <tr><td>Sora<br><span class="small">OpenAI</span></td><td>—</td><td>2026年3月にアプリとAPIの終了が発表されたと報じられている。これから始める選択肢にはしない</td></tr>
+      <tr><td>Kling 4.5 Preview<br><span class="small">快手（Kuaishou）</span></td><td><span class="tag tk">公式</span>2026年12月14日に有料会員へ先行公開。1回で最長45秒、プロンプト最大16,000トークン、480p で下書きしてから1080p で本番。日本語を含む多言語のセリフ。正式版の日付は未発表</td><td><span class="tag tt">検証</span>秒単位で書いた45秒・15カットが、ほぼ秒数どおりに出た。参照画像の入力は Preview 版では見当たらない</td></tr>
+      <tr><td>Kling 4.0</td><td><span class="tag tk">公式</span>1回で3〜30秒、マルチショットが標準で有効、キーフレーム最大10枚、参照画像・動画・要素、最大4K</td><td>参照でキャラを固めたい短いカット向き<span class="tag tg">推定</span></td></tr>
+      <tr><td>Seedance 2.5／2.6<br><span class="small">ByteDance（Dreamina）</span></td><td>2.5 は最長30秒のマルチショット、多数の参照。2.6 は12月16日公開、最長30秒・音声つき（いずれも第三者情報）</td><td><span class="tag tt">検証</span>2.5 は3Dの下見映像のカメラをよくなぞった。2.6 は位置や段取りの指示を2.5より正確に拾ったが、消費クレジットは約3倍</td></tr>
+      <tr><td>HappyWan<br><span class="small">Alibaba</span></td><td>12月上旬公開、最長45秒、参照多数（第三者情報）</td><td><span class="tag tt">検証</span>8カット・45秒で、カットの切り替えが書いた秒から0.5秒以内（3回とも）。曲に合わせたい MV 向き</td></tr>
+      <tr><td>Vidu Q3<br><span class="small">生数科技</span></td><td>最長16秒・音声つき。参照からの生成は「Anime」用途を明記（第三者情報）</td><td><span class="tag tt">検証</span>冒頭でカメラ位置と画角を固定すると崩れにくい（アニメ以外での検証）</td></tr>
+      <tr><td>Hailuo 2.3<br><span class="small">MiniMax</span></td><td>アニメ・イラスト表現の強化をうたう旧世代。カメラは <span class="en">[Pan left]</span> などの括弧コマンドで指定</td><td>2026年の note で、括弧コマンドのアニメ検証例は見つからず</td></tr>
+      <tr><td>Gemini Omni／Veo<br><span class="small">Google</span></td><td>Veo 3.1 は複数ショットを秒の区切りで指定できる<span class="tag tk">公式</span>。Flow では Omni 1.2 Flash へ移行（第三者情報）</td><td><span class="tag tt">検証</span>Omni 1.2 は、下見映像のカメラにほとんど従わなかったという報告が2件</td></tr>
+      <tr><td>Sora<br><span class="small">OpenAI</span></td><td>2026年3月にアプリと API の終了が発表されたと報じられている</td><td>これから始める選択肢にはしない</td></tr>
     </tbody>
   </table>
 
-  <div class="box note">
-    <p class="box-title">料金の目安（必ず公式の料金ページで確認してください）</p>
-    <ul>
-      <li><strong>Kling</strong>：1080p・音声つきで1秒12クレジット前後、10秒で約120クレジット。Pro プラン（約3,000クレジット）は月26〜33ドル程度と報じられており、10秒クリップなら月25本前後に相当します。無料枠もあります。</li>
-      <li><strong>Seedance（Dreamina）</strong>：2.0 は720pで1秒17クレジットとされています。2.5 の正式な単価は未公表です。</li>
-      <li>どのサービスも、<strong>1カットを何回か生成し直す前提で</strong>予算を組みます。完成した尺よりかなり多く生成することになります。</li>
-    </ul>
-  </div>
-  <p>Higgsfield、Krea、OpenArt、Freepik のように、<strong>1つのアカウントで複数の動画AIを使えるサービス</strong>も人気です。いろいろ試すのには便利ですが、主力モデルや商用利用は上位プラン限定のことが多いので、使うモデルが決まったら公式サービスに一本化した方が安くなる場合があります。</p>
+  <h3>やりたいことから選ぶ<span class="tag tg">推定</span></h3>
+  <table class="t-plain">
+    <thead><tr><th style="width:36%">やりたいこと</th><th>候補</th></tr></thead>
+    <tbody>
+      <tr><td>45秒前後のバトル・変身などを1本で</td><td>Kling 4.5（設定シートを最初のフレームに）</td></tr>
+      <tr><td>曲のカット点に正確に合わせたい MV</td><td>HappyWan</td></tr>
+      <tr><td>3Dの下見でカメラを厳密に決めたい</td><td>Seedance 2.5</td></tr>
+      <tr><td>参照画像でキャラを固めた短いカット</td><td>Kling 4.0、Vidu Q3、Seedance</td></tr>
+      <tr><td>ローカルで量産したい・セリフつき MV</td><td>MiniMax H3（ライセンスに注意。第6章・第12章）</td></tr>
+      <tr><td>写実寄りの風景・場面紹介のカット</td><td>Veo・Gemini Omni</td></tr>
+    </tbody>
+  </table>
+  
+</section>
 
+<section>
   <h3 style="break-before: page; margin-top: 0;">オープンモデル（Hugging Face・ComfyUI）</h3>
   <table>
-    <thead><tr><th style="width:24%">モデル</th><th style="width:26%">ライセンス</th><th style="width:20%">VRAMの目安</th><th>位置づけ</th></tr></thead>
+    <thead><tr><th style="width:22%">モデル</th><th style="width:28%">ライセンス</th><th style="width:18%">VRAMの目安</th><th>位置づけ</th></tr></thead>
     <tbody>
-      <tr><td>Wan 2.2<br><span class="small">I2V-A14B・TI2V-5B・Animate</span></td><td>Apache 2.0（商用可）</td><td>12〜24GB（量子化・オフロード時）</td><td>ローカルの定番。アニメ用LoRAと組み合わせる</td></tr>
-      <tr><td>Index-AniSora<br><span class="small">Bilibili</span></td><td>Apache 2.0（V2・V3）</td><td>12GB〜（軽量版）</td><td>アニメに特化した調整版。V3.2 は Wan 2.2 ベース</td></tr>
-      <tr><td>LTX-2 系<br><span class="small">Lightricks</span></td><td>条件付き（年間売上1,000万ドル以上の事業者は有償）</td><td>32GB以上とする目安あり</td><td>音声つきで生成できる</td></tr>
-      <tr><td>HunyuanVideo 1.5<br><span class="small">Tencent</span></td><td>独自ライセンス（EU・英国・韓国は対象外）</td><td>14GB〜</td><td>汎用</td></tr>
-      <tr><td>FramePack</td><td>配布元で確認</td><td>6GB〜</td><td>画像から長めの動画を作る用途</td></tr>
+      <tr><td>MiniMax H3<br><span class="small">33B、2026年8月公開</span></td><td><span class="tag tk">公式</span>独自ライセンス。米国・EU・英国・韓国は対象外で、生成物をそれらの地域で使うことも禁止</td><td>オフロードで12〜16GB程度から（第三者情報）</td><td>4〜15秒・音声つき・日本語セリフ対応。ComfyUI が標準対応</td></tr>
+      <tr><td>Wan 2.2<br><span class="small">I2V-A14B・TI2V-5B・Animate</span></td><td>Apache 2.0（商用可）</td><td>12〜24GB（量子化・オフロード時）</td><td>ローカルの定番。アニメ用LoRAが豊富</td></tr>
+      <tr><td>Index-AniSora<br><span class="small">Bilibili</span></td><td>Apache 2.0（V2・V3）</td><td>12GB〜（軽量版）</td><td>アニメに特化した調整版</td></tr>
+      <tr><td>LTX-2 系</td><td>条件付き（年間売上1,000万ドル以上の事業者は有償）</td><td>32GB以上とする目安あり</td><td>音声つきで生成できる</td></tr>
+      <tr><td>HunyuanVideo 1.5</td><td>独自ライセンス（EU・英国・韓国は対象外）</td><td>14GB〜</td><td>汎用</td></tr>
     </tbody>
   </table>
-  <p class="small">Wan は 2.6 以降が API での提供になっており、2026年12月時点で公式に重み（モデル本体）が公開されているのは 2.2 までです。「Wan 3.0 がオープンソースで使える」とする記事もありますが、公式の GitHub では確認できませんでした。</p>
+  <p class="small">Higgsfield、Krea、OpenArt、Freepik など、1つのアカウントで複数のモデルを使えるサービスもあります（Higgsfield は「Kling 4.5 の参照画像つき生成」を独自に提供していると主張）。商用利用は上位プラン限定のことが多いので確認してください。Wan は 2.6 以降が API での提供で、公式に重み（モデル本体）が公開されているのは 2.2 までです。MiniMax H3 は、上位の2K化などの段階が非公開で、公開版の標準は短辺768pxです。</p>
 
   <div class="box done">
     <p class="box-title">迷ったときの決め方</p>
     <ul>
-      <li>GPUがない、まず1本作ってみたい、音声や長いカットも使いたい → <strong>ルートA</strong>（Kling か Seedance のどちらか1つから）</li>
-      <li>VRAM 12GB以上のGPUがある、試行回数を気にしたくない、モデルの権利関係を明快にしたい → <strong>ルートB</strong>（Wan 2.2）</li>
-      <li>両方を組み合わせる人も多くいます。たとえば、キー画像はローカルで作り、動画化だけ有料サービスで行う、などです。</li>
+      <li>GPUがない、まず1本作りたい → <strong>Kling 4.5 で45秒（第3章）</strong>か、<strong>Webサービスで短いカット（第5章）</strong></li>
+      <li>VRAM 12GB以上のGPUがある、何度でも回したい → <strong>ComfyUI（第6章）</strong></li>
+      <li>キー画像はローカルで作り、動画化だけ有料サービスで行うなど、組み合わせる人も多くいます。</li>
     </ul>
   </div>
+</section>
+
+<!-- ======================= 第3章 Kling 4.5 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第3章</p>
+  <h2>Kling 4.5 で45秒のアニメを作る</h2>
+  <p class="lead">12月に話題になった45秒前後のアニメ作品の多くは、Kling 4.5 Preview で作られています。手順を公開した作り手のやり方は、ほぼ同じ形にそろっています。</p>
+
+  <h3>確認できた仕様と、まだ確認できないこと</h3>
+  <table class="t-plain">
+    <thead><tr><th style="width:26%">項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>公開</td><td><span class="tag tk">公式</span>2026年12月14日、有料会員に先行公開。API は一部の企業・開発者向け。正式版の日付は未発表</td></tr>
+      <tr><td>尺・プロンプト</td><td><span class="tag tk">公式</span>最長45秒。プロンプトは最大16,000トークン。最短の尺は公式に記載なし（第三者は3秒からとしている）</td></tr>
+      <tr><td>下書き（Draft Mode）</td><td><span class="tag tk">公式</span>480p で流れ・動き・カメラを試し、1080p で本番。<span class="tag tt">検証</span>480p は848×480、1080p は1888×1072、24fps、音声つき</td></tr>
+      <tr><td>カメラ</td><td><span class="tag tk">公式</span>tracking（追従）、orbit（回り込み）、fly-through（突き抜け）が安定すると説明。カメラの指定はプロンプトで行う</td></tr>
+      <tr><td>入力</td><td>公式の一覧はなし。第三者情報では、テキスト、最初のフレーム、最初と最後のフレーム。参照画像・参照動画・4K は Preview 版では使えない</td></tr>
+      <tr><td>言語</td><td><span class="tag tk">公式</span>日本語を含む既存の8言語に、18言語を追加</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn">
+    <p class="box-title">1秒あたりのドル価格は公式ではありません</p>
+    <p>「480p は1秒0.014ドル」のような数字が出回っていますが、Kling の公式料金ページには 4.0・4.5 の単価は載っていません（12月19日時点）。料金は、使う窓口と割引期間でまったく変わるので、クレジットの消費量で比べます（第11章）。</p>
+  </div>
+
+  <h3>作り手に共通する5つの手順</h3>
+  <ol class="steps">
+    <li>
+      <h4>「最初の1枚」に情報を詰める</h4>
+      <p>Preview 版には参照画像の入力がないので、キャラの見た目は最初のフレームで伝えます。キャラごとに「正面・横の2面図＋顔のアップ1つ」を並べた横長の設定シートや、4×4＝16コマの絵コンテ画像を最初のフレームにします。<span class="tag tt">検証</span>途中から出てくるキャラも、設定シートに載せておくと保たれました。</p>
+    </li>
+    <li>
+      <h4>「シートは最初だけ」と書く</h4>
+      <p>プロンプトの冒頭に、設定シートは参照として使い、最初の1秒以降は映さないことを書きます。例：<span class="en">The first frame is a character reference sheet. Use it only as a reference: never show the panels ... after the first second.</span></p>
+    </li>
+    <li>
+      <h4>秒刻みの台本を書く</h4>
+      <p>画風は冒頭で1回だけ書きます。そのあとは「秒の範囲＋カメラの動き＋起きる出来事＋終わり方」を1行ずつ並べます。カットを切り替えるなら <span class="en">Hard cut to ...</span>、切らずに撮るなら <span class="en">One continuous shot, no cuts.</span> と書きます。<span class="tag tt">検証</span>数千字の台本で、15〜16カットがほぼ秒数どおり・順番どおりに出た報告が複数あります。</p>
+    </li>
+    <li>
+      <h4>480p で下書きし、良いものだけ1080p に上げる</h4>
+      <p>まず480p（または5秒の短縮版）で流れとカメラを確かめます。崩れた区間があれば、その秒の行だけを書き足して作り直し、全体は書き直しません。</p>
+    </li>
+    <li>
+      <h4>編集で冒頭のシートを切る</h4>
+      <p>最初の約1〜1.5秒には設定シートが映り込むので、編集で切ります。音楽や字幕もここで整えます。</p>
+    </li>
+  </ol>
+
   <div class="two">
-    <div class="box done">
-      <p class="box-title">ルートBの良いところ</p>
+    <div class="box note">
+      <p class="box-title">うまくいった書き方<span class="tag tt">検証</span></p>
       <ul>
-        <li>Wan 2.2 は Apache 2.0 で、出力の扱いが明快</li>
-        <li>何回生成しても課金されない（電気代・GPU代のみ）</li>
-        <li>LoRA でキャラや絵柄を細かく固定できる</li>
+        <li>画風の行に <span class="en">hand-drawn 2D Japanese TV anime, thin crisp ink outlines, flat muted colors, simple two-tone cel shading, no 3D CGI look</span></li>
+        <li>左右の位置を固定する一文（<span class="en">KAI always screen-left ... never cross the axis</span>）</li>
+        <li>サイズは形容詞でなく比で書く（<span class="en">about 1.1 times her height</span>）</li>
+        <li>映っていない部分は明記する（腰から上の画像だと裸足で走ったが、靴を書き足すと直った）</li>
       </ul>
     </div>
     <div class="box warn">
-      <p class="box-title">ルートBの注意点</p>
+      <p class="box-title">報告されている弱点</p>
       <ul>
-        <li>最新の有料モデルに比べ、音声・長尺・演技力で劣る</li>
-        <li>環境構築とノードの調整に手間がかかる</li>
-        <li>LoRA やマージモデルのライセンスは、元のモデルまでさかのぼって確認する</li>
+        <li>日本語のセリフは英語より崩れやすい</li>
+        <li>手前を横切る大きな物が、画面を覆う「黒い壁」になる</li>
+        <li>地面すれすれから見上げる角度で、足が3本になる</li>
+        <li>「No music」と書いても音楽が入った例がある</li>
+        <li>オリジナルキャラでも「著作権の制限」で生成が止まり、クレジットが返還された例がある</li>
       </ul>
     </div>
   </div>
+  <p class="small">具体的なプロンプトの雛形は第8章（テンプレートA〜C）にあります。</p>
 </section>
 
-<!-- ======================= 第3章 ======================= -->
+<!-- ======================= 第4章 カメラ ======================= -->
 <section class="chapter">
-  <p class="chapter-no">第3章</p>
-  <h2>ルートA：Webサービスで作る</h2>
-  <p class="lead">GPU不要で、ブラウザだけで作るルートです。ここでは30秒・4カットの短い動画を例にします。</p>
+  <p class="chapter-no">第4章</p>
+  <h2>カメラワークの指定</h2>
+  <p class="lead">カメラの動きは、どのモデルでも<strong>「種類＋動く量＋速さ＋止まる位置」</strong>で書くと伝わりやすくなります。各社の公式ガイドと作り手の検証から、共通するルールを5つにまとめました。</p>
 
+  <h3>どのモデルにも通じる5つのルール</h3>
+  <ol class="rules">
+    <li><strong>1区切りに主なカメラの動きは1つ。</strong><span class="tag tk">公式</span>Kling は「寄る・左へパン・上へティルト・回転・ズーム・追従」を重ねると不安定になると説明しています。2〜3秒の短い区切りにすれば、場面全体では多くの動きを入れられます。</li>
+    <li><strong>演出語ではなく出来事で書く。</strong><span class="tag tt">検証</span>「ダイナミックなカメラワーク、緩急」は効かず、「足元から回り込み、斜め上へ上がりながら、頭上からの俯瞰で止まる」のように順番に書くと効きました。</li>
+    <li><strong>止まる位置を書く。</strong><span class="tag tt">検証</span>「開いたノートが画面の中央に来たところで止まる」と足すと、カメラの行き過ぎが止まりました。</li>
+    <li><strong>動かさないものを書く。</strong>例：「左下の人物の位置と大きさは変えない」「背景と他の客はそのまま」。</li>
+    <li><strong>否定形の扱いをモデルで変える。</strong>Kling 4.5 では短い <span class="en">no music, no dialogue.</span> が効いた例があります。MiniMax H3 では否定の文をナレーションのように読み上げた例があるので、肯定形で書きます。</li>
+  </ol>
+
+  <h3>カメラの語彙表</h3>
+  <table class="vocab">
+    <thead><tr><th style="width:15%">動き</th><th style="width:27%">英語の書き方</th><th style="width:20%">Kling 4.x／4.5</th><th style="width:20%">MiniMax H3</th><th>Veo 3.1</th></tr></thead>
+    <tbody>
+      <tr><td>固定</td><td class="en">static camera</td><td>公式</td><td>公式（Static Shot）</td><td>—</td></tr>
+      <tr><td>寄り</td><td class="en">push in / camera moves in</td><td>公式</td><td>公式</td><td>公式（dolly）</td></tr>
+      <tr><td>引き</td><td class="en">pull back / pull out</td><td>公式</td><td>公式</td><td>—</td></tr>
+      <tr><td>パン</td><td class="en">pan left / pan right</td><td>公式</td><td>公式</td><td>公式</td></tr>
+      <tr><td>ティルト</td><td class="en">tilt up / tilt down</td><td>公式</td><td>公式</td><td>—</td></tr>
+      <tr><td>横移動</td><td class="en">truck left / truck right</td><td>4.0 公式の一覧になし</td><td>公式</td><td>—</td></tr>
+      <tr><td>上下移動</td><td class="en">pedestal up / crane up</td><td>検証（crane up）</td><td>公式（Pedestal）</td><td>公式（crane）</td></tr>
+      <tr><td>追従</td><td class="en">tracking shot / tracking alongside</td><td>公式</td><td>公式</td><td>公式</td></tr>
+      <tr><td>回り込み</td><td class="en">orbit / arc / spins 360 degrees around</td><td>公式（4.5で安定）</td><td>公式（Arc Shot）</td><td>公式（arc）</td></tr>
+      <tr><td>突き抜け</td><td class="en">fly-through / low fly-by</td><td>公式（4.5）</td><td>—</td><td>—</td></tr>
+      <tr><td>急なズーム</td><td class="en">crash zoom</td><td>検証</td><td>公式（Zoom）</td><td>—</td></tr>
+      <tr><td>揺れ</td><td class="en">camera jolting sharply / shake</td><td>検証</td><td>公式（Shake）</td><td>—</td></tr>
+      <tr><td>主観</td><td class="en">POV</td><td>未検証</td><td>公式</td><td>公式</td></tr>
+    </tbody>
+  </table>
+  <p class="small">「公式」は公式ガイドに記載のある語、「検証」は作り手が使って映像に反映された語です。サイズと角度は wide shot／close-up、low angle／high angle などの一般的な語で、動きとは別に書きます。</p>
+</section>
+
+<section>
+  <h3 style="break-before: page; margin-top: 0;">ショットの区切り方はモデルごとに違う</h3>
+  <table>
+    <thead><tr><th style="width:18%">モデル</th><th style="width:50%">書き方の例</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>Kling 4.5</td><td class="en">0.0-2.5s ... / 2.5-4.5s Hard cut to ...<br>（日本語なら【0～5秒】…）</td><td>公式の書式はない。秒の表記で15カットが通った<span class="tag tt">検証</span></td></tr>
+      <tr><td>Kling 4.0</td><td class="en">Shot 1 (5s): ... The camera slowly pans to the right.</td><td>マルチショットが標準で有効。1本で撮るなら明記する</td></tr>
+      <tr><td>Kling 3.0</td><td class="en">[Shot 1: Wide shot] ... [Shot 2: Medium shot] ...</td><td><span class="tag tk">公式</span>最大6ショット、3〜15秒</td></tr>
+      <tr><td>MiniMax H3</td><td class="en">[Shot 1] ...<br>[Shot 2] At 00:06.000, the camera cuts to ...</td><td><span class="tag tk">公式</span>最初のショットに時刻は付けない。ミリ秒表記の方が遅れにくい<span class="tag tt">検証</span></td></tr>
+      <tr><td>Veo 3.1</td><td class="en">[00:00-00:02] Medium shot ... [00:02-00:04] Reverse shot ...</td><td><span class="tag tk">公式</span>音は SFX:、感情は Emotion: で書ける</td></tr>
+      <tr><td>Seedance 2.x</td><td class="en">Shot 1 - [size], [camera move] ... cut to ...<br>@Video1: reference for camera movement</td><td>秒の指定が効くかは情報が分かれている。下見映像の参照は効いた<span class="tag tt">検証</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <p class="box-title">MiniMax H3 では <span class="en">[Pan left]</span> のような括弧を使わない<span class="tag tk">公式</span></p>
+    <p>H3 の公式ガイドは、カメラを「種類＋振れ幅＋速さ」の自然な英文で書くよう求めています。例：<span class="en">The camera pushes in with small amplitude at slow speed toward the folded letter in her hands.</span> 括弧は <span class="en">[Shot N]</span> だけ。括弧コマンドは旧 Hailuo（02／2.3）向けです。</p>
+  </div>
+
+  <h3>アニメの撮影用語は「画面で起きること」に言い換える</h3>
+  <p>付けPAN・密着マルチなどの撮影用語をそのまま試した記事は、調べた範囲（note の無料記事 約35本）では見つかりませんでした。効いたのは、英語の作画用語と、技法を「画面で起きる出来事」として書く方法です。</p>
+  <table>
+    <thead><tr><th style="width:17%">用語</th><th style="width:45%">プロンプトでの書き方</th><th>確度</th></tr></thead>
+    <tbody>
+      <tr><td>2コマ・3コマ打ち</td><td class="en">Animated on twos and threes, bursts on ones.</td><td>画風の行で使用。単独の効果は未評価<span class="tag tt">検証</span></td></tr>
+      <tr><td>インパクトフレーム</td><td>「足が地面に着いた瞬間、白黒が反転した1コマ」</td><td>映像に出た<span class="tag tt">検証</span></td></tr>
+      <tr><td>スミア</td><td>「体が白い光の帯に引き伸ばされる」</td><td>映像に出た<span class="tag tt">検証</span></td></tr>
+      <tr><td>止め絵</td><td>「背景ごと描いた絵に、線画だけが乗る止め絵」</td><td>映像に出た<span class="tag tt">検証</span></td></tr>
+      <tr><td>付けPAN</td><td class="en">tracking shot following the character from the side</td><td><span class="tag tg">推定</span></td></tr>
+            <tr><td>密着マルチ</td><td class="en">lateral truck with layered parallax background, flat 2D layers</td><td><span class="tag tg">推定</span></td></tr>
+      <tr><td>透過光</td><td class="en">glowing light effect, light rays, soft bloom</td><td><span class="tag tg">推定</span></td></tr>
+    </tbody>
+  </table>
+  <div class="box note">
+    <p class="box-title">回り込み（orbit）は使うモデルを選ぶ</p>
+    <p>短尺の旧世代モデルでは「回り込みが最も3D化しやすい」という報告が多くあります。一方、Kling 4.5 は公式に回り込みの安定性をうたい、「360度回り込む」がタイムラインどおりに出た作例もあります。<strong>回り込むなら Kling 4.5 で、2Dの最初のフレームと組み合わせる。それ以外のモデルでは、ゆっくりした寄りやパンに置き換える</strong>のが安全です。<span class="tag tg">推定</span></p>
+  </div>
+</section>
+
+<!-- ======================= 第5章 ルートA ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第5章</p>
+  <h2>Webサービスで短いカットを積む</h2>
+  <p class="lead">GPU不要で、ブラウザだけで作る方法です。参照画像でキャラを固めやすく、1カットずつ作り直せるので、初めての1本にも向いています。ここでは30秒・4カットの例で説明します。</p>
   <ol class="steps">
     <li>
-      <h4>一行ストーリーと4カットのカット表を作る</h4>
-      <p>「誰が・何をして・どう変わるか」を1行で決め、ChatGPT や Claude にカット表を作ってもらいます。列は「カット番号・ショットの大きさ（寄り・引き）・カメラ・キャラの動き・画像プロンプト・セリフ」の6つにします。</p>
-      <p class="out">4行のカット表</p>
+      <h4>一行ストーリーと4カットのカット割り表を作る</h4>
+      <p>「誰が・何をして・どう変わるか」を1行で決め、ChatGPT や Claude にカット割り表を作ってもらいます（依頼文は第9章）。</p>
     </li>
     <li>
       <h4>キャラクターの設定画を1枚作る</h4>
-      <p>画像AI（Nano Banana、Midjourney など）で、白背景の三面図・顔アップ・表情差分をまとめた設定画を作ります。同時に、髪・目・服・目印になる小物を書いた「キャラ定義文」をテキストで保存します。テンプレートは第5章にあります。</p>
-      <p class="out">設定画1枚と、キャラ定義文のテキスト</p>
+      <p>画像AIで、白背景の三面図・顔アップ・表情差分をまとめた設定画を作ります。同時に「キャラ定義文」をテキストで保存します（第7章）。</p>
     </li>
     <li>
       <h4>各カットの開始フレームを作る</h4>
-      <p>設定画を参照画像にして、カットごとの最初の1枚を作ります。陰影は控えめにしたフラットなセル画にすると、動画にしたときに3DCG風になりにくくなります。顔は、はっきり見える大きさにします。</p>
-      <p class="out">4枚のキー画像（必要ならカットの終わりの画像も）</p>
+      <p>設定画を参照に、カットごとの最初の1枚を作ります。陰影は控えめのフラットなセル画にし、顔ははっきり見える大きさにします。</p>
     </li>
     <li>
       <h4>動画にする</h4>
-      <p>Kling（演技・連続カット重視）か Seedance（画風を保つこと重視）に、キー画像とプロンプトを入れます。プロンプトの冒頭に「2D anime style, flat cel shading, no 3D」と書き、カメラの動きは1つ、キャラの動きは1〜2つまでにします。雛形は第6章にあります。1カットにつき何回か生成して、いちばん良いものを選びます。</p>
-      <p class="out">4本の短い動画クリップ</p>
+      <p>Kling 4.0、Seedance、Vidu などに、キー画像とプロンプトを入れます。冒頭に画風を書き、カメラの動きは1つ、キャラの動きは1〜2つ、止まる位置まで書きます。1カットにつき何回か生成して選びます。</p>
     </li>
     <li>
       <h4>音を付ける</h4>
-      <p>曲は Suno などで作ります。セリフは、動画AIの音声生成を使うか、音声合成で作った声を口パク合わせのツール（Hedra、HeyGen など）で合わせます。<strong>実在の声優や人物に似せた声は使いません。</strong></p>
-      <p class="out">曲・セリフ・効果音の音声ファイル</p>
+      <p>曲は Suno などで作ります。セリフは動画AIの音声生成か、音声合成で作った声を口パク合わせのツールで合わせます。<strong>実在の声優や人物に似せた声は使いません。</strong></p>
     </li>
     <li>
       <h4>編集して書き出す</h4>
-      <p>CapCut、Premiere Pro、DaVinci Resolve などでつなぎ、字幕を入れます。必要なら高解像度化します（第8章）。収益化や仕事で使うなら、<strong>有料プランで生成したテイクだけ</strong>を使います。</p>
-      <p class="out">30秒の完成動画</p>
+      <p>カット割り表の順に並べ、字幕を入れます。収益化や仕事で使うなら、<strong>有料プランで生成したテイクだけ</strong>を使います。</p>
     </li>
   </ol>
-
   <div class="box warn">
-    <p class="box-title">ルートAでつまずきやすい点</p>
+    <p class="box-title">つまずきやすい点</p>
     <ul>
-      <li>無料プランの出力には透かしが入ったり、商用で使えなかったりすることがあります。透かしを消しても利用条件は変わりません。</li>
-      <li>良いテイクは、すぐにダウンロードして保存します。下書きが想定より早く消えたという報告があります。</li>
-      <li>既存のアニメ作品のキャラクターは、多くのサービスで生成が制限されています。制限をかいくぐる工夫はしないでください（第10章）。</li>
+      <li>無料プランの出力には透かしが入ったり、商用で使えなかったりします。透かしを消しても利用条件は変わりません。</li>
+      <li>良いテイクはすぐにダウンロードして保存します。下書きが想定より早く消えた報告があります。</li>
+      <li>既存のアニメ作品のキャラクターは、多くのサービスで生成が制限されています。制限をかいくぐる工夫はしないでください。</li>
     </ul>
   </div>
 </section>
 
-<!-- ======================= 第4章 ======================= -->
+<!-- ======================= 第6章 ComfyUI ======================= -->
 <section class="chapter">
-  <p class="chapter-no">第4章</p>
-  <h2>ルートB：ComfyUI＋Wan 2.2 で作る</h2>
-  <p class="lead">ComfyUI は、画像や動画の生成手順をノード（部品）をつないで組み立てる無料のツールです。ここでは、アニメ用途で定番になっている Wan 2.2 の image to video を使います。</p>
+  <p class="chapter-no">第6章</p>
+  <h2>ComfyUI で作る（Wan 2.2・MiniMax H3）</h2>
+  <p class="lead">ComfyUI は、画像や動画の生成手順をノード（部品）をつないで組み立てる無料のツールです。生成ごとの課金がなく、何度でも試せます。</p>
 
+  <h3>Wan 2.2 で1カットずつ作る</h3>
   <ol class="steps">
-    <li>
-      <h4>環境を用意する</h4>
-      <p>VRAM 12GB以上（快適なのは24GB）のGPUを積んだPCに ComfyUI を入れます。手元にGPUがなければ、RunPod などのクラウドGPUや Comfy Cloud を使います。まず Hugging Face の Spaces にある Wan 2.2 のデモで、数秒の動画を試して挙動をつかむのも手です（無料枠では長い動画は途中で止まることがあります）。</p>
-    </li>
-    <li>
-      <h4>キー画像を作る</h4>
-      <p>第3章と同じく、設定画と開始フレームを作ります。ローカルの画像モデルを使う場合は、ライセンスを確認します（第10章。モデルによっては商用利用が禁止されています）。</p>
-    </li>
-    <li>
-      <h4>公式テンプレートを読み込む</h4>
-      <p>ComfyUI のテンプレート一覧で「Wan2.2 14B I2V」を開きます。VRAM が足りなければ、軽量化したモデル（GGUF の Q4〜Q6、または fp8）に差し替えます。</p>
-    </li>
-    <li>
-      <h4>高速化する</h4>
-      <p>lightx2v 系の「4ステップ蒸留LoRA」を使うと、生成が大幅に速くなります。日本の作例では、これを Low Noise 側のモデルに当て、CFG を 1.0 にして回しています。Kijai 氏の ComfyUI-WanVideoWrapper を使う場合は、Block Swap（モデルの一部をメインメモリに逃がす機能）で VRAM 使用量を調整します。</p>
-    </li>
-    <li>
-      <h4>アニメ調を固定する</h4>
-      <p>Civitai などで配布されているアニメ調のLoRAを組み合わせます。Wan 2.2 の 14B モデルは High Noise と Low Noise の2本構成なので、LoRAも2本セットで読み込むのが基本です。キャラの見た目を固定したい場合は、キャラ専用のLoRAを学習させます。</p>
-    </li>
-    <li>
-      <h4>動きを制御する</h4>
-      <table class="t-plain">
-        <thead><tr><th style="width:30%">やりたいこと</th><th>使う機能</th></tr></thead>
-        <tbody>
-          <tr><td>1枚の絵を動かす</td><td>I2V（image to video）</td></tr>
-          <tr><td>カットとカットをつなぐ</td><td>FLF2V（開始フレームと終了フレームを指定）</td></tr>
-          <tr><td>ダンスや演技の動きを借りる</td><td>Wan 2.2 Animate（参考動画からポーズを読み取り、キャラを動かす。アニメ調の参考動画を選ぶと崩れにくい）</td></tr>
-          <tr><td>ポーズ・奥行き・輪郭で制御する</td><td>VACE</td></tr>
-        </tbody>
-      </table>
-    </li>
-    <li>
-      <h4>仕上げる</h4>
-      <p>SeedVR2 で高解像度化し、RIFE や GMFSS Fortuna（アニメ向けの補間モデル）で補間するか、逆に2コマ打ちに間引きます（第8章）。最後に編集ソフトで音を付けます。</p>
-    </li>
+    <li><h4>環境を用意する</h4><p>VRAM 12GB以上（快適なのは24GB）のGPUに ComfyUI を入れます。GPUがなければ RunPod などのクラウドGPUや Comfy Cloud を使います。</p></li>
+    <li><h4>公式テンプレートを読み込む</h4><p>テンプレート一覧で「Wan2.2 14B I2V」を開きます。VRAM が足りなければ、軽量化したモデル（GGUF の Q4〜Q6、または fp8）に差し替えます。</p></li>
+    <li><h4>高速化する</h4><p>lightx2v 系の「4ステップ蒸留LoRA」を使うと大幅に速くなります。日本の作例では、Low Noise 側のモデルに当てて CFG を 1.0 にしています。</p></li>
+    <li><h4>アニメ調を固定する</h4><p>アニメ調のLoRAを組み合わせます。Wan 2.2 の14Bは High Noise と Low Noise の2本構成なので、LoRAも2本セットで読み込みます。</p></li>
+    <li><h4>動きを制御する</h4><p>カット間をつなぐなら FLF2V（開始・終了フレーム指定）、ダンスや演技を借りるなら Wan 2.2 Animate、ポーズや奥行きで制御するなら VACE を使います。</p></li>
   </ol>
 
+  <h3>MiniMax H3 でセリフつきのショットを作る</h3>
+  <p><span class="tag tk">公式</span>H3 は Hugging Face で公開されている33Bのモデルで、4〜15秒・24fps・音声つきの動画を作れます。日本語を含む11言語のセリフに対応し、参照として画像9・動画3・音声3（合計12ファイル）まで渡せます。ComfyUI は標準で対応しています（v0.30.0 以降、第三者情報）。<span class="tag tt">検証</span>VRAM 16GB のローカルGPUで、4分20秒の MV（92カット・106本）を一晩で作った例があります。</p>
+  <ul>
+    <li>ショットは <span class="en">[Shot 1]</span> から書き、2つ目以降は <span class="en">At 00:06.000, the camera cuts to ...</span> のように時刻をミリ秒で書きます。</li>
+    <li>カメラは「種類＋振れ幅＋速さ」の自然な英文で書きます（第4章）。</li>
+    <li><span class="tag tt">検証</span>指示は英語で書き、セリフだけをセリフ欄に日本語で置くと、指示文の読み上げが消えました。環境音は <span class="en">overall_soundscape:</span> に並べ、BGMが不要なら <span class="en">non_diegetic_music: N/A</span> と書きます。</li>
+    <li><span class="tag tt">検証</span>参照画像は三面図のシートのままだと別人化しやすく、「1枚に1人、大きく写った顔の単体画」に切り出すと保たれました。</li>
+  </ul>
+  <div class="box warn">
+    <p class="box-title">H3 のライセンスは公開前に原文を確認する</p>
+    <p>H3 のライセンスは、米国・EU・英国・韓国を対象外とし、生成物をそれらの地域で使ったり表示したりすることも禁じています。日本は対象外の地域に含まれていませんが、<strong>世界中から見られる YouTube や X に載せることがどう扱われるかは、はっきりしません</strong>。機械生成であることを明示せずに公開することも禁じられています。公開・収益化が前提なら、ホスト版の API や他社サービスの方が論点は少なくなります（第12章）。</p>
+  </div>
 </section>
 
-<!-- ======================= 第5章 ======================= -->
+<!-- ======================= 第7章 キャラ ======================= -->
 <section class="chapter">
-  <p class="chapter-no">第5章</p>
-  <h2>キャラクターを揃える</h2>
-  <p class="lead">カットごとに顔や服が変わってしまうのが、AIアニメでいちばん多い悩みです。作り手の間で共有されている対策は、<strong>①設定画を全カットの参照にする、②同じキャラ定義文を毎回まるごと入れる、③開始フレームで顔をはっきり見せる</strong>、の3つの組み合わせです。</p>
+  <p class="chapter-no">第7章</p>
+  <h2>キャラクターと画風を揃える</h2>
+  <p class="lead">カットごとに顔や服が変わるのが、AIアニメでいちばん多い悩みです。基本は<strong>①設定画を参照（または最初の1枚）にする、②同じキャラ定義文を毎回まるごと入れる、③画風は冒頭で1回だけ書く</strong>、の3つです。最初は<strong>キャラ1人・衣装1着</strong>に絞ると、揃える対象が減ります。</p>
 
   <div class="tpl">
     <div class="tpl-head">テンプレート1　キャラ定義文<span>毎回、全文をそのまま貼る</span></div>
 <pre>【キャラ定義：（名前）】
-年齢・体格：（例：20代前半、細身）
-髪：（色／長さ／形　例：肩までの黒髪ボブ、前髪は眉の上でそろえる）
+年齢・体格：（例：20代前半、細身）／身長の比：（例：相棒の1.1倍）
+髪：（色／長さ／形　例：肩までの銀髪ボブ）
 目：（色／形　例：大きめのつり目、濃い青）
-服装：（上／下／靴を色つきで　例：白いパーカー、紺のワイドパンツ、茶色のブーツ）
-目印：（必ず映る特徴を1〜2個　例：左耳の赤いヘアピン）
+服装：（上／下／靴を色つきで　例：黒いコート、白いシャツ、黒い厚底ブーツ）
+目印：（必ず映る特徴を1〜2個　例：赤いマフラー）
 絵柄：2Dアニメ、フラットなセル画、はっきりした主線</pre>
   </div>
-  <p>特徴は3〜5個に絞り、各カットの出来上がりを確認するときのチェック項目にもします。細かく書きすぎると、かえって顔が崩れやすいという指摘があります。似なくなったら、まず「設定画を参照に入れ忘れていないか」「定義文を毎回同じ全文で入れているか」を確かめます。</p>
 
   <div class="tpl">
     <div class="tpl-head">テンプレート2　設定画（キャラシート）を作るプロンプト<span>画像生成AI向け</span></div>
-<pre>次のキャラクターの設定画を1枚の画像で作ってください。
-・全身の三面図（正面・横・後ろ）。直立して、表情は無表情
-・顔のクローズアップ（正面）と、表情差分（笑顔・怒り・驚き）
-・背景は白、影は最小限、フラットなセル画
-・このあとの制作すべての参照に使うため、高解像度で、線をはっきりと
-・横長（3:2）
+<pre>次のキャラクターの設定画を1枚の横長画像で作ってください。
+・左に全身の正面と横の2面図（直立、無表情）、右に顔のクローズアップを1つ
+・背景は白、影は最小限、フラットなセル画、線をはっきりと
+・文字やロゴは入れない
 キャラクター：（テンプレート1のキャラ定義文を貼る）</pre>
   </div>
-  <p class="small">背景や強い影を入れるほど、参照としての精度が下がるといわれています。</p>
+  <p class="small">作り手の検証では、顔を何度も描いたシートより「2面図＋顔のアップ1つ」の方が、顔のぶれが少なくなりました。動画AIの「最初のフレーム」に使う場合も同じ形が使えます。</p>
 
-  <h3>参照画像を選ぶコツ</h3>
-  <ul>
-    <li>両目が見えていて、照明が均一で、顔が手や前髪で隠れていない画像を選ぶ。</li>
-    <li>複数の参照を入れられるサービスでは、正面・斜め（3/4）・横顔・全身を入れるとズレが減る。</li>
-    <li>参照画像から絵柄だけを借りたいときは、場面や小物まで写されないように、次の一文を足す。<br><span class="en">Use the reference image only for the drawing style. Do NOT reproduce its scene, objects, furniture or layout.</span></li>
-  </ul>
-
-  <h3>動画にするときのコツ</h3>
-  <ul>
-    <li>開始フレームでは、目が見えるくらいの大きさで顔を映す。</li>
-    <li>カメラを開始フレームより寄せない。首振りなどの動きは小さめにする。</li>
-    <li>開始・終了フレームを指定するモードでは、プロンプトより開始画像の構図が優先される。構図は画像で決める。</li>
-  </ul>
-
-</section>
-
-<!-- ======================= 第6章 ======================= -->
-<section class="chapter">
-  <p class="chapter-no">第6章</p>
-  <h2>動画化プロンプトの書き方</h2>
-  <p class="lead">AIアニメで最も多い失敗は、セル画だった絵が途中から3DCG風に変わってしまう「3D化（3D drift）」です。平面的なアニメ絵に立体的なカメラワークを指示すると、絵柄が崩れやすくなります。</p>
-
-  <div class="tpl">
-    <div class="tpl-head">テンプレート3　動画化プロンプトの雛形<span>英語で書く。［ ］の中を差し替える</span></div>
-<pre class="en-block">2D anime style, flat cel shading, hand-drawn animation, clean line art.
-[Shot] medium shot of [character name], [ONE action: she turns her head and smiles softly].
-[Camera] static camera.
-[Pace] slow, smooth motion.
-[Keep] same character design as the reference image, consistent face and outfit.
-[Avoid] no 3D rendering, no CGI look, no realistic lighting, no cuts, no zoom.</pre>
-  </div>
-  <p class="small">日本語訳：2Dアニメ調、フラットなセル画、手描きアニメ、きれいな主線。［ショット］〇〇のミディアムショット、［動きは1つ：振り向いて静かに笑う］。［カメラ］固定。［速さ］ゆっくり、なめらかに。［維持］参照画像と同じキャラデザイン、顔と服を一定に。［避ける］3Dレンダリング、CG感、リアルな照明、カット切り替え、ズームはなし。</p>
-
+  <h3>崩れたときの対策表</h3>
   <table>
-    <thead><tr><th style="width:20%">目的</th><th style="width:45%">書き方の例</th><th>補足</th></tr></thead>
+    <thead><tr><th style="width:24%">症状</th><th>対策</th></tr></thead>
     <tbody>
-      <tr><td>2Dを固定する</td><td><span class="en">2D anime style, flat cel shading, hand-drawn animation</span></td><td>全カットで同じ一文を先頭に置く</td></tr>
-      <tr><td>3D化を止める</td><td><span class="en">no 3D rendering, no 3D CGI look, no game-style rendering</span></td><td>してほしくないことを明記する</td></tr>
-      <tr><td>カメラ</td><td><span class="en">static camera</span> ／ <span class="en">slow parallax</span> ／ <span class="en">side-tracking</span></td><td>1カットに1つ。回り込み（orbit）、速いドリー、360度回転は避ける。1回で30秒以上撮れるモデルの長いワンテイクでは、時間ごとにショットを指定する作例もある</td></tr>
-      <tr><td>視点の固定</td><td><span class="en">no cuts, no zoom, natural head movement</span></td><td>カメラにさせないことを書く</td></tr>
-      <tr><td>作画らしさ</td><td><span class="en">smear frames, timing variation, expressive in-betweens</span> ／ <span class="en">hand-drawn key animation on 2s</span></td><td>アニメの技法名で頼む</td></tr>
-      <tr><td>崩れを防ぐ</td><td><span class="en">slow, smooth</span> など速さを指定</td><td>1プロンプト1アクション。動きの強さの設定があれば1段下げる</td></tr>
+      <tr><td>3DCG風になる</td><td>画風の行に <span class="en">hand-drawn 2D anime ... flat cel shading, no 3D CGI look</span>。<span class="en">cinematic</span> や <span class="en">realistic</span> を外す。最初のフレームを2Dの絵にする</td></tr>
+      <tr><td>画風が途中でぶれる</td><td>画風は冒頭で1回だけ書き、場面ごとに書き換えない</td></tr>
+      <tr><td>途中で出るキャラが別物</td><td>そのキャラも最初のフレームの設定シートに載せておく<span class="tag tt">検証</span></td></tr>
+      <tr><td>シートの顔同士が少し違う</td><td>全身図の顔をぼかし、<span class="en">Ignore the intentional blur over the full-body face and always render her face matching the portrait.</span> と書く<span class="tag tt">検証</span></td></tr>
+      <tr><td>カットをまたぐとサイズが変わる</td><td>大きい・小さいではなく、身長の比を書く<span class="tag tt">検証</span></td></tr>
+      <tr><td>左右が入れ替わる</td><td>「Aは常に画面左で右向き、Bは常に画面右。カメラは同じ側から撮り、軸を越えない」と書く</td></tr>
+      <tr><td>映っていない部分が想像で描かれる</td><td>靴や下半身など、最初のフレームにない部分を文章で明記する<span class="tag tt">検証</span></td></tr>
+      <tr><td>小物のデザインが変わる</td><td>先に作った動画から数コマ切り出して小物の設定シートにし、参照に使う<span class="tag tt">検証</span></td></tr>
+      <tr><td>メカの形が崩れる</td><td>形は数と位置（例：砲塔3基、前に2基・後ろに1基）、色は部位ごとに書く<span class="tag tt">検証</span></td></tr>
     </tbody>
   </table>
-
-  <h3>キー画像の段階で気をつけること</h3>
-  <ul>
-    <li><strong>強い陰影を付けない。</strong>リアルな陰影のあるアニメ絵は、動画AIが立体として解釈し、3D化しやすくなるという検証があります。</li>
-    <li><strong>3DCGっぽい質感の言葉を避ける。</strong>光の反射、つや、結晶のきらめきなどは3D化を招きやすいとされます。</li>
-    <li><strong>動きの指示はアニメ的に省略する。</strong>「呼吸に合わせて肩が上下する」のような細かすぎる指示より、大きな動きを1つ書く方がアニメらしくなります。</li>
-  </ul>
-
-  <div class="box note">
-    <p class="box-title">日本語と英語の使い分け</p>
-    <p>日本の作り手も、動画AIに渡す絵柄やカメラの指定は英語で書き、日本語は脚本・カット表・キャラ定義を作る段階で使う人が多いようです（日英を同じ条件で比べた検証は見つかっていません）。カット表を日本語で作り、「各カットの動画プロンプトを、上の雛形の形式で英語にして」と LLM に頼むと手早く進められます。</p>
-  </div>
 </section>
 
-<!-- ======================= 第7章 ======================= -->
-<section class="chapter">
-  <p class="chapter-no">第7章</p>
-  <h2>よくある失敗と対処</h2>
-  <table>
-    <thead><tr><th style="width:24%">症状</th><th style="width:30%">よくある原因</th><th>対処</th></tr></thead>
-    <tbody>
-      <tr><td>途中で3DCG風になる</td><td>立体的なカメラワーク、キー画像の強い陰影、質感の言葉</td><td>プロンプトの冒頭で2Dを指定し、3D化を禁止する。カメラ移動を減らす。キー画像の陰影を減らして作り直す</td></tr>
-      <tr><td>顔が別人になる</td><td>顔が小さい開始フレーム、大きな動き、長いカット、参照の入れ忘れ</td><td>顔がはっきり見える開始フレームにする。寄りすぎない。動きを小さくし、カットを短くする。キャラ定義文を全文で入れる</td></tr>
-      <tr><td>カットの境目で顔が変わる</td><td>カットごとに別々に生成している</td><td>長く生成できるモデルでは、まとめて1回で生成した方が揃うという報告もある。終了フレームを次のカットの開始フレームにする</td></tr>
-      <tr><td>口の動きが合わない</td><td>後から付けた声と映像のずれ</td><td>動画AIの音声生成を使うか、口パク合わせのツールを使う。口元が見える構図にする</td></tr>
-      <tr><td>線がちらつく</td><td>1コマずつ画像用のアップスケーラーをかけた</td><td>動画用の高解像度化ツールを使い、最後にブレ補正をかける。2コマ打ちに間引くのも効果的</td></tr>
-      <tr><td>補間でぐにゃっとする</td><td>差の大きいコマの間を補間した</td><td>補間を弱めるか、やめる。アニメ向けの補間モデル（GMFSS Fortuna など）を使う</td></tr>
-      <tr><td>良いテイクが消えた</td><td>下書きの保存期限</td><td>良いものはその場でダウンロードする</td></tr>
-    </tbody>
-  </table>
-
-  <div class="box done">
-    <p class="box-title">「選ぶ」のも作業のうち</p>
-    <p>同じ設定でも、生成するたびに結果は変わります。上手な作り手ほど、1カットを何回か生成して、いちばん良いものを選んでいます。「1回で決まらないのが普通」と考えて、時間と予算を見ておきましょう。</p>
-  </div>
-  <div class="box note">
-    <p class="box-title">顔や服の崩れを減らす、いちばん安上がりな対策</p>
-    <p>登場人物や衣装が増えるほど、揃える対象が増えます。ある作り手は「3人×4シーズン＝12衣装」の案を、一貫性が崩れるリスクが大きいとして見送りました。最初は<strong>キャラ1人・衣装1着</strong>で作るのがおすすめです。ローカル（ルートB）では、参照画像の代わりにキャラ専用のLoRAで見た目を固定する方法もあります。</p>
-  </div>
-</section>
-
-<!-- ======================= 第8章 ======================= -->
+<!-- ======================= 第8章 テンプレート ======================= -->
 <section class="chapter">
   <p class="chapter-no">第8章</p>
-  <h2>音と仕上げ</h2>
+  <h2>コピーして使えるプロンプトテンプレート</h2>
+  <p class="lead">作り手が note で公開した書き方をもとに、本書が組み立てた雛形です。［ ］の中を差し替えて使います。使う前に、480p などの安い設定で試してください。</p>
 
-  <h3>セリフ</h3>
-  <ul>
-    <li><strong>動画AIの音声生成を使う</strong>：Kling（3.0以降）などは、日本語を含むセリフを映像と一緒に生成できます。</li>
-    <li><strong>声を別に作って口を合わせる</strong>：音声合成で作った声を、Hedra や HeyGen などの口パク合わせツールで映像に合わせます。</li>
-    <li>日本語のキャラ声で定番だった「にじボイス」は、2026年2月にサービスを終了しました。</li>
-    <li><strong>実在の声優・俳優に似せた声は使わないでください。</strong>2026年10月には、日本俳優連合が声の生成AIに関するガイドラインを公表し、本人の書面での同意を求めています。</li>
-  </ul>
-
-  <h3>音楽・効果音</h3>
-  <ul>
-    <li>曲は Suno などで作ります。MVでは、Suno の「Get Stems」でボーカルだけを取り出し、口パク合わせに使う作り方が共有されています。</li>
-    <li>効果音は ElevenLabs などで作れます。</li>
-  </ul>
-
-  <h3>高解像度化と補間</h3>
-  <ul>
-    <li><strong>高解像度化</strong>は、動画用のモデル（SeedVR2 など）を使います。1コマずつ画像用のツールをかけると、シャープさがばらついてちらつきが増えることがあります。</li>
-    <li><strong>補間</strong>（コマを増やして動きをなめらかにする処理）には RIFE や、アニメ向けの GMFSS Fortuna があります。</li>
-    <li>高解像度化と補間のどちらを先にするかは、ガイドによって逆で、決まった答えはありません。両方試して見比べてください。</li>
-  </ul>
-
-  <div class="box note">
-    <p class="box-title">アニメらしさは「コマを減らす」ことで出る場合がある</p>
-    <p>手描きのアニメは、1秒24コマの中で同じ絵を2コマずつ使う「2コマ打ち」（1秒12枚相当）がよく使われます。AI動画を60fpsにヌルヌル補間すると、かえって「AIっぽさ」が強まることがあります。逆に<strong>24fpsを基準にして2コマ打ちに間引く</strong>と、ちらつきの多い中間のコマが捨てられ、アニメらしい見た目になります。</p>
+  <div class="tpl">
+    <div class="tpl-head">テンプレートA　Kling 4.5：45秒のバトル（設定シート＋ハードカット）<span>最初のフレーム＝設定シート</span></div>
+<pre class="en-block">The first frame is a character reference sheet. Use it only as a reference: never show the panels or any text after the first second. Follow the timeline strictly.
+STYLE: hand-drawn 2D Japanese TV anime, thin crisp ink outlines, flat muted colors, simple two-tone cel shading, no 3D CGI look. Animated on twos and threes, bursts on ones. 16:9. No subtitles, no logos.
+CHARACTERS: [A] = [left panel: features]. [B] = [right panel: features]. [B] is about [1.1] times [A]'s height. Same faces as the first frame.
+GEOGRAPHY: [A] always screen-left, facing right; [B] always screen-right, facing left. The camera stays on one side and never crosses the axis.
+AUDIO: [only these lines / no music; only wind, impacts and footsteps].
+0.0-1.5s Continuing from the opening frame, push into the left panel and dissolve into [place]. Wide shot, static camera.
+1.5-5.0s Hard cut to a low-angle medium shot of [A]. The camera slowly pushes in and stops on an extreme close-up of his eyes.
+5.0-9.0s Hard cut to a wide shot. [B] dashes left; the camera tracks alongside her at full speed.
+9.0-12.0s Hard cut to a side close-up of [impact]. Camera jolting sharply. One black-and-white inverted frame at the moment of impact.
+[... 1行に「秒＋カメラ1つ＋出来事＋終わり方」で続ける ...]
+42.0-45.0s Hard cut to a high-angle wide shot. The camera cranes up slowly and holds on [final image].</pre>
   </div>
 
-  <h3>編集</h3>
-  <p>CapCut、Premiere Pro、DaVinci Resolve でカットをつなぎ、字幕や効果音を入れます。カット表（第3章）の順番どおりに並べ、セリフと口の動きが合っているか、最後に通しで確認します。</p>
+  <div class="tpl">
+    <div class="tpl-head">テンプレートB　Kling 4.5：16コマの絵コンテを順に再生<span>最初のフレーム＝4×4の絵コンテ</span></div>
+<pre class="en-block">This image is a 4x4 storyboard. Do NOT show the grid after the first second: push into panel 1 and play the whole story as ONE continuous full-screen anime film, panels strictly in numerical order, about 2.8 seconds per panel.
+Every scene change is a smooth, motivated transition: the camera keeps moving and each scene flows out of the previous one.
+Panel 1: [event], camera tilts down to [object].
+Panel 2: [event], camera tracking alongside.
+[... Panel 16 ...]</pre>
+  </div>
+  <p class="small"><span class="tag tt">検証</span>この書き方で、16コマが番号順に約2.8秒ずつ進み、場面転換もつながりました。ただし段取りのずれ（追う側と追われる側の入れ替わり）は起きています。</p>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートC　Kling 4.5：日本語の場面段落型<span>日本語で書きたいとき</span></div>
+<pre>（全体）2Dの手描きTVアニメ。細い線、セル塗り2段階。最初のフレームの設定シートは最初の1秒だけ使い、以後は映さない。
+【0～5秒】画面が切り替わり、[場所]。カメラは[キャラ]の足元から回り込み、斜め上へ上がりながら、頭上からの俯瞰で止まる。その間に[出来事]。
+【5～9秒】アップから急降下で引きになり、[出来事]。踏み出した足が地面に着いた瞬間、白黒が反転した1コマ。
+……（1区切りに、カメラの動き1つと出来事、止まる位置）
+【40～45秒】カメラがゆっくり引いて、[最後の絵]で止まる。
+（最後）カメラは場面ごとに距離と向きを変える。動きは溜めてから一気に放つ。顔と手足は最後まで崩れない。</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートD　MiniMax H3：3ショット・セリフつき<span>ComfyUI／API</span></div>
+<pre class="en-block">[Shot 1] Medium shot of [character] sitting by a rainy café window, holding a folded letter. The camera pushes in with small amplitude at slow speed toward the folded letter in her hands. The background and the other customers stay where they are.
+[Shot 2] At 00:06.000, the camera cuts to a close-up of her face. She looks up and smiles slightly. The camera stays static.
+[Shot 3] At 00:10.000, the camera cuts to a side wide shot of the café. The camera trucks right with small amplitude at slow speed and stops when the door is centered.
+overall_soundscape: soft rain on the glass, cups clinking, quiet café murmur
+non_diegetic_music: N/A
+(S1) [セリフ。言語タグと書式は公式ガイドで確認]</pre>
+  </div>
+  <p class="small">全体を肯定形で書きます。セリフの書式（話者IDと言語タグ）は、H3 の公式プロンプトガイドの原文で確認してください。</p>
 </section>
 
-<!-- ======================= 第9章 ======================= -->
+<section>
+  <div class="tpl" style="margin-top:0">
+    <div class="tpl-head">テンプレートE　Veo 3.1／Gemini：8秒4ショット<span>Google 公式の書式</span></div>
+<pre class="en-block">[00:00-00:02] Wide establishing shot, static camera. Hand-drawn 2D anime, clean line art, flat cel shading. A small mountain station at dawn.
+[00:02-00:04] Medium shot, slow push in. A girl with a red scarf steps off the train and turns toward screen-right. SFX: train doors hiss.
+[00:04-00:06] Reverse shot, close-up of a boy on the platform, facing screen-left. Emotion: relief.
+[00:06-00:08] Wide, high-angle crane shot, revealing the two of them alone on the platform.</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートF　Seedance 2.5：3Dの下見映像のカメラをなぞる<span>@Video1＝下見映像、@Image1＝設定画</span></div>
+<pre class="en-block">@Video1: Reference strictly for camera movement, shot framing, hard cut points (0-5s, 5-10s, 10-15s) and spatial layout. Fully replace all simple 3D proxy shapes with [characters / background].
+@Image1: character sheet. Always render her face matching the portrait.
+In Shot 2, do not imitate the stiff posture of the 3D proxy; use natural human movement.</pre>
+  </div>
+  <p class="small"><span class="tag tt">検証</span>下見映像は「カメラ・配置・カット点・動線」だけに使い、人物の細かい動きはプロンプト側に任せると自然になりました。</p>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートG　固定カメラの1カット（日本語）<span>Vidu など、崩れにくい書き方</span></div>
+<pre>固定カメラの斜め前ミディアムクローズアップ。パンやズームはしない。[主役1人]が[場所]で、最初に[動作1]、次に[動作2]、最後に[動作3]。[質感]と[照明]。途中で別カットへ切り替えず、背景の[物]と照明を固定する。</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートH　旧 Hailuo（02／2.3）の括弧コマンド<span>H3 では使わない</span></div>
+<pre class="en-block">A girl in a red scarf walks through a snowy shrine gate [Truck left], then stops and looks up at the falling snow [Tilt up,Pedestal up], and finally closes her eyes [Static shot].</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートI　絵コンテ画像を画像AIに作らせる<span>Kling 4.5 の最初のフレーム用</span></div>
+<pre>添付した2人のキャラクターが、[場所]で戦うバトルシーンの絵コンテを作って。斜めに区切った3コマで、横長の1枚に。1コマ目：[...] 2コマ目：[...] 3コマ目：[...] キャラクターの見た目は添付画像のまま。文字やセリフは入れない。</pre>
+  </div>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレートJ　全カット共通のスタイル固定文<span>カットを分けて生成するとき、全プロンプトの末尾に</span></div>
+<pre class="en-block">Consistent [world] aesthetic, [color tone] color grading throughout, [weather] atmosphere maintained, hand-drawn 2D anime with flat cel shading. NO [things to avoid]. Maintain identical lighting mood across all shots.</pre>
+  </div>
+</section>
+
+<!-- ======================= 第9章 マニュアル ======================= -->
 <section class="chapter">
   <p class="chapter-no">第9章</p>
-  <h2>時間とお金の目安</h2>
-  <p class="lead">制作時間の見積もりは、作り手や作品の求める水準によって大きく変わります。公開されている見積もりを並べると、次のとおりです。</p>
+  <h2>制作マニュアル：企画から公開まで10工程</h2>
+  <p class="lead">note で手順を公開している作り手のやり方を、10の工程に整理しました（工程の分け方は本書の整理です）。</p>
   <table>
-    <thead><tr><th style="width:32%">作品の規模</th><th style="width:30%">時間の目安</th><th>出典の種類</th></tr></thead>
+    <thead><tr><th style="width:17%">工程</th><th style="width:43%">やること</th><th>コツ</th></tr></thead>
     <tbody>
-      <tr><td>1分（約20カット）</td><td>約15時間<br><span class="small">1カット30分×20カット＋編集</span></td><td>AIアニメの工数を公開している作り手の見積もり</td></tr>
-      <tr><td>1分（作り込んだ作品）</td><td>平均40時間</td><td>同上</td></tr>
-      <tr><td>1分（静止画中心、一発採用）</td><td>約1.5時間</td><td>作り手の体験記</td></tr>
-      <tr><td>30秒のトレーラー</td><td>4〜6時間<br><span class="small">うち動画生成が約90分</span></td><td>海外の制作ガイド</td></tr>
-      <tr><td>3分の短編</td><td>集中作業で20〜30時間<br><span class="small">生成費 約75〜160ドル</span></td><td>サービス提供企業の見積もり</td></tr>
+      <tr><td>1. 企画</td><td>1〜2文のストーリー、尺、縦横比、公開先を決める</td><td>30秒なら見せ場は6つまで、1つに主な動き1つ</td></tr>
+      <tr><td>2. 見せ場の予約</td><td>見せ場3〜5個と、最後まで取っておく決めの動作を決める</td><td>決めの動作を途中で使いすぎると終盤が弱くなる</td></tr>
+      <tr><td>3. 秒数化</td><td>脚本や曲を秒に割り振る</td><td>曲を Gemini（Google AI Studio）に入れて「00:00-00:13 前奏」の形で出させ、手で直す</td></tr>
+      <tr><td>4. カット割り表</td><td>下の表に1行1カットで書く</td><td>45秒なら8〜18カット。MV は2〜3秒に1カットが目安</td></tr>
+      <tr><td>5. 画風とキャラ</td><td>スタイル固定文、設定シート、小物やメカの設定文を作る</td><td>第7章のテンプレート</td></tr>
+      <tr><td>6. 絵コンテ・最初の1枚</td><td>3〜16コマの絵コンテか、開始・終了フレームを作る。カメラを厳密に決めたいなら3Dの下見映像も</td><td>下見で決めるのは見た目ではなく「どこから撮るか、何が画面のどこにあるか」</td></tr>
+      <tr><td>7. モデル選び</td><td>カットごとにモデルを割り当てる</td><td>第2章の「やりたいことから選ぶ」</td></tr>
+      <tr><td>8. 下書き</td><td>480p か短い版で、流れとカメラを確かめる</td><td>まず5秒版で試し、納得してから長くする方法もある</td></tr>
+      <tr><td>9. 部分修正・本番</td><td>失敗した区間の行だけ書き足して作り直し、良いものを高画質に</td><td>全体は書き直さない</td></tr>
+      <tr><td>10. 編集・検品・公開</td><td>不要なコマを切り、拍に合わせ、音と字幕を入れる。検品してから公開</td><td>拍への合わせ込みは編集ソフトで人が行うのが確実</td></tr>
     </tbody>
   </table>
-  <p>静止画を中心に、出てきたものをそのまま使えば1〜2時間で作れます。キャラの一貫性、口パク、手直しまで詰めると、1分あたり15〜40時間かかります。時間の大半は<strong>生成し直しと、良いテイクを選ぶ作業</strong>に使われます。生成回数や採用率を実際に測ったデータは見つかっていません。</p>
+  <div class="box done">
+    <p class="box-title">「編集上のカット数」と「生成する本数」は別物</p>
+    <p><span class="tag tt">検証</span>約4分のMVで100カットを設計し38本を生成した例では、1本に複数の動きを詰めたため、見た目の切り替えは約60回にしか見えませんでした。予算は「1カットあたり3本」を下限に見ておくと安全です<span class="tag tg">推定</span>。</p>
+  </div>
 
-  <h3>お金の目安</h3>
-  <table class="t-plain">
-    <thead><tr><th style="width:32%">項目</th><th>目安（2026年12月時点の公開情報。要確認）</th></tr></thead>
+  <h3 style="break-before: page; margin-top: 0;">カット割り表テンプレート（45秒の記入例）</h3>
+  <table class="shotlist">
+    <thead><tr><th>No.</th><th>秒</th><th>サイズ・角度</th><th>カメラ（種類・量・速さ・止まる位置）</th><th>画面の左右</th><th>出来事（1つ）</th><th>音</th><th>つなぎ</th></tr></thead>
     <tbody>
-      <tr><td>Kling Pro プラン</td><td>月26〜33ドル程度で約3,000クレジット。1080p・音声つき10秒なら約25本分</td></tr>
-      <tr><td>複数モデルが使えるサービス</td><td>月9ドル程度から。主力の動画モデルや商用利用は上位プランからのことが多い</td></tr>
-      <tr><td>クラウドGPU（ルートB）</td><td>RunPod の RTX 5090 が1時間約1.4ドル、H100 が1時間約2.9〜4.4ドル。Wan 2.2 の720p・5秒をホスト型で生成すると1回約0.3ドル</td></tr>
-      <tr><td>自分のPC（ルートB）</td><td>VRAM 12GB以上、快適に使うなら24GB（RTX 4090 クラス）</td></tr>
+      <tr><td>01</td><td>0.0–1.5</td><td>引き・目線</td><td>設定シートへ寄る → 固定</td><td>—</td><td>2人が立っている</td><td>風</td><td>溶け込み</td></tr>
+      <tr><td>02</td><td>1.5–5.0</td><td>中→目のアップ・あおり</td><td>ゆっくり寄り、目で止まる</td><td>A：左・右向き</td><td>目を開く</td><td>—</td><td>カット</td></tr>
+      <tr><td>03</td><td>5.0–9.0</td><td>引き・水平</td><td>横に並んで全速で追従</td><td>B：右・左へ走る</td><td>走り出す</td><td>足音</td><td>カット</td></tr>
+      <tr><td>04</td><td>9.0–12.0</td><td>アップ・横</td><td>強く揺れる</td><td>左右を固定</td><td>刃が交わる＋白黒反転1コマ</td><td>衝撃音</td><td>カット</td></tr>
+      <tr><td>05</td><td>12.0–17.0</td><td>中・水平</td><td>360度回り込み → Aの肩越しで止まる</td><td>同じ側から</td><td>火花がスローで落ちる</td><td>無音</td><td>カット</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+      <tr><td>10</td><td>42.0–45.0</td><td>引き・俯瞰</td><td>ゆっくり上昇 → 止める</td><td>2人のシルエット</td><td>夕日に立つ</td><td>風</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="small">実際の管理用には、右側に「生成単位・モデル・入力画像・採用テイク・状態」の列を足すと便利です。MV では、サビは3〜4秒、前奏・間奏は6〜7秒、Aメロ・Bメロは4〜5秒が目安という作り手のルールがあります。カットの使い分けは「顔アップ＝感情、全身＝世界観、背景＝余韻」。</p>
+  <div class="tpl">
+    <div class="tpl-head">テンプレートK　ChatGPT・Claude・Gemini に助監督を頼む依頼文<span>1段階ずつ承認しながら進める</span></div>
+<pre>あなたはアニメの演出助手です。次の順で1段階ずつ出力し、各段階で私の承認を待ってください。
+(1) 企画「[1〜2文]」を45秒に秒数化し、見せ場3つと、最後に取っておく決めの動作を提案する。
+(2) 次の列のカット割り表を8〜12カットで作る：No.｜秒｜サイズ・角度｜カメラ（種類・量・速さ・止まる位置を1つ）｜画面の左右・視線｜出来事1つ｜音｜つなぎ。キャラの左右は全カットで固定し、軸を越えない。
+(3) 画風の固定文（英語、冒頭に1回だけ書くもの）と、キャラの固定記述（毎カット同じ語）を作る。
+(4) [使うモデル]用に、各行を「0.0-2.5s Hard cut to ...」の形の英文1行に直す。「dynamic」「epic」などの演出語は使わず、カメラの動きと出来事を起きる順に書く。否定形は最小限にする。
+(5) 生成後の検品チェックリストを作る。</pre>
+  </div>
+  <p class="small"><span class="tag tt">検証</span>人物のいない情景カットに、人物カット用の決まり文句（「歓声」「ほかの人はいない」など）を使い回すと、知らない人物が出てきた例があります。情景カットは「動くのは光と煙と空気だけ、人物や人影はなし」のように、別の言い回しにします。</p>
+
+  <h3>検品チェックリスト</h3>
+  <ul class="check">
+    <li>設計したカット点で、画面が切り替わって見えるか</li>
+    <li>同じ動きの繰り返しや、決めの動作の使いすぎがないか</li>
+    <li>後半で線が溶けたり、デザインが変わったりしていないか</li>
+    <li>セリフの遅れ（約3秒遅れた例あり）や、指示していない音楽・声が入っていないか</li>
+    <li>左右の入れ替わり、サイズの崩れ、手足の本数の異常がないか</li>
+    <li>人物のいないカットに人物が出ていないか、設定シートや文字が映り込んでいないか</li>
+    <li>全員がカメラ目線の「記念写真」になっていないか（仲間の方を見るよう直す）</li>
+  </ul>
+</section>
+
+<!-- ======================= 第10章 失敗と仕上げ ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第10章</p>
+  <h2>よくある失敗と、音・仕上げ</h2>
+  <table>
+    <thead><tr><th style="width:22%">症状</th><th style="width:30%">よくある原因</th><th>対処</th></tr></thead>
+    <tbody>
+      <tr><td>途中で3DCG風になる</td><td>立体的なカメラの動き、キー画像の強い陰影、光沢などの質感の言葉</td><td>画風を冒頭で指定。カメラの動きを減らす。キー画像の陰影を減らす</td></tr>
+      <tr><td>顔が別人になる</td><td>顔が小さい開始フレーム、大きな動き、参照の入れ忘れ</td><td>顔がはっきり見える開始フレームにする。キャラ定義文を全文で入れる</td></tr>
+      <tr><td>カメラが行き過ぎる</td><td>止まる位置を書いていない</td><td>「〇〇が画面中央に来たところで止まる」と書く</td></tr>
+      <tr><td>足が3本になる</td><td>地面すれすれから見上げる極端な角度</td><td>斜め上や横からの角度に変える</td></tr>
+      <tr><td>画面が黒い壁で覆われる</td><td>手前を横切る大きな物</td><td>手前の物は小さく短く書く</td></tr>
+      <tr><td>謎の声が入る</td><td>否定の文の読み上げ（H3）</td><td>全体を肯定形で書き、BGMは「なし」を欄で指定する</td></tr>
+      <tr><td>線がちらつく</td><td>1コマずつ画像用のアップスケーラーをかけた</td><td>動画用の高解像度化ツールを使う。2コマ打ちに間引く</td></tr>
+      <tr><td>良いテイクが消えた</td><td>下書きの保存期限</td><td>その場でダウンロードする</td></tr>
+    </tbody>
+  </table>
+
+  <h3>セリフと音楽</h3>
+  <ul>
+    <li>Kling 4.5 や MiniMax H3 は、日本語のセリフを映像と一緒に生成できます。Kling 4.5 では、日本語のセリフは英語より崩れやすいという報告があります。</li>
+    <li>声を別に作る場合は、音声合成で作った声を Hedra や HeyGen などの口パク合わせツールで合わせます。日本語のキャラ声で定番だった「にじボイス」は2026年2月に終了しました。</li>
+    <li><strong>実在の声優・俳優に似せた声は使わないでください。</strong>日本俳優連合は2026年10月、声の生成AIに関するガイドラインを公表し、本人の書面での同意を求めています。</li>
+    <li>曲は Suno などで作れます。MV では、ボーカルだけを取り出して口パク合わせに使う作り方が共有されています。</li>
+  </ul>
+
+  <h3>高解像度化・補間・コマ打ち</h3>
+  <div class="box note">
+    <p class="box-title">アニメらしさは「コマを減らす」ことで出る場合がある</p>
+    <p>手描きのアニメでは、同じ絵を2コマずつ使う「2コマ打ち」（1秒12枚相当）がよく使われます。AI動画を60fps にヌルヌル補間すると、かえって「AIっぽさ」が強まることがあります。<strong>24fps を基準に2コマ打ちに間引く</strong>と、ちらつきの多い中間のコマが捨てられ、アニメらしく見えます。高解像度化には動画用のモデル（SeedVR2 など）を使い、補間するなら RIFE やアニメ向けの GMFSS Fortuna を使います。</p>
+  </div>
+</section>
+
+<!-- ======================= 第11章 時間とお金 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第11章</p>
+  <h2>時間とお金の目安</h2>
+  <h3>Kling 4.5 のクレジット消費（作り手の実測）</h3>
+  <table class="t-plain">
+    <thead><tr><th style="width:38%">窓口・条件</th><th>45秒あたりの消費</th></tr></thead>
+    <tbody>
+      <tr><td>Kling 本体、12月16日、最大50%オフの期間中</td><td>480p＝90クレジット、1080p＝450クレジット</td></tr>
+      <tr><td>Kling Web 版 1080p</td><td>675クレジット</td></tr>
+      <tr><td>Higgsfield、12月17日、割引中</td><td>480p＝1秒1クレジット、1080p＝1秒2.5クレジット</td></tr>
+    </tbody>
+  </table>
+  <p>割引期間（作り手の引用では12月21日まで）が終わった後の消費量は、公式に書かれていません。Kling の Standard プラン（月660クレジット）では、Web 版の1080p・45秒（675クレジット）を1本も作れない計算です<span class="tag tg">推定</span>。「480p で数回試し、1〜2本を1080p に上げる」前提なら、Pro 以上のプランか外部の窓口を検討します。生成時間は、480p・45秒で3分半〜約55分、1080p で約15分という実測があります。</p>
+
+  <h3>その他の料金の目安（要確認）</h3>
+  <table class="t-plain">
+    <thead><tr><th style="width:38%">項目</th><th>目安</th></tr></thead>
+    <tbody>
+      <tr><td>Kling のプラン（第三者情報）</td><td>Standard 月約9ドルで660クレジット、Pro 月約33ドルで3,000クレジット（初月割引あり）</td></tr>
+      <tr><td>Seedance 2.6／2.5（Dreamina）</td><td><span class="tag tt">検証</span>720p・8秒で 2.6 は384クレジット、2.5 は114クレジット（割引中）</td></tr>
+      <tr><td>MiniMax H3（ホスト版 API）</td><td>768p で1秒約0.09ドル、2K で約0.13ドル（第三者情報）</td></tr>
+      <tr><td>ローカル（H3・Wan 2.2）</td><td>生成ごとの課金なし。VRAM 12〜16GB以上、快適には24GB。RunPod の RTX 5090 は1時間約1.4ドル</td></tr>
+    </tbody>
+  </table>
+
+  <h3>制作時間</h3>
+  <table>
+    <thead><tr><th style="width:34%">作品</th><th style="width:28%">時間の目安</th><th>出典の種類</th></tr></thead>
+    <tbody>
+      <tr><td>1分（約20カット）</td><td>約15時間</td><td>工数を公開している作り手の見積もり</td></tr>
+      <tr><td>1分（作り込んだ作品）</td><td>平均40時間</td><td>同上</td></tr>
+      <tr><td>Kling 4.5 で45秒1本</td><td>台本づくり＋下書き数回＋本番＋編集</td><td>作り手の公開手順から<span class="tag tg">推定</span></td></tr>
+      <tr><td>MV 約4分（92カット・106本）</td><td>ローカルGPUで一晩の生成</td><td>作り手の報告</td></tr>
     </tbody>
   </table>
   <div class="box note">
     <p class="box-title">最初の1本の予算の立て方</p>
-    <p>ルートAなら、まず1か月だけ1つのサービスの有料プランに入り、30秒・4カットを作ってみるのがおすすめです。1カットを何回生成したか、メモしておきましょう。次の作品の予算と時間を見積もる、いちばん確かな材料になります。</p>
+    <p>まず1か月だけ1つのサービスの有料プランに入り、30〜45秒を1本作ってみます。下書きを何回したか、1本の本番に何クレジット使ったかを記録しておくと、次の作品の予算と時間を見積もるいちばん確かな材料になります。</p>
   </div>
 </section>
 
-<!-- ======================= 第10章 ======================= -->
+<!-- ======================= 第12章 権利 ======================= -->
 <section class="chapter">
-  <p class="chapter-no">第10章</p>
+  <p class="chapter-no">第12章</p>
   <h2>公開前の権利チェックリスト</h2>
-  <p class="lead">作った動画を公開・収益化する前に、次の項目を確認してください。これは法的な判断ではなく、トラブルの可能性を下げるための目安です。判断に迷うときは、専門家に相談してください。</p>
+  <p class="lead">作った動画を公開・収益化する前に確認してください。これは法的な判断ではなく、トラブルの可能性を下げるための目安です。判断に迷うときは専門家に相談してください。</p>
 
   <ul class="check">
     <li>キャラクターは自分で作ったオリジナルか<small>既存作品のキャラクター・ロゴ・名前を使っていない。参照画像にも他人の作品を使っていない</small></li>
     <li>タイトル・説明文・プロンプト例に「（作品名・スタジオ名・作家名）風」と書いていない</li>
     <li>商用で使う素材は、有料プランで生成したものか<small>無料プランの出力は、商用不可だったり透かしが入ったりすることがある</small></li>
     <li>透かしを消していない<small>消しても利用条件は変わらない</small></li>
-    <li>画像モデル・LoRA のライセンスを、元のモデルまでさかのぼって確認した</li>
+    <li>オープンモデル・LoRA のライセンスを確認した<small>MiniMax H3 は米国・EU・英国・韓国での生成物の利用・表示を禁止。機械生成であることの明示も求めている</small></li>
     <li>実在の声優・俳優・人物の声や顔に似せていない</li>
-    <li>使ったツールと、AIを使ったことを、概要欄やキャプションで明記した</li>
+    <li>使ったモデル・窓口・プランと、AIで作ったことを、概要欄やキャプションで明記した</li>
     <li>生成した日の各サービスの利用規約ページを保存した</li>
-    <li>YouTube などで、同じ型の動画を量産していないか確認した</li>
+    <li>YouTube などで、同じ型の動画を量産していないか<small>YouTube は量産型・反復的なコンテンツ（inauthentic content）を収益化の対象外としている</small></li>
   </ul>
 
-  <h3>背景にある出来事（2026年12月時点）</h3>
+  <h3>背景にある出来事</h3>
   <ul>
-    <li><strong>日本の著作権の考え方</strong>：AIの学習段階は著作権法第30条の4で広く認められていますが、生成した物を使う段階では、通常の著作物と同じく「似ているか（類似性）」「元の作品に依拠しているか（依拠性）」で侵害かどうかが判断される、というのが文化庁の整理です（2024年公表の「AIと著作権に関する考え方」など）。</li>
+    <li><strong>日本の著作権の考え方</strong>：AIの学習段階は著作権法第30条の4で広く認められていますが、生成した物を使う段階では、通常の著作物と同じく「似ているか（類似性）」「元の作品に依拠しているか（依拠性）」で侵害かどうかが判断される、というのが文化庁の整理です。</li>
     <li><strong>摘発の例</strong>：2025年1月、生成AIで作った有名アニメのキャラクターのポスターを販売した人たちが書類送検されました。</li>
-    <li><strong>動画AIをめぐる動き</strong>：2025年10月、政府が Sora 2 について OpenAI に対応を求めました。2026年2月には、Seedance 2.0 で有名キャラクターの動画が広まったことを受け、政府が事業者に是正を求め、<strong>利用者も責任を問われうる</strong>と注意を呼びかけました。</li>
-    <li><strong>声</strong>：2026年10月、日本俳優連合が声の生成AIに関するガイドラインを公表しました。</li>
-    <li><strong>プラットフォーム</strong>：YouTube は、AIを使うこと自体を収益化の対象外にはしていません。ただし、同じ型を繰り返す量産型の動画（inauthentic content）は収益化の対象外です。TikTok は、AI生成を示すメタデータがある動画に自動でラベルを付けます。</li>
-    <li><strong>評判</strong>：2026年4月には、アニメ制作会社が生成AIの使用を事前に知らせずに公開し、批判を受けて差し替えた例がありました。<strong>AIを使ったことを最初から明記するかどうか</strong>で、受け止められ方は大きく変わります。</li>
+    <li><strong>動画AIをめぐる動き</strong>：2026年2月、Seedance 2.0 で有名キャラクターの動画が広まったことを受け、政府が事業者に是正を求め、利用者も責任を問われうると注意を呼びかけました。Kling はオリジナルキャラでも「著作権の制限」で生成を止めることがあります。</li>
+    <li><strong>評判</strong>：2026年4月、アニメ制作会社が生成AIの使用を事前に知らせずに公開し、批判を受けて差し替えた例がありました。AIを使ったことを最初から明記するかどうかで、受け止められ方は大きく変わります。</li>
   </ul>
 
   <h3>アニメ画像モデルのライセンス（例）</h3>
   <table>
-    <thead><tr><th style="width:30%">モデル</th><th>商用利用（モデル配布ページの記載。要確認）</th></tr></thead>
+    <thead><tr><th style="width:30%">モデル</th><th>商用利用（配布ページの記載。要確認）</th></tr></thead>
     <tbody>
       <tr><td>Animagine XL 4.0</td><td>条件付きで可（CreativeML Open RAIL++-M）</td></tr>
       <tr><td>NoobAI XL</td><td>収益化を含む商用利用を禁止</td></tr>
@@ -625,56 +838,53 @@
 <!-- ======================= 付録 ======================= -->
 <section class="chapter">
   <p class="chapter-no">付録</p>
-  <h2>情報が食い違っている点と、主な出典</h2>
-  <p>次の項目は、情報源によって内容が異なっていたか、公式情報で確認できなかったものです。記事や作品で触れるときは、公式ページで確認してください。</p>
+  <h2>まだ分からないことと、主な出典</h2>
   <table class="t-plain">
-    <thead><tr><th style="width:26%">項目</th><th>食い違い・未確認の内容</th></tr></thead>
+    <thead><tr><th style="width:30%">項目</th><th>現状（2026年12月19日）</th></tr></thead>
     <tbody>
-      <tr><td>Sora の終了</td><td>2026年3月の終了発表は複数の報道で確認できたが、終了日など詳細は OpenAI 公式で要確認</td></tr>
-      <tr><td>MiniMax H3</td><td>Web サービス（Hailuo 03）として提供。モデル本体の公開も報じられているが、ライセンスに地域の除外があるとの報道もある</td></tr>
-      <tr><td>Kling 4.0・4.5</td><td>4.0 の4K対応の時期、4.5 正式版の時期と料金は未確定</td></tr>
-      <tr><td>Seedance 2.5</td><td>4K対応とAPI提供の状況について、報道が分かれている</td></tr>
-      <tr><td>料金全般</td><td>同じプランでも記事によって金額が異なる。日本円の価格は未確認</td></tr>
-      <tr><td>Wan の公開範囲</td><td>公式に重みが公開されているのは 2.2 まで。それ以降をオープンとする記事は公式で確認できなかった</td></tr>
-      <tr><td>商用条件</td><td>Kling の無料プランの出力を商用に使えるかは資料によって異なる。Vidu の商用条件は確認できなかった</td></tr>
+      <tr><td>Kling 4.5 正式版・料金</td><td>日付は未発表。入力の種類、最短の尺、4K、参照機能、割引後の料金は公式文書で未確認</td></tr>
+      <tr><td>MiniMax H3 の生成物の公開</td><td>米国・EUからも見られる場所への公開がライセンス上どう扱われるか不明</td></tr>
+      <tr><td>Seedance 2.6・HappyWan・Gemini Omni 1.2</td><td>仕様と料金は第三者ページの情報のみ（Omni の尺は資料で食い違う）</td></tr>
+      <tr><td>日本語の撮影用語の効果</td><td>付けPAN・T.U・密着マルチなどを試した検証記事は見つからなかった</td></tr>
     </tbody>
   </table>
 
   <h3>主な出典</h3>
   <ol class="sources">
+    <li><span>Kling 4.5 Preview（Kling 公式ブログ）</span> <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</a></li>
+    <li><span>Kling リリース履歴</span> <a href="https://kling.ai/release-note/release-history">https://kling.ai/release-note/release-history</a></li>
+    <li><span>Kling 4.0 ユーザーガイド</span> <a href="https://kling.ai/quickstart/kling-4-model-user-guide">https://kling.ai/quickstart/kling-4-model-user-guide</a></li>
+    <li><span>Kling 3.0 マルチショットガイド</span> <a href="https://kling.ai/blog/kling-video-3-multi-shot-guide">https://kling.ai/blog/kling-video-3-multi-shot-guide</a></li>
+    <li><span>Kling カメラ操作ガイド</span> <a href="https://kling.ai/blog/kling-ai-camera-control-video-guide">https://kling.ai/blog/kling-ai-camera-control-video-guide</a></li>
+    <li><span>Kling API 料金</span> <a href="https://kling.ai/dev/pricing">https://kling.ai/dev/pricing</a></li>
+    <li><span>MiniMax H3 モデルカード</span> <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3">https://huggingface.co/MiniMaxAI/MiniMax-H3</a></li>
+    <li><span>MiniMax H3 プロンプトガイド</span> <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md">https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md</a></li>
+    <li><span>MiniMax H3 ライセンス</span> <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE">https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE</a></li>
+    <li><span>Veo 3.1 プロンプトガイド（Google Cloud）</span> <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1">https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1</a></li>
     <li><span>Wan 2.2（公式GitHub）</span> <a href="https://github.com/Wan-Video/Wan2.2">https://github.com/Wan-Video/Wan2.2</a></li>
     <li><span>ComfyUI 公式ドキュメント：Wan 2.2</span> <a href="https://docs.comfy.org/tutorials/video/wan/wan2_2">https://docs.comfy.org/tutorials/video/wan/wan2_2</a></li>
-    <li><span>ComfyUI 公式ドキュメント：Wan 2.2 Animate</span> <a href="https://docs.comfy.org/tutorials/video/wan/wan2-2-animate">https://docs.comfy.org/tutorials/video/wan/wan2-2-animate</a></li>
-    <li><span>Kijai / ComfyUI-WanVideoWrapper</span> <a href="https://github.com/kijai/ComfyUI-WanVideoWrapper">https://github.com/kijai/ComfyUI-WanVideoWrapper</a></li>
-    <li><span>Bilibili / Index-AniSora</span> <a href="https://github.com/bilibili/Index-anisora">https://github.com/bilibili/Index-anisora</a></li>
-    <li><span>ComfyUI-Frame-Interpolation</span> <a href="https://github.com/Fannovel16/ComfyUI-Frame-Interpolation">https://github.com/Fannovel16/ComfyUI-Frame-Interpolation</a></li>
-    <li><span>Kling 4.5 Preview（Kling 公式ブログ）</span> <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</a></li>
-    <li><span>Seedance 2.5（ByteDance Seed 公式ブログ）</span> <a href="https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5">https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5</a></li>
-    <li><span>Kling 4.0 のアニメ検証（Animey）</span> <a href="https://www.animey.ai/blog/kling-4-anime-test">https://www.animey.ai/blog/kling-4-anime-test</a></li>
-    <li><span>Kling の料金（CloudZero）</span> <a href="https://www.cloudzero.com/blog/kling-ai-pricing/">https://www.cloudzero.com/blog/kling-ai-pricing/</a></li>
-    <li><span>Sora 終了の報道（Axios）</span> <a href="https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app">https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app</a></li>
-    <li><span>アニメ動画での Seedance と Kling の比較（note）</span> <a href="https://note.com/ai_mitsukaru/n/na58654b1f71b">https://note.com/ai_mitsukaru/n/na58654b1f71b</a></li>
-    <li><span>Kling で3D化を防ぐ検証（note：ReeX Japan）</span> <a href="https://note.com/reex_japan/n/n7acc618c13bf">https://note.com/reex_japan/n/n7acc618c13bf</a></li>
-    <li><span>AIアニメの工数（note：yachimat）</span> <a href="https://note.com/yachimat/n/n5390c9c3900e">https://note.com/yachimat/n/n5390c9c3900e</a></li>
-    <li><span>Claude Code で動画制作を進行する方法（Zenn）</span> <a href="https://zenn.dev/horatjp/articles/ai-video-with-claude-code">https://zenn.dev/horatjp/articles/ai-video-with-claude-code</a></li>
-    <li><span>AIアニメの制作ワークフロー（poke-ani）</span> <a href="https://poke-ani.com/ai-anime-production-workflow/">https://poke-ani.com/ai-anime-production-workflow/</a></li>
-    <li><span>AI動画のキャラ一貫性（PixAI ブログ）</span> <a href="https://blog.pixai.art/en/character-consistency-in-ai-video/">https://blog.pixai.art/en/character-consistency-in-ai-video/</a></li>
-    <li><span>Seedance の複数参照の使い方（seedancetips）</span> <a href="https://seedancetips.com/guides/seedance-2-omni-reference/">https://seedancetips.com/guides/seedance-2-omni-reference/</a></li>
-    <li><span>AI動画のちらつき対策（loopsprite）</span> <a href="https://loopsprite.com/extract/guide-fix-ai-video-flicker">https://loopsprite.com/extract/guide-fix-ai-video-flicker</a></li>
-    <li><span>Wan 2.2 用アニメ調LoRA（Civitai）</span> <a href="https://civitai.com/models/2222779/anime-style-wan-22-i2v">https://civitai.com/models/2222779/anime-style-wan-22-i2v</a></li>
-    <li><span>RunPod 料金</span> <a href="https://www.runpod.io/pricing">https://www.runpod.io/pricing</a></li>
+    <li><span>Kling 4.5 の設定シート・16コマ絵コンテの検証（note）</span> <a href="https://note.com/modern_macaw478/n/nb3c1a8e1e488">https://note.com/modern_macaw478/n/nb3c1a8e1e488</a></li>
+    <li><span>Kling 4.5 の45秒・15カットの検証（note）</span> <a href="https://note.com/hylabsaki/n/ncf7401547510">https://note.com/hylabsaki/n/ncf7401547510</a></li>
+    <li><span>Kling 4.5 の日本語・場面段落型の検証（note）</span> <a href="https://note.com/okihiro_ai_lab/n/n1301d19694ff">https://note.com/okihiro_ai_lab/n/n1301d19694ff</a></li>
+    <li><span>Kling 4.5 の長回しの検証（note）</span> <a href="https://note.com/akiyoshisanbass/n/n57d775732db4">https://note.com/akiyoshisanbass/n/n57d775732db4</a></li>
+    <li><span>MiniMax H3 のカット点と音の検証（note）</span> <a href="https://note.com/comfyui_lab_jp/n/n12546de9da9f">https://note.com/comfyui_lab_jp/n/n12546de9da9f</a></li>
+    <li><span>MiniMax H3 の参照画像とセリフの検証（note）</span> <a href="https://note.com/velvet/n/n1d79e015bfd1">https://note.com/velvet/n/n1d79e015bfd1</a></li>
+    <li><span>Seedance と Gemini Omni の下見映像の比較（note）</span> <a href="https://note.com/ciika_0505/n/n3126dec7b29f">https://note.com/ciika_0505/n/n3126dec7b29f</a></li>
+    <li><span>HappyWan のカット点の実測（note）</span> <a href="https://note.com/bokuwalily/n/n726066eb7694">https://note.com/bokuwalily/n/n726066eb7694</a></li>
+    <li><span>Seedance 2.6 と 2.5 の比較（note）</span> <a href="https://note.com/akiyoshisanbass/n/ne431e5f94d1c">https://note.com/akiyoshisanbass/n/ne431e5f94d1c</a></li>
+    <li><span>AI MV のカット割り表とスタイル固定文（note）</span> <a href="https://note.com/kling_ai_sensei/n/nda0f328b2af4">https://note.com/kling_ai_sensei/n/nda0f328b2af4</a></li>
+    <li><span>MV の設計カットと生成本数（note）</span> <a href="https://note.com/soshi_sub/n/n6d936c8d1f20">https://note.com/soshi_sub/n/n6d936c8d1f20</a></li>
+    <li><span>ローカル H3 での MV 制作（note）</span> <a href="https://note.com/gakushiai/n/naf56cda702f6">https://note.com/gakushiai/n/naf56cda702f6</a></li>
+    <li><span>Kling 4.5 のアニメ作例の報道（ITmedia）</span> <a href="https://www.itmedia.co.jp/aiplus/article/2612/15/2000004038/">https://www.itmedia.co.jp/aiplus/article/2612/15/2000004038/</a></li>
     <li><span>文化庁「AIと著作権」</span> <a href="https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html">https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html</a></li>
-    <li><span>生成AIポスター販売の書類送検（神奈川新聞）</span> <a href="https://www.kanaloco.jp/news/social/case/article-1142687.html">https://www.kanaloco.jp/news/social/case/article-1142687.html</a></li>
-    <li><span>Sora 2 をめぐる政府の対応（PC Watch）</span> <a href="https://pc.watch.impress.co.jp/docs/news/2054385.html">https://pc.watch.impress.co.jp/docs/news/2054385.html</a></li>
-    <li><span>にじボイスの終了（PC Watch）</span> <a href="https://pc.watch.impress.co.jp/docs/news/2065958.html">https://pc.watch.impress.co.jp/docs/news/2065958.html</a></li>
     <li><span>日本俳優連合の生成AIガイドライン（報道）</span> <a href="https://www.ben54.jp/news/4020">https://www.ben54.jp/news/4020</a></li>
     <li><span>YouTube の inauthentic content の更新（Tubefilter）</span> <a href="https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/">https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/</a></li>
     <li><span>Animagine XL 4.0（Hugging Face）</span> <a href="https://huggingface.co/cagliostrolab/animagine-xl-4.0">https://huggingface.co/cagliostrolab/animagine-xl-4.0</a></li>
     <li><span>NoobAI XL（Hugging Face）</span> <a href="https://huggingface.co/Laxhar/noobai-XL-1.0">https://huggingface.co/Laxhar/noobai-XL-1.0</a></li>
   </ol>
-  <p class="small">出典の多くは2026年12月18日時点で検索結果の要約から確認したもので、一部はページ本文を直接確認できていません。</p>
+  <p class="small">多くは2026年12月19日に本文を確認。一部の第三者情報は検索結果の要約によります。検証の多くは1〜3回の生成によるもので、自分で5回以上試して記録するのが確実です。</p>
 
-  <div class="back">
+  <div class="back" style="margin-top:3mm">
     <p><strong>このガイドについて</strong></p>
     <p class="small">利用条件：個人利用、社内利用、学習目的での利用ができます。ファイルの再配布、販売、内容をほぼそのまま使った別商品の販売はできません。これは正式な規約の前の暫定版です。</p>
     <p class="small">誤りのご指摘は、note の「クリエイターへのお問い合わせ」からお送りください：<a href="https://note.com/life_to_ai/message">https://note.com/life_to_ai/message</a></p>
@@ -683,4 +893,5 @@
 </section>
 
 </body>
+
 </html>

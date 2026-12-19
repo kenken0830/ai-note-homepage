@@ -73,15 +73,15 @@ export const freeGuides: FreeGuide[] = [
     id: "ai-anime-video",
     title: "AIアニメ動画の作り方 実践ガイド（2026年12月版）",
     description:
-      "Kling、Seedance、Wan 2.2 などで作られているAIアニメ動画の作り方を、30秒・4カットの1本を仕上げる手順にまとめました。",
+      "Kling 4.5、Seedance、MiniMax H3、Wan 2.2 などで作られているAIアニメ動画の作り方を、カメラワークの指定方法と、30〜45秒の1本を仕上げる手順にまとめました。",
     contents: [
-      "6段階の制作の流れと、ツールの選び方",
-      "Webサービスで作るルートと、ComfyUI＋Wan 2.2 で作るルート",
-      "キャラを揃えるテンプレートと、3D化を防ぐ動画プロンプトの雛形",
-      "よくある失敗と対処、公開前の権利チェックリスト",
+      "最新モデルの比較と、Kling 4.5 で45秒を作る手順",
+      "カメラワークの書き方：5つのルール、モデル別の語彙表、アニメ用語の言い換え",
+      "Kling・MiniMax H3・Veo などのプロンプトテンプレート10本",
+      "10工程の制作マニュアル、カット割り表、公開前の権利チェックリスト",
     ],
     href: "/downloads/ai-anime-video-guide.pdf",
-    format: "PDF・15ページ",
-    researchedAt: "2026年12月18日",
+    format: "PDF・21ページ",
+    researchedAt: "2026年12月19日",
   },
 ];
