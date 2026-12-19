@@ -12,6 +12,8 @@ type CtaButtonProps = {
   eventName?: "cta_click" | "free_kit_click" | "article_cta_click";
   contentSlug?: string;
   purpose?: string;
+  /** PDFなどのファイルを開くリンク。Next.jsの画面遷移を使わず、通常のリンクにする */
+  file?: boolean;
 };
 
 export function CtaButton({
@@ -23,6 +25,7 @@ export function CtaButton({
   eventName = "cta_click",
   contentSlug,
   purpose,
+  file = false,
 }: CtaButtonProps) {
   const variantClass = {
     primary:
@@ -41,7 +44,7 @@ export function CtaButton({
       ...(purpose ? { purpose } : {}),
     });
 
-  if (href.startsWith("mailto:")) {
+  if (file || href.startsWith("mailto:")) {
     return (
       <a href={href} className={classes} onClick={recordClick}>
         {children}

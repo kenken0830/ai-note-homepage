@@ -49,3 +49,39 @@ export const freeKitFiles: FreeKitFile[] = [
     href: "/free-starter-kit/license.md",
   },
 ];
+
+/**
+ * 無料で配布しているPDFガイド（public/downloads/ に置いたファイル）。
+ * 原稿は docs/free-guides/ のHTML。書き出し方は scripts/build-free-guide-pdf.mjs を参照。
+ */
+export type FreeGuide = {
+  id: string;
+  title: string;
+  /** ガイドに実際に書いてあること */
+  description: string;
+  /** 目次から抜き出した主な中身 */
+  contents: string[];
+  href: string;
+  /** 形式とページ数。ファイルを差し替えたら合わせて直す */
+  format: string;
+  /** 調査の基準日。料金や仕様はこの日時点 */
+  researchedAt: string;
+};
+
+export const freeGuides: FreeGuide[] = [
+  {
+    id: "ai-anime-video",
+    title: "AIアニメ動画の作り方 実践ガイド（2026年12月版）",
+    description:
+      "Kling、Seedance、Wan 2.2 などで作られているAIアニメ動画の作り方を、30秒・4カットの1本を仕上げる手順にまとめました。",
+    contents: [
+      "6段階の制作の流れと、ツールの選び方",
+      "Webサービスで作るルートと、ComfyUI＋Wan 2.2 で作るルート",
+      "キャラを揃えるテンプレートと、3D化を防ぐ動画プロンプトの雛形",
+      "よくある失敗と対処、公開前の権利チェックリスト",
+    ],
+    href: "/downloads/ai-anime-video-guide.pdf",
+    format: "PDF・15ページ",
+    researchedAt: "2026年12月18日",
+  },
+];

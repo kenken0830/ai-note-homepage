@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AIアニメ動画の作り方 実践ガイド（2026年12月版）</title>
+<!-- FONT_LINKS -->
+<style>
+  @page { size: A4; margin: 14mm 15mm 16mm 15mm; }
+  :root {
+    --ink: #18202a; --ink-soft: #495564; --ink-faint: #5a6575;
+    --line: #d6d9df; --line-firm: #bec7d2;
+    --blue: #164ba0; --blue-deep: #153660; --blue-wash: #eef3fb;
+    --shu: #b23a26; --shu-wash: #fbf0ec; --paper: #fbfaf6; --paper-deep: #f4f1ea;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Sans", "IPAPGothic", "IPAGothic", sans-serif;
+    font-size: 9.1pt; line-height: 1.7; font-weight: 400;
+    font-feature-settings: "palt" 0;
+  }
+  h1, h2, h3, h4 { font-weight: 700; line-height: 1.4; margin: 0; }
+  p { margin: 0 0 0.7em; }
+  a { color: var(--blue); text-decoration: none; }
+  strong { font-weight: 700; }
+  .en { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 0.92em; }
+
+  /* ---------- cover ---------- */
+  .cover { height: 262mm; display: flex; flex-direction: column; break-after: page; }
+  .cover-band { background: var(--blue-deep); color: #fff; padding: 16mm 12mm 13mm; border-radius: 3mm; }
+  .cover-kicker { font-size: 9pt; letter-spacing: 0.12em; color: #c3cfe2; margin-bottom: 7mm; }
+  .cover h1 { font-size: 30pt; line-height: 1.25; letter-spacing: 0.01em; }
+  .cover h1 span { display: block; font-size: 15pt; font-weight: 500; margin-top: 3mm; color: #dce8f8; }
+  .cover-lead { font-size: 11.5pt; line-height: 1.8; margin: 9mm 0 0; color: #fff; }
+  .cover-body { padding: 9mm 2mm 0; flex: 1; }
+  .cover-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+  .cover-list li { border-top: 1.2pt solid var(--ink); padding-top: 2mm; font-size: 10pt; font-weight: 700; }
+  .cover-list li small { display: block; font-weight: 400; font-size: 8.6pt; color: var(--ink-soft); line-height: 1.6; }
+  .cover-goal { margin-top: 12mm; border: 1.4pt solid var(--shu); border-radius: 2mm; padding: 5mm 6mm; }
+  .cover-goal-label { color: var(--shu); font-weight: 700; font-size: 9pt; letter-spacing: 0.1em; margin: 0 0 1mm; }
+  .cover-goal-text { font-size: 13pt; font-weight: 700; margin: 0; }
+  .cover-foot { border-top: 0.6pt solid var(--line-firm); padding-top: 4mm; font-size: 8.4pt; color: var(--ink-soft); line-height: 1.7; }
+  .cover-foot strong { color: var(--ink); }
+
+  /* ---------- chapters ---------- */
+  .chapter { break-before: page; }
+  .chapter-no { font-size: 8.6pt; letter-spacing: 0.14em; color: var(--shu); font-weight: 700; margin-bottom: 1.5mm; }
+  h2 { font-size: 16pt; border-bottom: 1.6pt solid var(--ink); padding-bottom: 2mm; margin-bottom: 4mm; }
+  h3 { font-size: 11.4pt; color: var(--blue-deep); margin: 4.5mm 0 2mm; padding-left: 3mm; border-left: 3pt solid var(--blue); }
+  h4 { font-size: 10pt; margin: 4mm 0 1.5mm; }
+  .lead { font-size: 10pt; line-height: 1.78; }
+
+  ul, ol { margin: 0 0 0.8em; padding-left: 1.4em; }
+  li { margin-bottom: 0.25em; }
+
+  /* boxes */
+  .box { border: 0.8pt solid var(--line-firm); border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .box > :last-child { margin-bottom: 0; }
+  .box-title { font-weight: 700; font-size: 9.6pt; margin-bottom: 1.5mm; }
+  .note { background: var(--blue-wash); border-color: #bcd3f2; }
+  .warn { background: var(--shu-wash); border-color: #e6b8ab; }
+  .warn .box-title { color: var(--shu); }
+  .done { background: var(--paper-deep); border-color: var(--line); }
+
+  /* templates */
+  .tpl { break-inside: avoid; margin: 3.5mm 0; border: 0.8pt solid var(--ink); border-radius: 2mm; overflow: hidden; }
+  .tpl-head { background: var(--ink); color: #fff; font-size: 8.8pt; font-weight: 700; padding: 1.6mm 4mm; display: flex; justify-content: space-between; }
+  .tpl-head span { font-weight: 400; color: #c3cfe2; }
+  .tpl pre { margin: 0; padding: 3mm 4mm; background: var(--paper); white-space: pre-wrap; word-break: break-word;
+    font-family: "Noto Sans JP", "IPAGothic", sans-serif; font-size: 8.7pt; line-height: 1.7; }
+  .tpl pre.en-block { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 8.4pt; line-height: 1.7; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 3mm; font-size: 8.4pt; line-height: 1.55; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--paper-deep); text-align: left; font-weight: 700; padding: 1.4mm 2mm; border-top: 1.2pt solid var(--ink); border-bottom: 0.8pt solid var(--ink); vertical-align: bottom; }
+  td { padding: 1.4mm 2mm; border-bottom: 0.6pt solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 700; }
+  .t-plain td:first-child { font-weight: 400; }
+  .small { font-size: 8.2pt; color: var(--ink-soft); }
+
+  /* flow */
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; counter-reset: flow; }
+  .flow div { border: 0.8pt solid var(--line-firm); border-radius: 2mm; padding: 2.8mm 3.2mm; background: #fff; break-inside: avoid; }
+  .flow b { display: block; color: var(--blue); font-size: 8.4pt; letter-spacing: 0.06em; }
+  .flow strong { display: block; font-size: 10pt; margin: 0.5mm 0 1mm; }
+  .flow span { display: block; font-size: 8.4pt; line-height: 1.6; color: var(--ink-soft); }
+  .flow .key { border: 1.4pt solid var(--shu); }
+  .flow .key b { color: var(--shu); }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0; }
+  .principles div { background: var(--blue-deep); color: #fff; border-radius: 2mm; padding: 3.5mm; break-inside: avoid; }
+  .principles strong { display: block; font-size: 10.4pt; margin-bottom: 1.5mm; }
+  .principles span { font-size: 8.6pt; line-height: 1.65; color: #dce8f8; display: block; }
+
+  /* steps */
+  .steps { list-style: none; padding: 0; margin: 3mm 0; counter-reset: step; }
+  .steps > li { position: relative; padding: 0 0 2.4mm 10mm; margin: 0; break-inside: avoid; }
+  .steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.2mm;
+    width: 7mm; height: 7mm; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 9.6pt;
+    display: flex; align-items: center; justify-content: center; }
+  .steps h4 { margin: 0 0 1mm; font-size: 10.4pt; }
+  .steps p { margin: 0 0 1mm; }
+  .steps .out { font-size: 8.4pt; color: var(--ink-faint); }
+  .steps .out::before { content: "できあがるもの："; font-weight: 700; color: var(--shu); }
+
+  /* checklist */
+  .check { list-style: none; padding: 0; margin: 3mm 0; }
+  .check li { position: relative; padding: 1.1mm 0 1.1mm 8mm; border-bottom: 0.6pt solid var(--line); margin: 0; break-inside: avoid; }
+  .check li::before { content: ""; position: absolute; left: 0.5mm; top: 2.1mm; width: 3.8mm; height: 3.8mm; border: 1pt solid var(--ink); border-radius: 0.6mm; background: #fff; }
+  .check li small { display: block; color: var(--ink-soft); font-size: 8.3pt; line-height: 1.6; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .two > .box { margin: 0; }
+
+  .toc { list-style: none; padding: 0; margin: 4mm 0; }
+  .toc li { display: flex; gap: 4mm; border-bottom: 0.6pt solid var(--line); padding: 1.3mm 0; margin: 0; }
+  .toc li b { color: var(--shu); width: 12mm; flex: none; font-size: 9pt; }
+  .toc li span small { display: block; color: var(--ink-soft); font-size: 8.3pt; }
+
+  .sources { font-size: 7.6pt; line-height: 1.55; columns: 1; padding-left: 2.2em; color: var(--ink-soft); }
+  .sources li { margin-bottom: 0.9mm; word-break: break-all; }
+  .sources li span { color: var(--ink); }
+  .tag { display: inline-block; font-size: 7.6pt; font-weight: 700; color: var(--shu); border: 0.7pt solid var(--shu); border-radius: 1mm; padding: 0 1.2mm; margin-right: 1mm; line-height: 1.5; vertical-align: 0.1em; }
+  .back { margin-top: 6mm; background: var(--blue-deep); color: #fff; border-radius: 2mm; padding: 5mm 6mm; break-inside: avoid; }
+  .back p { margin: 0 0 1.5mm; }
+  .back a { color: #fff; text-decoration: underline; }
+  .back .small { color: #c3cfe2; }
+</style>
+</head>
+<body>
+
+<!-- ======================= 表紙 ======================= -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="cover-kicker">タスミオAI 無料ガイド ／ 2026年12月版</p>
+    <h1>AIアニメ動画の作り方<span>実践ガイド：静止画で決めてから、動かす</span></h1>
+    <p class="cover-lead">X・note・YouTube・Hugging Face で共有されている「AIアニメ動画」の作り方を調べ、初めての1本を作るための手順・テンプレート・チェックリストにまとめました。</p>
+  </div>
+  <div class="cover-body">
+    <ul class="cover-list">
+      <li>全体の流れ<small>話題の作品に共通する6段階の作り方</small></li>
+      <li>ツールの選び方<small>有料サービスとオープンモデルの比較</small></li>
+      <li>2つの最短ルート<small>GPU不要のルートAと、ComfyUIのルートB</small></li>
+      <li>キャラを揃えるテンプレート<small>キャラ定義文と設定画のプロンプト</small></li>
+      <li>3D化を防ぐプロンプト<small>動画化プロンプトの雛形と書き方の表</small></li>
+      <li>失敗と対処・公開前チェック<small>よくある崩れ方と、権利まわりの確認項目</small></li>
+    </ul>
+    <div class="cover-goal">
+      <p class="cover-goal-label">最初のゴール</p>
+      <p class="cover-goal-text">30秒・4カット・オリジナルキャラ1人の短い動画を、1本仕上げる</p>
+    </div>
+  </div>
+  <div class="cover-foot">
+    <p><strong>このガイドは2026年12月18日時点の調査にもとづきます。</strong>動画生成AIは、バージョン名・料金・利用規約が数週間単位で変わります。調査の多くは公開記事や投稿の要約から集めたもので、情報源どうしで食い違う点もあります。使う前に、各サービスの公式ページで最新の内容を確認してください。本書は法的助言ではありません。</p>
+    <p>発行：タスミオAI（https://www.ai-compass-journal.com）／ 利用条件は最終ページを参照</p>
+  </div>
+</section>
+
+<!-- ======================= 使い方・目次 ======================= -->
+<section>
+  <p class="chapter-no">はじめに</p>
+  <h2>このガイドの使い方</h2>
+  <p class="lead">Kling や Seedance、Hugging Face の Wan などで作られた高品質なアニメ動画は、テキストを1行入れて一発で出てきたものではありません。多くの作り手は、<strong>キャラクターと絵を静止画の段階で決めてから、動画AIには「動き」だけを任せる</strong>、という段階型の作り方をしています。</p>
+  <p>このガイドでは、その作り方を初めての人がたどれる順番に並べ直しました。最初のゴールは、<strong>30秒・4カット前後・オリジナルキャラ1人</strong>の短い動画です。初心者向けの作り方ガイドの多くが、まずこの規模から始めることを勧めています。</p>
+
+  <div class="two">
+    <div class="box note">
+      <p class="box-title">GPUがない・すぐ作りたい人</p>
+      <p>→ <strong>ルートA（第3章）</strong>。Web の有料サービスで作ります。月数千円から始められ、最新モデルの演技力や音声生成を使えます。</p>
+    </div>
+    <div class="box note">
+      <p class="box-title">12GB以上のGPUがある・何度でも回したい人</p>
+      <p>→ <strong>ルートB（第4章）</strong>。ComfyUI と Wan 2.2 で作ります。生成ごとの課金がなく、モデルのライセンスが明快です。</p>
+    </div>
+  </div>
+
+  <ol class="toc">
+    <li><b>第1章</b><span>全体像：画像で決めて、動画には動きだけを任せる<small>6段階の流れと3つの原則</small></span></li>
+    <li><b>第2章</b><span>ツールの選び方<small>有料サービス・オープンモデルの比較と料金の目安</small></span></li>
+    <li><b>第3章</b><span>ルートA：Webサービスで作る<small>GPU不要。6ステップ</small></span></li>
+    <li><b>第4章</b><span>ルートB：ComfyUI＋Wan 2.2 で作る<small>ローカルまたはクラウドGPU。7ステップ</small></span></li>
+    <li><b>第5章</b><span>キャラクターを揃える<small>キャラ定義文と設定画のテンプレート</small></span></li>
+    <li><b>第6章</b><span>動画化プロンプトの書き方<small>3D化を防ぐ雛形と書き方の表</small></span></li>
+    <li><b>第7章</b><span>よくある失敗と対処<small>顔崩れ・ちらつき・3D化</small></span></li>
+    <li><b>第8章</b><span>音と仕上げ<small>セリフ・音楽・アップスケール・コマ打ち</small></span></li>
+    <li><b>第9章</b><span>時間とお金の目安</span></li>
+    <li><b>第10章</b><span>公開前の権利チェックリスト<small>規約・著作権・声・プラットフォーム</small></span></li>
+    <li><b>付録</b><span>情報が食い違っている点と、主な出典</span></li>
+  </ol>
+</section>
+
+<!-- ======================= 第1章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第1章</p>
+  <h2>全体像：画像で決めて、動画には動きだけを任せる</h2>
+  <p class="lead">話題になっているAIアニメ動画の多くは、次の6段階で作られています。動画AIに渡す前の①〜③で、作品の見た目はほぼ決まります。</p>
+
+  <div class="flow">
+    <div><b>STEP 1</b><strong>企画・脚本・絵コンテ</strong><span>一行ストーリーを決め、ChatGPT や Claude でカット表を作る</span></div>
+    <div class="key"><b>STEP 2</b><strong>キャラ設定画</strong><span>三面図＋顔アップ＋表情差分のシートを1枚作る</span></div>
+    <div class="key"><b>STEP 3</b><strong>キー画像（原画）</strong><span>カットごとの開始フレームを画像AIで作り、必要なら手直しする</span></div>
+    <div><b>STEP 4</b><strong>動画化（Image to Video）</strong><span>1カットずつ動かし、何回か生成して良いものを選ぶ</span></div>
+    <div><b>STEP 5</b><strong>音声・音楽・口パク</strong><span>曲、セリフ、効果音を付け、口の動きを合わせる</span></div>
+    <div><b>STEP 6</b><strong>編集・仕上げ</strong><span>つなぎ、字幕、アップスケール、コマ打ち化</span></div>
+  </div>
+
+  <h3>作り手が共通して守っている3つの原則</h3>
+  <div class="principles">
+    <div><strong>1. 絵は静止画で決める</strong><span>キャラ設定画とキー画像を先に作り、動画AIに絵柄を決めさせない。生成画像をそのまま使わず、気になる所は手で直す。</span></div>
+    <div><strong>2. 1カット1アクション</strong><span>1回の生成で頼む動きは1〜2つ、カメラの動きは1つ。短いカットを何度か生成して、良いテイクを選ぶ。</span></div>
+    <div><strong>3. 仕上げでアニメらしくする</strong><span>ヌルヌルの補間より、2コマ打ち（1秒12コマ相当）に間引く方がアニメらしく見えることがある。</span></div>
+  </div>
+
+  <h3>ツールの組み合わせの例</h3>
+  <table>
+    <thead><tr><th style="width:24%">段階</th><th>よく使われているツール（2026年12月時点）</th></tr></thead>
+    <tbody>
+      <tr><td>企画・脚本・絵コンテ</td><td>ChatGPT、Claude、Gemini。Claude Code に「キャラの決まり」を書いたファイルを読ませ、絵コンテから結合までを進行させる例も出てきている</td></tr>
+      <tr><td>キャラ設定画・キー画像</td><td>Nano Banana（Gemini の画像生成）、Midjourney（niji）、GPT Image。ローカルなら Animagine など SDXL 系のアニメ画像モデル</td></tr>
+      <tr><td>動画化</td><td>Kling、Seedance、Vidu。ローカルなら Wan 2.2</td></tr>
+      <tr><td>音声・音楽・口パク</td><td>Suno（曲）、ElevenLabs（効果音・音声）、動画AIの音声生成、Hedra や HeyGen（口パク合わせ）</td></tr>
+      <tr><td>編集・仕上げ</td><td>CapCut、Premiere Pro、DaVinci Resolve。SeedVR2（動画の高解像度化）、RIFE・GMFSS（補間）</td></tr>
+    </tbody>
+  </table>
+  <div class="box done">
+    <p class="box-title">作例から分かること</p>
+    <p>X で共有されている作例の多くは、「画像AIで絵を作る → Kling の開始フレームと終了フレームに同じ絵を入れてループさせる」「Midjourney で絵柄を決め、GPT Image で整え、背景は手で描き直し、Seedance で動かす」のように、<strong>複数のツールをつないで</strong>作られています。1つのツールで完結させている例は、ほとんど見当たりませんでした。</p>
+  </div>
+</section>
+
+<!-- ======================= 第2章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第2章</p>
+  <h2>ツールの選び方</h2>
+  <p class="lead">2026年後半の有料動画AIは、1回で15〜45秒、音声つき、参照画像を何枚も入れられるのが当たり前になりました。アニメ用途の評価は「<strong>元絵の画風を保つなら Seedance、演技や連続カットなら Kling</strong>」という見方に、比較記事がおおむねそろっています。</p>
+
+  <h3>有料のWebサービス</h3>
+  <table>
+    <thead><tr><th style="width:17%">サービス</th><th style="width:30%">アニメでの評価</th><th>押さえておく点（2026年12月時点の報道ベース）</th></tr></thead>
+    <tbody>
+      <tr><td>Kling<br><span class="small">快手（Kuaishou）</span></td><td>演技・感情表現・連続カットに強い</td><td>最新は 4.0。4.5 は有料会員向けのプレビュー版で、1回45秒まで。参照画像、開始・終了フレーム、音声生成に対応</td></tr>
+      <tr><td>Seedance<br><span class="small">ByteDance（Dreamina・CapCut）</span></td><td>元絵の画風を保つ力が高いという評価が多い</td><td>2.5 は1回30秒・音声つき・多数の参照と報じられている。2026年2月以降、有名キャラの生成は制限されている</td></tr>
+      <tr><td>Vidu<br><span class="small">生数科技（ShengShu）</span></td><td>低コストできれいなアニメ調</td><td>Q3 は16秒・音声つき、複数キャラの参照に対応。アニメシリーズ制作向けとして発表された</td></tr>
+      <tr><td>Hailuo<br><span class="small">MiniMax</span></td><td>デフォルメされた動きに強い（旧版の評価）</td><td>最新は Hailuo 03（MiniMax H3）。4〜15秒、最大2K</td></tr>
+      <tr><td>Veo・Gemini<br><span class="small">Google</span></td><td>写実寄り。アニメに使うには工夫が要る</td><td>Gemini アプリでは後継モデルへの移行が報じられている</td></tr>
+      <tr><td>Runway</td><td>アニメ生成の評価は低め</td><td>動画編集の機能は強い</td></tr>
+      <tr><td>Sora<br><span class="small">OpenAI</span></td><td>—</td><td>2026年3月にアプリとAPIの終了が発表されたと報じられている。これから始める選択肢にはしない</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box note">
+    <p class="box-title">料金の目安（必ず公式の料金ページで確認してください）</p>
+    <ul>
+      <li><strong>Kling</strong>：1080p・音声つきで1秒12クレジット前後、10秒で約120クレジット。Pro プラン（約3,000クレジット）は月26〜33ドル程度と報じられており、10秒クリップなら月25本前後に相当します。無料枠もあります。</li>
+      <li><strong>Seedance（Dreamina）</strong>：2.0 は720pで1秒17クレジットとされています。2.5 の正式な単価は未公表です。</li>
+      <li>どのサービスも、<strong>1カットを何回か生成し直す前提で</strong>予算を組みます。完成した尺よりかなり多く生成することになります。</li>
+    </ul>
+  </div>
+  <p>Higgsfield、Krea、OpenArt、Freepik のように、<strong>1つのアカウントで複数の動画AIを使えるサービス</strong>も人気です。いろいろ試すのには便利ですが、主力モデルや商用利用は上位プラン限定のことが多いので、使うモデルが決まったら公式サービスに一本化した方が安くなる場合があります。</p>
+
+  <h3>オープンモデル（Hugging Face・ComfyUI）</h3>
+  <table>
+    <thead><tr><th style="width:24%">モデル</th><th style="width:26%">ライセンス</th><th style="width:20%">VRAMの目安</th><th>位置づけ</th></tr></thead>
+    <tbody>
+      <tr><td>Wan 2.2<br><span class="small">I2V-A14B・TI2V-5B・Animate</span></td><td>Apache 2.0（商用可）</td><td>12〜24GB（量子化・オフロード時）</td><td>ローカルの定番。アニメ用LoRAと組み合わせる</td></tr>
+      <tr><td>Index-AniSora<br><span class="small">Bilibili</span></td><td>Apache 2.0（V2・V3）</td><td>12GB〜（軽量版）</td><td>アニメに特化した調整版。V3.2 は Wan 2.2 ベース</td></tr>
+      <tr><td>LTX-2 系<br><span class="small">Lightricks</span></td><td>条件付き（年間売上1,000万ドル以上の事業者は有償）</td><td>32GB以上とする目安あり</td><td>音声つきで生成できる</td></tr>
+      <tr><td>HunyuanVideo 1.5<br><span class="small">Tencent</span></td><td>独自ライセンス（EU・英国・韓国は対象外）</td><td>14GB〜</td><td>汎用</td></tr>
+      <tr><td>FramePack</td><td>配布元で確認</td><td>6GB〜</td><td>画像から長めの動画を作る用途</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Wan は 2.6 以降が API での提供になっており、2026年12月時点で公式に重み（モデル本体）が公開されているのは 2.2 までです。「Wan 3.0 がオープンソースで使える」とする記事もありますが、公式の GitHub では確認できませんでした。</p>
+
+  <div class="box done">
+    <p class="box-title">迷ったときの決め方</p>
+    <ul>
+      <li>GPUがない、まず1本作ってみたい、音声や長いカットも使いたい → <strong>ルートA</strong>（Kling か Seedance のどちらか1つから）</li>
+      <li>VRAM 12GB以上のGPUがある、試行回数を気にしたくない、モデルの権利関係を明快にしたい → <strong>ルートB</strong>（Wan 2.2）</li>
+      <li>両方を組み合わせる人も多くいます。たとえば、キー画像はローカルで作り、動画化だけ有料サービスで行う、などです。</li>
+    </ul>
+  </div>
+  <div class="two">
+    <div class="box done">
+      <p class="box-title">ルートBの良いところ</p>
+      <ul>
+        <li>Wan 2.2 は Apache 2.0 で、出力の扱いが明快</li>
+        <li>何回生成しても課金されない（電気代・GPU代のみ）</li>
+        <li>LoRA でキャラや絵柄を細かく固定できる</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <p class="box-title">ルートBの注意点</p>
+      <ul>
+        <li>最新の有料モデルに比べ、音声・長尺・演技力で劣る</li>
+        <li>環境構築とノードの調整に手間がかかる</li>
+        <li>LoRA やマージモデルのライセンスは、元のモデルまでさかのぼって確認する</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 第3章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第3章</p>
+  <h2>ルートA：Webサービスで作る</h2>
+  <p class="lead">GPU不要で、ブラウザだけで作るルートです。ここでは30秒・4カットの短い動画を例にします。</p>
+
+  <ol class="steps">
+    <li>
+      <h4>一行ストーリーと4カットのカット表を作る</h4>
+      <p>「誰が・何をして・どう変わるか」を1行で決め、ChatGPT や Claude にカット表を作ってもらいます。列は「カット番号・ショットの大きさ（寄り・引き）・カメラ・キャラの動き・画像プロンプト・セリフ」の6つにします。</p>
+      <p class="out">4行のカット表</p>
+    </li>
+    <li>
+      <h4>キャラクターの設定画を1枚作る</h4>
+      <p>画像AI（Nano Banana、Midjourney など）で、白背景の三面図・顔アップ・表情差分をまとめた設定画を作ります。同時に、髪・目・服・目印になる小物を書いた「キャラ定義文」をテキストで保存します。テンプレートは第5章にあります。</p>
+      <p class="out">設定画1枚と、キャラ定義文のテキスト</p>
+    </li>
+    <li>
+      <h4>各カットの開始フレームを作る</h4>
+      <p>設定画を参照画像にして、カットごとの最初の1枚を作ります。陰影は控えめにしたフラットなセル画にすると、動画にしたときに3DCG風になりにくくなります。顔は、はっきり見える大きさにします。</p>
+      <p class="out">4枚のキー画像（必要ならカットの終わりの画像も）</p>
+    </li>
+    <li>
+      <h4>動画にする</h4>
+      <p>Kling（演技・連続カット重視）か Seedance（画風を保つこと重視）に、キー画像とプロンプトを入れます。プロンプトの冒頭に「2D anime style, flat cel shading, no 3D」と書き、カメラの動きは1つ、キャラの動きは1〜2つまでにします。雛形は第6章にあります。1カットにつき何回か生成して、いちばん良いものを選びます。</p>
+      <p class="out">4本の短い動画クリップ</p>
+    </li>
+    <li>
+      <h4>音を付ける</h4>
+      <p>曲は Suno などで作ります。セリフは、動画AIの音声生成を使うか、音声合成で作った声を口パク合わせのツール（Hedra、HeyGen など）で合わせます。<strong>実在の声優や人物に似せた声は使いません。</strong></p>
+      <p class="out">曲・セリフ・効果音の音声ファイル</p>
+    </li>
+    <li>
+      <h4>編集して書き出す</h4>
+      <p>CapCut、Premiere Pro、DaVinci Resolve などでつなぎ、字幕を入れます。必要なら高解像度化します（第8章）。収益化や仕事で使うなら、<strong>有料プランで生成したテイクだけ</strong>を使います。</p>
+      <p class="out">30秒の完成動画</p>
+    </li>
+  </ol>
+
+  <div class="box warn">
+    <p class="box-title">ルートAでつまずきやすい点</p>
+    <ul>
+      <li>無料プランの出力には透かしが入ったり、商用で使えなかったりすることがあります。透かしを消しても利用条件は変わりません。</li>
+      <li>良いテイクは、すぐにダウンロードして保存します。下書きが想定より早く消えたという報告があります。</li>
+      <li>既存のアニメ作品のキャラクターは、多くのサービスで生成が制限されています。制限をかいくぐる工夫はしないでください（第10章）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= 第4章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第4章</p>
+  <h2>ルートB：ComfyUI＋Wan 2.2 で作る</h2>
+  <p class="lead">ComfyUI は、画像や動画の生成手順をノード（部品）をつないで組み立てる無料のツールです。ここでは、アニメ用途で定番になっている Wan 2.2 の image to video を使います。</p>
+
+  <ol class="steps">
+    <li>
+      <h4>環境を用意する</h4>
+      <p>VRAM 12GB以上（快適なのは24GB）のGPUを積んだPCに ComfyUI を入れます。手元にGPUがなければ、RunPod などのクラウドGPUや Comfy Cloud を使います。まず Hugging Face の Spaces にある Wan 2.2 のデモで、数秒の動画を試して挙動をつかむのも手です（無料枠では長い動画は途中で止まることがあります）。</p>
+    </li>
+    <li>
+      <h4>キー画像を作る</h4>
+      <p>第3章と同じく、設定画と開始フレームを作ります。ローカルの画像モデルを使う場合は、ライセンスを確認します（第10章。モデルによっては商用利用が禁止されています）。</p>
+    </li>
+    <li>
+      <h4>公式テンプレートを読み込む</h4>
+      <p>ComfyUI のテンプレート一覧で「Wan2.2 14B I2V」を開きます。VRAM が足りなければ、軽量化したモデル（GGUF の Q4〜Q6、または fp8）に差し替えます。</p>
+    </li>
+    <li>
+      <h4>高速化する</h4>
+      <p>lightx2v 系の「4ステップ蒸留LoRA」を使うと、生成が大幅に速くなります。日本の作例では、これを Low Noise 側のモデルに当て、CFG を 1.0 にして回しています。Kijai 氏の ComfyUI-WanVideoWrapper を使う場合は、Block Swap（モデルの一部をメインメモリに逃がす機能）で VRAM 使用量を調整します。</p>
+    </li>
+    <li>
+      <h4>アニメ調を固定する</h4>
+      <p>Civitai などで配布されているアニメ調のLoRAを組み合わせます。Wan 2.2 の 14B モデルは High Noise と Low Noise の2本構成なので、LoRAも2本セットで読み込むのが基本です。キャラの見た目を固定したい場合は、キャラ専用のLoRAを学習させます。</p>
+    </li>
+    <li>
+      <h4>動きを制御する</h4>
+      <table class="t-plain">
+        <thead><tr><th style="width:30%">やりたいこと</th><th>使う機能</th></tr></thead>
+        <tbody>
+          <tr><td>1枚の絵を動かす</td><td>I2V（image to video）</td></tr>
+          <tr><td>カットとカットをつなぐ</td><td>FLF2V（開始フレームと終了フレームを指定）</td></tr>
+          <tr><td>ダンスや演技の動きを借りる</td><td>Wan 2.2 Animate（参考動画からポーズを読み取り、キャラを動かす。アニメ調の参考動画を選ぶと崩れにくい）</td></tr>
+          <tr><td>ポーズ・奥行き・輪郭で制御する</td><td>VACE</td></tr>
+        </tbody>
+      </table>
+    </li>
+    <li>
+      <h4>仕上げる</h4>
+      <p>SeedVR2 で高解像度化し、RIFE や GMFSS Fortuna（アニメ向けの補間モデル）で補間するか、逆に2コマ打ちに間引きます（第8章）。最後に編集ソフトで音を付けます。</p>
+    </li>
+  </ol>
+
+</section>
+
+<!-- ======================= 第5章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第5章</p>
+  <h2>キャラクターを揃える</h2>
+  <p class="lead">カットごとに顔や服が変わってしまうのが、AIアニメでいちばん多い悩みです。作り手の間で共有されている対策は、<strong>①設定画を全カットの参照にする、②同じキャラ定義文を毎回まるごと入れる、③開始フレームで顔をはっきり見せる</strong>、の3つの組み合わせです。</p>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレート1　キャラ定義文<span>毎回、全文をそのまま貼る</span></div>
+<pre>【キャラ定義：（名前）】
+年齢・体格：（例：16歳くらい、小柄）
+髪：（色／長さ／形　例：肩までの黒髪ボブ、前髪は眉の上でそろえる）
+目：（色／形　例：大きめのつり目、濃い青）
+服装：（上／下／靴を色つきで　例：白いセーラー服、紺のスカート、茶色のローファー）
+目印：（必ず映る特徴を1〜2個　例：左耳の赤いヘアピン）
+絵柄：2Dアニメ、フラットなセル画、はっきりした主線</pre>
+  </div>
+  <p>特徴は3〜5個に絞り、各カットの出来上がりを確認するときのチェック項目にもします。細かく書きすぎると、かえって顔が崩れやすいという指摘があります。似なくなったら、まず「設定画を参照に入れ忘れていないか」「定義文を毎回同じ全文で入れているか」を確かめます。</p>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレート2　設定画（キャラシート）を作るプロンプト<span>画像生成AI向け</span></div>
+<pre>次のキャラクターの設定画を1枚の画像で作ってください。
+・全身の三面図（正面・横・後ろ）。直立して、表情は無表情
+・顔のクローズアップ（正面）と、表情差分（笑顔・怒り・驚き）
+・背景は白、影は最小限、フラットなセル画
+・このあとの制作すべての参照に使うため、高解像度で、線をはっきりと
+・横長（3:2）
+キャラクター：（テンプレート1のキャラ定義文を貼る）</pre>
+  </div>
+  <p class="small">背景や強い影を入れるほど、参照としての精度が下がるといわれています。</p>
+
+  <h3>参照画像を選ぶコツ</h3>
+  <ul>
+    <li>両目が見えていて、照明が均一で、顔が手や前髪で隠れていない画像を選ぶ。</li>
+    <li>複数の参照を入れられるサービスでは、正面・斜め（3/4）・横顔・全身を入れるとズレが減る。</li>
+    <li>参照画像から絵柄だけを借りたいときは、場面や小物まで写されないように、次の一文を足す。<br><span class="en">Use the reference image only for the drawing style. Do NOT reproduce its scene, objects, furniture or layout.</span></li>
+  </ul>
+
+  <h3>動画にするときのコツ</h3>
+  <ul>
+    <li>開始フレームでは、目が見えるくらいの大きさで顔を映す。</li>
+    <li>カメラを開始フレームより寄せない。首振りなどの動きは小さめにする。</li>
+    <li>開始・終了フレームを指定するモードでは、プロンプトより開始画像の構図が優先される。構図は画像で決める。</li>
+  </ul>
+
+</section>
+
+<!-- ======================= 第6章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第6章</p>
+  <h2>動画化プロンプトの書き方</h2>
+  <p class="lead">AIアニメで最も多い失敗は、セル画だった絵が途中から3DCG風に変わってしまう「3D化（3D drift）」です。平面的なアニメ絵に立体的なカメラワークを指示すると、絵柄が崩れやすくなります。</p>
+
+  <div class="tpl">
+    <div class="tpl-head">テンプレート3　動画化プロンプトの雛形<span>英語で書く。［ ］の中を差し替える</span></div>
+<pre class="en-block">2D anime style, flat cel shading, hand-drawn animation, clean line art.
+[Shot] medium shot of [character name], [ONE action: she turns her head and smiles softly].
+[Camera] static camera.
+[Pace] slow, smooth motion.
+[Keep] same character design as the reference image, consistent face and outfit.
+[Avoid] no 3D rendering, no CGI look, no realistic lighting, no cuts, no zoom.</pre>
+  </div>
+  <p class="small">日本語訳：2Dアニメ調、フラットなセル画、手描きアニメ、きれいな主線。［ショット］〇〇のミディアムショット、［動きは1つ：振り向いて静かに笑う］。［カメラ］固定。［速さ］ゆっくり、なめらかに。［維持］参照画像と同じキャラデザイン、顔と服を一定に。［避ける］3Dレンダリング、CG感、リアルな照明、カット切り替え、ズームはなし。</p>
+
+  <table>
+    <thead><tr><th style="width:20%">目的</th><th style="width:45%">書き方の例</th><th>補足</th></tr></thead>
+    <tbody>
+      <tr><td>2Dを固定する</td><td><span class="en">2D anime style, flat cel shading, hand-drawn animation</span></td><td>全カットで同じ一文を先頭に置く</td></tr>
+      <tr><td>3D化を止める</td><td><span class="en">no 3D rendering, no 3D CGI look, no game-style rendering</span></td><td>してほしくないことを明記する</td></tr>
+      <tr><td>カメラ</td><td><span class="en">static camera</span> ／ <span class="en">slow parallax</span> ／ <span class="en">side-tracking</span></td><td>1カットに1つ。回り込み（orbit）、速いドリー、360度回転は避ける。1回で30秒以上撮れるモデルの長いワンテイクでは、時間ごとにショットを指定する作例もある</td></tr>
+      <tr><td>視点の固定</td><td><span class="en">no cuts, no zoom, natural head movement</span></td><td>カメラにさせないことを書く</td></tr>
+      <tr><td>作画らしさ</td><td><span class="en">smear frames, timing variation, expressive in-betweens</span> ／ <span class="en">hand-drawn key animation on 2s</span></td><td>アニメの技法名で頼む</td></tr>
+      <tr><td>崩れを防ぐ</td><td><span class="en">slow, smooth</span> など速さを指定</td><td>1プロンプト1アクション。動きの強さの設定があれば1段下げる</td></tr>
+    </tbody>
+  </table>
+
+  <h3>キー画像の段階で気をつけること</h3>
+  <ul>
+    <li><strong>強い陰影を付けない。</strong>リアルな陰影のあるアニメ絵は、動画AIが立体として解釈し、3D化しやすくなるという検証があります。</li>
+    <li><strong>3DCGっぽい質感の言葉を避ける。</strong>光の反射、つや、結晶のきらめきなどは3D化を招きやすいとされます。</li>
+    <li><strong>動きの指示はアニメ的に省略する。</strong>「呼吸に合わせて肩が上下する」のような細かすぎる指示より、大きな動きを1つ書く方がアニメらしくなります。</li>
+  </ul>
+
+  <div class="box note">
+    <p class="box-title">日本語と英語の使い分け</p>
+    <p>日本の作り手も、動画AIに渡す絵柄やカメラの指定は英語で書き、日本語は脚本・カット表・キャラ定義を作る段階で使う人が多いようです（日英を同じ条件で比べた検証は見つかっていません）。カット表を日本語で作り、「各カットの動画プロンプトを、上の雛形の形式で英語にして」と LLM に頼むと手早く進められます。</p>
+  </div>
+</section>
+
+<!-- ======================= 第7章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第7章</p>
+  <h2>よくある失敗と対処</h2>
+  <table>
+    <thead><tr><th style="width:24%">症状</th><th style="width:30%">よくある原因</th><th>対処</th></tr></thead>
+    <tbody>
+      <tr><td>途中で3DCG風になる</td><td>立体的なカメラワーク、キー画像の強い陰影、質感の言葉</td><td>プロンプトの冒頭で2Dを指定し、3D化を禁止する。カメラ移動を減らす。キー画像の陰影を減らして作り直す</td></tr>
+      <tr><td>顔が別人になる</td><td>顔が小さい開始フレーム、大きな動き、長いカット、参照の入れ忘れ</td><td>顔がはっきり見える開始フレームにする。寄りすぎない。動きを小さくし、カットを短くする。キャラ定義文を全文で入れる</td></tr>
+      <tr><td>カットの境目で顔が変わる</td><td>カットごとに別々に生成している</td><td>長く生成できるモデルでは、まとめて1回で生成した方が揃うという報告もある。終了フレームを次のカットの開始フレームにする</td></tr>
+      <tr><td>口の動きが合わない</td><td>後から付けた声と映像のずれ</td><td>動画AIの音声生成を使うか、口パク合わせのツールを使う。口元が見える構図にする</td></tr>
+      <tr><td>線がちらつく</td><td>1コマずつ画像用のアップスケーラーをかけた</td><td>動画用の高解像度化ツールを使い、最後にブレ補正をかける。2コマ打ちに間引くのも効果的</td></tr>
+      <tr><td>補間でぐにゃっとする</td><td>差の大きいコマの間を補間した</td><td>補間を弱めるか、やめる。アニメ向けの補間モデル（GMFSS Fortuna など）を使う</td></tr>
+      <tr><td>良いテイクが消えた</td><td>下書きの保存期限</td><td>良いものはその場でダウンロードする</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box done">
+    <p class="box-title">「選ぶ」のも作業のうち</p>
+    <p>同じ設定でも、生成するたびに結果は変わります。上手な作り手ほど、1カットを何回か生成して、いちばん良いものを選んでいます。「1回で決まらないのが普通」と考えて、時間と予算を見ておきましょう。</p>
+  </div>
+  <div class="box note">
+    <p class="box-title">顔や服の崩れを減らす、いちばん安上がりな対策</p>
+    <p>登場人物や衣装が増えるほど、揃える対象が増えます。ある作り手は「3人×4シーズン＝12衣装」の案を、一貫性が崩れるリスクが大きいとして見送りました。最初は<strong>キャラ1人・衣装1着</strong>で作るのがおすすめです。ローカル（ルートB）では、参照画像の代わりにキャラ専用のLoRAで見た目を固定する方法もあります。</p>
+  </div>
+</section>
+
+<!-- ======================= 第8章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第8章</p>
+  <h2>音と仕上げ</h2>
+
+  <h3>セリフ</h3>
+  <ul>
+    <li><strong>動画AIの音声生成を使う</strong>：Kling（3.0以降）などは、日本語を含むセリフを映像と一緒に生成できます。</li>
+    <li><strong>声を別に作って口を合わせる</strong>：音声合成で作った声を、Hedra や HeyGen などの口パク合わせツールで映像に合わせます。</li>
+    <li>日本語のキャラ声で定番だった「にじボイス」は、2026年2月にサービスを終了しました。</li>
+    <li><strong>実在の声優・俳優に似せた声は使わないでください。</strong>2026年10月には、日本俳優連合が声の生成AIに関するガイドラインを公表し、本人の書面での同意を求めています。</li>
+  </ul>
+
+  <h3>音楽・効果音</h3>
+  <ul>
+    <li>曲は Suno などで作ります。MVでは、Suno の「Get Stems」でボーカルだけを取り出し、口パク合わせに使う作り方が共有されています。</li>
+    <li>効果音は ElevenLabs などで作れます。</li>
+  </ul>
+
+  <h3>高解像度化と補間</h3>
+  <ul>
+    <li><strong>高解像度化</strong>は、動画用のモデル（SeedVR2 など）を使います。1コマずつ画像用のツールをかけると、シャープさがばらついてちらつきが増えることがあります。</li>
+    <li><strong>補間</strong>（コマを増やして動きをなめらかにする処理）には RIFE や、アニメ向けの GMFSS Fortuna があります。</li>
+    <li>高解像度化と補間のどちらを先にするかは、ガイドによって逆で、決まった答えはありません。両方試して見比べてください。</li>
+  </ul>
+
+  <div class="box note">
+    <p class="box-title">アニメらしさは「コマを減らす」ことで出る場合がある</p>
+    <p>手描きのアニメは、1秒24コマの中で同じ絵を2コマずつ使う「2コマ打ち」（1秒12枚相当）が基本です。AI動画を60fpsにヌルヌル補間すると、かえって「AIっぽさ」が強まることがあります。逆に<strong>24fpsを基準にして2コマ打ちに間引く</strong>と、ちらつきの多い中間のコマが捨てられ、アニメらしい見た目になります。</p>
+  </div>
+
+  <h3>編集</h3>
+  <p>CapCut、Premiere Pro、DaVinci Resolve でカットをつなぎ、字幕や効果音を入れます。カット表（第3章）の順番どおりに並べ、セリフと口の動きが合っているか、最後に通しで確認します。</p>
+</section>
+
+<!-- ======================= 第9章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第9章</p>
+  <h2>時間とお金の目安</h2>
+  <p class="lead">制作時間の見積もりは、作り手や作品の求める水準によって大きく変わります。公開されている見積もりを並べると、次のとおりです。</p>
+  <table>
+    <thead><tr><th style="width:32%">作品の規模</th><th style="width:30%">時間の目安</th><th>出典の種類</th></tr></thead>
+    <tbody>
+      <tr><td>1分（約20カット）</td><td>約15時間<br><span class="small">1カット30分×20カット＋編集</span></td><td>AIアニメの工数を公開している作り手の見積もり</td></tr>
+      <tr><td>1分（作り込んだ作品）</td><td>平均40時間</td><td>同上</td></tr>
+      <tr><td>1分（静止画中心、一発採用）</td><td>約1.5時間</td><td>作り手の体験記</td></tr>
+      <tr><td>30秒のトレーラー</td><td>4〜6時間<br><span class="small">うち動画生成が約90分</span></td><td>海外の制作ガイド</td></tr>
+      <tr><td>3分の短編</td><td>集中作業で20〜30時間<br><span class="small">生成費 約75〜160ドル</span></td><td>サービス提供企業の見積もり</td></tr>
+    </tbody>
+  </table>
+  <p>静止画を中心に、出てきたものをそのまま使えば1〜2時間で作れます。キャラの一貫性、口パク、手直しまで詰めると、1分あたり15〜40時間かかります。時間の大半は<strong>生成し直しと、良いテイクを選ぶ作業</strong>に使われます。生成回数や採用率を実際に測ったデータは見つかっていません。</p>
+
+  <h3>お金の目安</h3>
+  <table class="t-plain">
+    <thead><tr><th style="width:32%">項目</th><th>目安（2026年12月時点の公開情報。要確認）</th></tr></thead>
+    <tbody>
+      <tr><td>Kling Pro プラン</td><td>月26〜33ドル程度で約3,000クレジット。1080p・音声つき10秒なら約25本分</td></tr>
+      <tr><td>複数モデルが使えるサービス</td><td>月9〜35ドル程度から。主力の動画モデルは上位プランからのことが多い</td></tr>
+      <tr><td>クラウドGPU（ルートB）</td><td>RunPod の RTX 5090 が1時間約1.4ドル、H100 が1時間約2.9〜4.4ドル。Wan 2.2 の720p・5秒をホスト型で生成すると1回約0.3ドル</td></tr>
+      <tr><td>自分のPC（ルートB）</td><td>VRAM 12GB以上、快適に使うなら24GB（RTX 4090 クラス）</td></tr>
+    </tbody>
+  </table>
+  <div class="box note">
+    <p class="box-title">最初の1本の予算の立て方</p>
+    <p>ルートAなら、まず1か月だけ1つのサービスの有料プランに入り、30秒・4カットを作ってみるのがおすすめです。1カットを何回生成したか、メモしておきましょう。次の作品の予算と時間を見積もる、いちばん確かな材料になります。</p>
+  </div>
+</section>
+
+<!-- ======================= 第10章 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">第10章</p>
+  <h2>公開前の権利チェックリスト</h2>
+  <p class="lead">作った動画を公開・収益化する前に、次の項目を確認してください。これは法的な判断ではなく、トラブルの可能性を下げるための目安です。判断に迷うときは、専門家に相談してください。</p>
+
+  <ul class="check">
+    <li>キャラクターは自分で作ったオリジナルか<small>既存作品のキャラクター・ロゴ・名前を使っていない。参照画像にも他人の作品を使っていない</small></li>
+    <li>タイトル・説明文・プロンプト例に「（作品名・スタジオ名・作家名）風」と書いていない</li>
+    <li>商用で使う素材は、有料プランで生成したものか<small>無料プランの出力は、商用不可だったり透かしが入ったりすることがある</small></li>
+    <li>透かしを消していない<small>消しても利用条件は変わらない</small></li>
+    <li>画像モデル・LoRA のライセンスを、元のモデルまでさかのぼって確認した</li>
+    <li>実在の声優・俳優・人物の声や顔に似せていない</li>
+    <li>使ったツールと、AIを使ったことを、概要欄やキャプションで明記した</li>
+    <li>生成した日の各サービスの利用規約ページを保存した</li>
+    <li>YouTube などで、同じ型の動画を量産していないか確認した</li>
+  </ul>
+
+  <h3>背景にある出来事（2026年12月時点）</h3>
+  <ul>
+    <li><strong>日本の著作権の考え方</strong>：AIの学習段階は著作権法第30条の4で広く認められていますが、生成した物を使う段階では、通常の著作物と同じく「似ているか（類似性）」「元の作品に依拠しているか（依拠性）」で侵害かどうかが判断される、というのが文化庁の整理です（2024年公表の「AIと著作権に関する考え方」など）。</li>
+    <li><strong>摘発の例</strong>：2025年1月、生成AIで作った有名アニメのキャラクターのポスターを販売した人たちが書類送検されました。</li>
+    <li><strong>動画AIをめぐる動き</strong>：2025年10月、政府が Sora 2 について OpenAI に対応を求めました。2026年2月には、Seedance 2.0 で有名キャラクターの動画が広まったことを受け、政府が事業者に是正を求め、<strong>利用者も責任を問われうる</strong>と注意を呼びかけました。</li>
+    <li><strong>声</strong>：2026年10月、日本俳優連合が声の生成AIに関するガイドラインを公表しました。</li>
+    <li><strong>プラットフォーム</strong>：YouTube は、AIを使うこと自体を収益化の対象外にはしていません。ただし、同じ型を繰り返す量産型の動画（inauthentic content）は収益化の対象外です。TikTok は、AI生成を示すメタデータがある動画に自動でラベルを付けます。</li>
+    <li><strong>評判</strong>：2026年4月には、アニメ制作会社が生成AIの使用を事前に知らせずに公開し、批判を受けて差し替えた例がありました。<strong>AIを使ったことを最初から明記するかどうか</strong>で、受け止められ方は大きく変わります。</li>
+  </ul>
+
+  <h3>アニメ画像モデルのライセンス（例）</h3>
+  <table>
+    <thead><tr><th style="width:30%">モデル</th><th>商用利用（モデル配布ページの記載。要確認）</th></tr></thead>
+    <tbody>
+      <tr><td>Animagine XL 4.0</td><td>条件付きで可（CreativeML Open RAIL++-M）</td></tr>
+      <tr><td>NoobAI XL</td><td>収益化を含む商用利用を禁止</td></tr>
+      <tr><td>Illustrious XL</td><td>商用での使用を推奨しないとしている</td></tr>
+      <tr><td>Wan 2.2・Index-AniSora</td><td>Apache 2.0 で可</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= 付録 ======================= -->
+<section class="chapter">
+  <p class="chapter-no">付録</p>
+  <h2>情報が食い違っている点と、主な出典</h2>
+  <p>次の項目は、情報源によって内容が異なっていたか、公式情報で確認できなかったものです。記事や作品で触れるときは、公式ページで確認してください。</p>
+  <table class="t-plain">
+    <thead><tr><th style="width:26%">項目</th><th>食い違い・未確認の内容</th></tr></thead>
+    <tbody>
+      <tr><td>Sora の終了</td><td>2026年3月の終了発表は複数の報道で確認できたが、終了日など詳細は OpenAI 公式で要確認</td></tr>
+      <tr><td>MiniMax H3</td><td>Web サービス（Hailuo 03）として提供。モデル本体の公開も報じられているが、ライセンスに地域の除外があるとの報道もある</td></tr>
+      <tr><td>Kling 4.0・4.5</td><td>4.0 の4K対応の時期、4.5 正式版の時期と料金は未確定</td></tr>
+      <tr><td>Seedance 2.5</td><td>4K対応とAPI提供の状況について、報道が分かれている</td></tr>
+      <tr><td>料金全般</td><td>同じプランでも記事によって金額が異なる。日本円の価格は未確認</td></tr>
+      <tr><td>Wan の公開範囲</td><td>公式に重みが公開されているのは 2.2 まで。それ以降をオープンとする記事は公式で確認できなかった</td></tr>
+      <tr><td>商用条件</td><td>Kling の無料プランの出力を商用に使えるかは資料によって異なる。Vidu の商用条件は確認できなかった</td></tr>
+    </tbody>
+  </table>
+
+  <h3>主な出典</h3>
+  <ol class="sources">
+    <li><span>Wan 2.2（公式GitHub）</span> https://github.com/Wan-Video/Wan2.2</li>
+    <li><span>ComfyUI 公式ドキュメント：Wan 2.2</span> https://docs.comfy.org/tutorials/video/wan/wan2_2</li>
+    <li><span>ComfyUI 公式ドキュメント：Wan 2.2 Animate</span> https://docs.comfy.org/tutorials/video/wan/wan2-2-animate</li>
+    <li><span>Kijai / ComfyUI-WanVideoWrapper</span> https://github.com/kijai/ComfyUI-WanVideoWrapper</li>
+    <li><span>Bilibili / Index-AniSora</span> https://github.com/bilibili/Index-anisora</li>
+    <li><span>ComfyUI-Frame-Interpolation</span> https://github.com/Fannovel16/ComfyUI-Frame-Interpolation</li>
+    <li><span>Kling 4.5 Preview（Kling 公式ブログ）</span> https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</li>
+    <li><span>Seedance 2.5（ByteDance Seed 公式ブログ）</span> https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5</li>
+    <li><span>Kling 4.0 のアニメ検証（Animey）</span> https://www.animey.ai/blog/kling-4-anime-test</li>
+    <li><span>Kling の料金（CloudZero）</span> https://www.cloudzero.com/blog/kling-ai-pricing/</li>
+    <li><span>Sora 終了の報道（Axios）</span> https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app</li>
+    <li><span>アニメ動画での Seedance と Kling の比較（note）</span> https://note.com/ai_mitsukaru/n/na58654b1f71b</li>
+    <li><span>Kling で3D化を防ぐ検証（note：ReeX Japan）</span> https://note.com/reex_japan/n/n7acc618c13bf</li>
+    <li><span>AIアニメの工数（note：yachimat）</span> https://note.com/yachimat/n/n5390c9c3900e</li>
+    <li><span>Claude Code で動画制作を進行する方法（Zenn）</span> https://zenn.dev/horatjp/articles/ai-video-with-claude-code</li>
+    <li><span>AIアニメの制作ワークフロー（poke-ani）</span> https://poke-ani.com/ai-anime-production-workflow/</li>
+    <li><span>AI動画のキャラ一貫性（PixAI ブログ）</span> https://blog.pixai.art/en/character-consistency-in-ai-video/</li>
+    <li><span>Seedance の複数参照の使い方（seedancetips）</span> https://seedancetips.com/guides/seedance-2-omni-reference/</li>
+    <li><span>AI動画のちらつき対策（loopsprite）</span> https://loopsprite.com/extract/guide-fix-ai-video-flicker</li>
+    <li><span>Wan 2.2 用アニメ調LoRA（Civitai）</span> https://civitai.com/models/2222779/anime-style-wan-22-i2v</li>
+    <li><span>RunPod 料金</span> https://www.runpod.io/pricing</li>
+    <li><span>文化庁「AIと著作権」</span> https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html</li>
+    <li><span>生成AIポスター販売の書類送検（神奈川新聞）</span> https://www.kanaloco.jp/news/social/case/article-1142687.html</li>
+    <li><span>Sora 2 をめぐる政府の対応（PC Watch）</span> https://pc.watch.impress.co.jp/docs/news/2054385.html</li>
+    <li><span>にじボイスの終了（PC Watch）</span> https://pc.watch.impress.co.jp/docs/news/2065958.html</li>
+    <li><span>日本俳優連合の生成AIガイドライン（報道）</span> https://www.ben54.jp/news/4020</li>
+    <li><span>YouTube の inauthentic content の更新（Tubefilter）</span> https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/</li>
+    <li><span>Animagine XL 4.0（Hugging Face）</span> https://huggingface.co/cagliostrolab/animagine-xl-4.0</li>
+    <li><span>NoobAI XL（Hugging Face）</span> https://huggingface.co/Laxhar/noobai-XL-1.0</li>
+  </ol>
+  <p class="small">出典の多くは2026年12月18日時点で検索結果の要約から確認したもので、一部はページ本文を直接確認できていません。</p>
+
+  <div class="back">
+    <p><strong>このガイドについて</strong></p>
+    <p class="small">利用条件：個人利用、社内利用、学習目的での利用ができます。ファイルの再配布、販売、内容をほぼそのまま使った別商品の販売はできません。これは正式な規約の前の暫定版です。</p>
+    <p class="small">誤りのご指摘は、note の「クリエイターへのお問い合わせ」からお送りください：https://note.com/life_to_ai/message</p>
+    <p class="small">最新版と、ほかの無料配布物：https://www.ai-compass-journal.com/free</p>
+  </div>
+</section>
+
+</body>
+</html>
