@@ -9,13 +9,16 @@ type PromptCopyProps = {
   titleId: string;
   /** 依頼文ではなく設定を渡すときに指定する。文字を等幅にし、案内の言葉を替える */
   settings?: boolean;
+  /** 設定を渡すときの案内の言葉 */
+  locale?: "ja" | "en";
 };
 
 /**
  * 依頼文と、そのコピー用ボタン。
  * コピーできない環境では依頼文を選択した状態にする。入力や操作はどこにも送信しない。
  */
-export function PromptCopy({ text, titleId, settings = false }: PromptCopyProps) {
+export function PromptCopy({ text, titleId, settings = false, locale = "ja" }: PromptCopyProps) {
+  const english = settings && locale === "en";
   const blockRef = useRef<HTMLPreElement>(null);
   const [state, setState] = useState<"idle" | "copied" | "selected">("idle");
 
@@ -47,13 +50,13 @@ export function PromptCopy({ text, titleId, settings = false }: PromptCopyProps)
       <div className="tm-prompt-foot">
         <span role="status">
           {state === "copied"
-            ? settings ? "コピーしました。" : "コピーしました。続けてメモを貼り付けてください。"
+            ? english ? "Copied." : settings ? "コピーしました。" : "コピーしました。続けてメモを貼り付けてください。"
             : state === "selected"
-              ? `${settings ? "設定" : "依頼文"}を選択しました。コピーの操作をしてください。`
+              ? english ? "Selected. Now copy it." : `${settings ? "設定" : "依頼文"}を選択しました。コピーの操作をしてください。`
               : ""}
         </span>
         <button type="button" onClick={copy} aria-describedby={titleId} data-state={state}>
-          {settings ? "設定をコピー" : "依頼文をコピー"}
+          {english ? "Copy settings" : settings ? "設定をコピー" : "依頼文をコピー"}
         </button>
       </div>
     </div>

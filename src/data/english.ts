@@ -30,6 +30,11 @@ export const englishPages: EnglishPage[] = [
     text: "One shared test per field, the pricing basis of each candidate, and a cost estimate you can save as CSV.",
   },
   {
+    href: "/en/tools/ai-approval",
+    title: "Approval settings for Claude Code and Codex",
+    text: "Pick what the AI may do without asking, and copy a settings file. No sign-up.",
+  },
+  {
     href: "/en/works",
     title: "Works and stores",
     text: "Films, music, narration and 3D assets we made, with players and store links.",
