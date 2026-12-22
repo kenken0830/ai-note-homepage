@@ -23,6 +23,7 @@ const ROUTE_CONFIG: Record<
   "/tools/elevenlabs": { priority: 0.5, changeFrequency: "monthly" },
   "/tools/meshy": { priority: 0.5, changeFrequency: "monthly" },
   "/tools/statistics-formula": { priority: 0.5, changeFrequency: "monthly" },
+  "/tools/ai-approval": { priority: 0.7, changeFrequency: "monthly" },
   "/tools/payment-check": { priority: 0.5, changeFrequency: "monthly" },
   "/prompts": { priority: 0.7, changeFrequency: "monthly" },
   "/workflows": { priority: 0.7, changeFrequency: "monthly" },
