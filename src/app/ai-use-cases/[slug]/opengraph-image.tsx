@@ -137,7 +137,7 @@ export default async function OgImage({ params }: RouteProps) {
                 borderRadius: 8,
               }}
             >
-              難易度: {difficulty}
+              {`難易度: ${difficulty}`}
             </div>
           ) : null}
           {time ? (
@@ -152,7 +152,7 @@ export default async function OgImage({ params }: RouteProps) {
                 borderRadius: 8,
               }}
             >
-              試す時間: {time}
+              {`試す時間: ${time}`}
             </div>
           ) : null}
           <div

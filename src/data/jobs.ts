@@ -10,7 +10,7 @@ import { fields } from "@/data/comparisonLibrary";
  * - 価格、実測値、更新日はここに書かない。各ページのデータを正とする。
  */
 
-export type JobKind = "手順" | "比較" | "記事" | "計算ツール";
+export type JobKind = "手順" | "比較" | "記事" | "計算ツール" | "設定ツール";
 
 export type JobEntry = {
   id: string;
@@ -129,6 +129,13 @@ export const adBearingArticles: JobEntry[] = [
 
 /** 登録なしで使える計算ツール。 */
 export const calculators: JobEntry[] = [
+  {
+    id: "ai-approval",
+    job: "AIの確認を、必要な所だけにする",
+    gain: "任せる仕事と毎回聞く仕事を選ぶと、Claude CodeとCodexの設定ができます。",
+    href: "/tools/ai-approval",
+    kind: "設定ツール",
+  },
   {
     id: "payment-check",
     job: "請求額と入金額を照らし合わせる",

@@ -2548,6 +2548,14 @@ progress::-moz-progress-bar {
   white-space: pre-wrap;
 }
 
+.tm-prompt pre.is-settings {
+  max-height: 26rem;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
 .tm-prompt-foot {
   display: flex;
   flex-wrap: wrap;
