@@ -11,7 +11,10 @@ const canonical = "/tools/ai-approval";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical },
+  alternates: {
+    canonical,
+    languages: { ja: canonical, en: "/en/tools/ai-approval", "x-default": canonical },
+  },
   openGraph: { title, description, url: canonical, locale: "ja_JP", type: "website" },
   twitter: { title, description },
 };
@@ -105,9 +108,12 @@ export default function AiApprovalPage() {
 
         <section className="max-w-3xl space-y-3" aria-labelledby="sources-heading">
           <h2 id="sources-heading" className={h2Class}>出典</h2>
-          <p>設定の書き方は、2026年12月22日に公式の説明で確認しました。</p>
+          <p>設定の書き方は、2026年12月22日と23日に公式の説明で確認しました。</p>
           <p>
-            Claude Code 2.1.319（Windows）では、最初に選ばれている設定で5つの操作を試しました。ファイル作りは聞かれずに進みました。2通りの削除とgit pushは、承認がないと実行されず、.envは読めませんでした。MacとCodexでは、まだ実際に試していません。
+            Claude Code 2.1.319（Windows）では、最初に選ばれている設定で5つの操作を試しました。ファイル作りは聞かれずに進みました。2通りの削除とgit pushは、承認がないと実行されず、.envは読めませんでした。
+          </p>
+          <p>
+            Codex CLI 0.170.0（Windows）でも、最初に選ばれている設定で試しました。フォルダの中のファイル作りと削除は、聞かれずに進みました。.envは読めました。フォルダの外へ書く時は確認が出て、断ると実行されませんでした。コマンドからの通信は止まりました。Macと、Codexのアプリでは、まだ試していません。
           </p>
           <ul className="list-disc pl-6">
             {sources.map(([label, href]) => (

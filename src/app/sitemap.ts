@@ -30,6 +30,7 @@ const ROUTE_CONFIG: Record<
   "/updates": { priority: 0.6, changeFrequency: "weekly" },
   "/products": { priority: 0.5, changeFrequency: "monthly" },
   "/en": { priority: 0.8, changeFrequency: "weekly" },
+  "/en/tools/ai-approval": { priority: 0.7, changeFrequency: "monthly" },
   "/en/works": { priority: 0.8, changeFrequency: "weekly" },
   "/en/works/yorube": { priority: 0.8, changeFrequency: "weekly" },
   "/works/yorube": {priority:0.8,changeFrequency:"weekly"},

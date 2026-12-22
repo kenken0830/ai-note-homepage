@@ -167,10 +167,10 @@ requireCondition(
   "SITEMAP_ABOUT",
   "built entry missing",
 );
-const englishPages = ["/en", "/en/works", "/en/works/yorube"];
+const englishPages = ["/en", "/en/tools/ai-approval", "/en/works", "/en/works/yorube"];
 const englishLocations = [...builtSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => match[1]).filter((url) => url.startsWith(canonicalOrigin + "/en"));
-requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", "expected three English routes");
+requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", `expected ${englishPages.length} English routes`);
 for (const route of englishPages) {
   const url = canonicalOrigin + route;
   requireCondition(sitemapSource.includes('"' + route + '":') && englishLocations.includes(url), "SITEMAP_EN_ROUTE", route);

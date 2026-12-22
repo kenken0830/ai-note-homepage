@@ -10,10 +10,34 @@ import {
   defaultChoices,
   levelLabels,
   type Choices,
+  type Locale,
   type Os,
 } from "./approval";
 
 type Tool = "claude" | "codex";
+
+const text = {
+  ja: {
+    noscript: "設定を作るには、ブラウザで JavaScript を有効にしてください。",
+    choose: "どこまで任せますか",
+    result: "できた設定",
+    tool: "使っているAI",
+    os: "パソコンの種類",
+    place: "置き場所：作業するフォルダの中の",
+    gaps: "Codexで、選んだとおりにならない所",
+    privacy: "登録不要。選んだ内容は送信も保存もしません。",
+  },
+  en: {
+    noscript: "Turn on JavaScript in your browser to build the settings.",
+    choose: "What can it do without asking?",
+    result: "Your settings",
+    tool: "Your AI tool",
+    os: "Your computer",
+    place: "Where it goes, inside your working folder:",
+    gaps: "Where Codex will not follow your choices",
+    privacy: "No sign-up. Your choices are not sent or saved.",
+  },
+} as const;
 
 const headingClass = "text-xl font-bold leading-snug text-stone-950 sm:text-2xl";
 const optionClass =
@@ -49,7 +73,8 @@ function Options<T extends string>({
   );
 }
 
-export function ApprovalBuilder() {
+export function ApprovalBuilder({ locale = "ja" }: { locale?: Locale }) {
+  const t = text[locale];
   const [choices, setChoices] = useState<Choices>(defaultChoices);
   const [tool, setTool] = useState<Tool>("claude");
   const [os, setOs] = useState<Os>("windows");
@@ -58,22 +83,22 @@ export function ApprovalBuilder() {
   return (
     <>
       <noscript>
-        <p>設定を作るには、ブラウザで JavaScript を有効にしてください。</p>
+        <p>{t.noscript}</p>
       </noscript>
       <div className="grid rounded-[2px] border border-stone-200 bg-white lg:grid-cols-2 [@media(scripting:none)]:hidden">
         <section aria-labelledby="choose-heading" className="min-w-0 p-4 sm:p-6">
-          <h2 id="choose-heading" className={headingClass}>どこまで任せますか</h2>
+          <h2 id="choose-heading" className={headingClass}>{t.choose}</h2>
           <div className="mt-3 divide-y divide-stone-200">
             {areas.map(({ id, label, example, levels }) => (
               <fieldset key={id} className="py-3">
                 <legend className="float-left w-full pb-2 leading-6">
-                  <span className="font-bold text-stone-950">{label}</span>
-                  <span className="block text-sm">{example}</span>
+                  <span className="font-bold text-stone-950">{label[locale]}</span>
+                  <span className="block text-sm">{example[locale]}</span>
                 </legend>
                 <div className="clear-both">
                   <Options
                     name={id}
-                    options={levels.map((level) => [level, levelLabels[level]])}
+                    options={levels.map((level) => [level, levelLabels[level][locale]])}
                     value={choices[id]}
                     onChange={(level) => setChoices({ ...choices, [id]: level })}
                   />
@@ -87,9 +112,9 @@ export function ApprovalBuilder() {
           aria-labelledby="settings-heading"
           className="min-w-0 space-y-4 border-t border-stone-200 bg-stone-50 p-4 sm:p-6 lg:border-t-0 lg:border-l"
         >
-          <h2 id="settings-heading" className={headingClass}>できた設定</h2>
+          <h2 id="settings-heading" className={headingClass}>{t.result}</h2>
           <fieldset>
-            <legend className="sr-only">使っているAI</legend>
+            <legend className="sr-only">{t.tool}</legend>
             <Options
               name="tool"
               options={[["claude", "Claude Code"], ["codex", "Codex"]]}
@@ -97,33 +122,32 @@ export function ApprovalBuilder() {
               onChange={setTool}
             />
           </fieldset>
-          {isClaude && (
-            <fieldset>
-              <legend className="sr-only">パソコンの種類</legend>
-              <Options name="os" options={[["windows", "Windows"], ["mac", "Mac"]]} value={os} onChange={setOs} />
-            </fieldset>
-          )}
+          <fieldset>
+            <legend className="sr-only">{t.os}</legend>
+            <Options name="os" options={[["windows", "Windows"], ["mac", "Mac"]]} value={os} onChange={setOs} />
+          </fieldset>
           <p className="text-sm leading-6">
-            置き場所：作業するフォルダの中の{" "}
+            {t.place}{" "}
             <code className="wrap-anywhere font-bold text-stone-950">
               {isClaude ? ".claude/settings.json" : ".codex/config.toml"}
             </code>
           </p>
           <PromptCopy
             settings
+            locale={locale}
             key={tool}
-            text={isClaude ? claudeSettings(choices, os) : codexConfig(choices)}
+            text={isClaude ? claudeSettings(choices, os) : codexConfig(choices, os)}
             titleId="settings-heading"
           />
           {!isClaude && (
             <div className="border-l-4 border-[var(--shu)] pl-3 text-sm leading-6">
-              <p className="font-bold text-stone-950">Codexで、選んだとおりにならない所</p>
+              <p className="font-bold text-stone-950">{t.gaps}</p>
               <ul className="list-disc pl-5">
-                {codexGaps(choices).map((gap) => <li key={gap}>{gap}</li>)}
+                {codexGaps(choices, os, locale).map((gap) => <li key={gap}>{gap}</li>)}
               </ul>
             </div>
           )}
-          <p className="text-sm leading-6">登録不要。選んだ内容は送信も保存もしません。</p>
+          <p className="text-sm leading-6">{t.privacy}</p>
         </section>
       </div>
     </>
