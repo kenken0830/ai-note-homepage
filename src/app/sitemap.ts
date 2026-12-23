@@ -36,6 +36,7 @@ const ROUTE_CONFIG: Record<
   "/works/yorube": {priority:0.8,changeFrequency:"weekly"},
   "/tools?lang=en": {priority:0.8,changeFrequency:"weekly"},
   "/works": { priority: 0.5, changeFrequency: "monthly" },
+  "/sites": { priority: 0.7, changeFrequency: "monthly" },
   "/commission": { priority: 0.7, changeFrequency: "monthly" },
   "/about": { priority: 0.4, changeFrequency: "yearly" },
 };

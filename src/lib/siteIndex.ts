@@ -108,6 +108,13 @@ const pageEntries: SearchEntry[] = [
     keys: "3D BOOTH YouTube 映像 音楽 素材 よるべマート",
   },
   {
+    title: "調べて作ったサイト",
+    text: "補助金、粗大ごみ、退去費用、内申点など、公式の資料を比べた7つのサイト。",
+    href: "/sites",
+    kind: "作品",
+    keys: "補助金 粗大ごみ 退去費用 入学金 害獣 内申点 通信制高校 学費",
+  },
+  {
     title: "運営・編集・広告の方針",
     text: "運営者、記事の確かめ方、広告の表示、問い合わせ先。",
     href: "/about",

@@ -23,6 +23,10 @@ export const editorialDestinations = {
     href: "/commission", ja: "制作のご依頼", en: "Video & 3DCG commissions",
     description: "お店のCM、商品の3DCG動画、曲のMVを頼む。",
   },
+  sites: {
+    href: "/sites", ja: "調べて作ったサイト", en: "Research sites",
+    description: "補助金、粗大ごみ、退去費用など、公式の資料を比べた7つのサイトを見る。",
+  },
   media: {
     href: "/media", ja: "メディア", en: "Media",
     description: "運営する読み物と動画チャンネルを探す。",
@@ -56,7 +60,7 @@ export const footerReferences = [
 export const footerGroups = [
   { id: "find", ja: "探す", en: "Find", destinations: ["cases", "tools", "start"], references: ["/library"] },
   { id: "read", ja: "読む・使う", en: "Read & use", destinations: ["updates"], references: ["/guides", "/prompts", "/workflows"] },
-  { id: "site", ja: "このサイト", en: "This site", destinations: ["works", "commission", "products", "media"], references: ["/about", "/legal"] },
+  { id: "site", ja: "このサイト", en: "This site", destinations: ["works", "sites", "commission", "products", "media"], references: ["/about", "/legal"] },
 ] as const satisfies readonly {
   id: string;
   ja: string;

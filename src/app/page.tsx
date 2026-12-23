@@ -367,6 +367,9 @@ export default function Home() {
               <Link href="/works/yorube" className="tm-link tm-link-row">
                 コンビニ内装キットの配置を試す<span aria-hidden="true">→</span>
               </Link>
+              <Link href="/sites" className="tm-link tm-link-row">
+                公式の資料をAIと調べて作った7つのサイトを見る<span aria-hidden="true">→</span>
+              </Link>
             </p>
           </div>
         </div>
