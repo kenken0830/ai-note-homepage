@@ -8,8 +8,8 @@ import { guideDestinations } from "@/data/comparisonGuides";
 const commission = guideDestinations.find((item) => item.id === "commission");
 
 export const metadata: Metadata = {
-  title: "個別相談・導入支援は停止中",
-  description: "個別相談と法人導入支援は現在停止しています。",
+  title: "ご依頼の受付状況",
+  description: "AIの個別相談と法人導入支援は停止中です。映像と3DCGの制作は受け付けています。",
   alternates: { canonical: "/consulting" },
   robots: { index: false, follow: false },
 };
@@ -18,11 +18,11 @@ export default function ConsultingPage() {
   return (
     <main>
       <PageHero
-        eyebrow="個別相談"
-        title="個別相談・導入支援は現在停止しています。"
-        description="個別の相談や導入支援は受け付けていません。いま入手できる無料キットと販売中の商品は、商品一覧にまとめています。"
-        primaryCta={{ label: "商品一覧へ", href: "/products", trackingId: "consulting_hero_products" }}
-        secondaryCta={{ label: "無料キットを見る", href: "/free", trackingId: "consulting_hero_free", eventName: "free_kit_click" }}
+        eyebrow="ご依頼"
+        title="AIの個別相談・導入支援は停止中です。映像と3DCGの制作は受け付けています。"
+        description="お店のCM、商品の3DCG動画、曲のMVは「制作のご依頼」から頼めます。無料キットと販売中の商品は、商品一覧にまとめています。"
+        primaryCta={{ label: "制作のご依頼を見る", href: "/commission", trackingId: "consulting_hero_commission" }}
+        secondaryCta={{ label: "商品一覧へ", href: "/products", trackingId: "consulting_hero_products" }}
       />
       <RelatedDestinations destinations={["products", "works", "tools"]} placement="consulting_related" />
       {commission ? (

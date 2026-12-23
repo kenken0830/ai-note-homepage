@@ -108,7 +108,7 @@ const policies: Policy[] = [
 
           "短いリンク(/go/): 短いリンクが開かれた時は、日付・リンクの名前・回数だけを記録します。クッキー、IP アドレス、端末の情報は残しません。",
 
-          "入力の書式: 会員登録・メールマガジンの登録・問い合わせの書式は、今はありません。",
+          "入力の書式: 会員登録・メールマガジンの登録・問い合わせの書式は、今はありません。「制作のご依頼」の入力欄は、書いた内容をブラウザの中で相談文にするだけで、保存も送信もしません。",
 
         ],
 
@@ -142,7 +142,7 @@ const policies: Policy[] = [
 
         items: [
 
-          "このサイトから移る先(note・BOOTH・Fab・YouTube・Substack・各 SNS など)は、それぞれのサイトの決まりに従います。",
+          "このサイトから移る先(note・BOOTH・Fab・ココナラ・YouTube・Substack・各 SNS など)は、それぞれのサイトの決まりに従います。",
 
           "商品の購入と支払いは、各ストアの中で行われます。このサイトは支払いの情報を受け取りません。",
 
@@ -180,7 +180,7 @@ const policies: Policy[] = [
 
     contactAfter: ")からご連絡ください。",
 
-    effective: "制定: 2026年11月20日",
+    effective: "制定: 2026年11月20日　改定: 2026年12月23日",
 
   },
 
@@ -212,7 +212,7 @@ const policies: Policy[] = [
 
           "Short links (/go/): when a short link is opened, only the date, the link name and the count are recorded. No cookies, IP addresses or device information are stored.",
 
-          "Forms: there are currently no sign-up, newsletter or contact forms on this site.",
+          "Forms: there are currently no sign-up, newsletter or contact forms on this site. The fields on the commission page only turn your notes into a message inside your browser. Nothing is stored or sent.",
 
         ],
 
@@ -246,7 +246,7 @@ const policies: Policy[] = [
 
         items: [
 
-          "Linked sites (note, BOOTH, Fab, YouTube, Substack, social networks and others) are governed by their own policies.",
+          "Linked sites (note, BOOTH, Fab, Coconala, YouTube, Substack, social networks and others) are governed by their own policies.",
 
           "Purchases and payments take place inside each store. This site does not receive payment information.",
 
@@ -284,7 +284,7 @@ const policies: Policy[] = [
 
     contactAfter: ").",
 
-    effective: "Effective: November 20, 2026",
+    effective: "Effective: November 20, 2026. Last updated: December 23, 2026",
 
   },
 
@@ -384,7 +384,7 @@ export default function LegalPage() {
 
     <main>
 
-      <div className="tm-shell mt-6 text-[0.9375rem] leading-7 text-stone-700 [&>p]:max-w-[46rem]"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材はすでに外部ストアで販売しています。メルマガ登録・個別相談は休止中です。新しい広告や申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and consulting are closed.</p></div>
+      <div className="tm-shell mt-6 text-[0.9375rem] leading-7 text-stone-700 [&>p]:max-w-[46rem]"><p>このページでいう販売開始は、当サイト内での新たな直接販売を指します。3D素材は外部ストアで販売しています。映像と3DCGの制作は「制作のご依頼」で案内し、購入とお支払いはココナラで行います。メルマガ登録と、AIの個別相談・導入支援は休止中です。新しい広告や、このサイト内での申込受付は承認後に限ります。</p><p lang="en">3D assets are sold through external stores, and video and 3DCG commissions are purchased on Coconala. Direct sales on this site, additional ads and new forms require approval. Newsletter registration and AI consulting are closed.</p></div>
       <PageHero
 
         eyebrow="法務・ポリシー"
