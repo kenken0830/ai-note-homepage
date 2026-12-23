@@ -2,8 +2,14 @@ import { Section } from "@/components/Section";
 import { StorefrontGrid } from "@/components/StorefrontGrid";
 import { storefrontGroups } from "@/data/storefronts";
 import {Studio} from "@/components/Studio";
+import { CtaButton } from "@/components/CtaButton";
 export const metadata={title:"作品と販売先",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
 export default function Page(){return <main><Studio works />
+      <Section>
+        <h2 className="text-3xl font-semibold text-stone-950">制作のご依頼</h2>
+        <p className="mt-3 max-w-3xl leading-8 text-stone-600">お店の15秒CM、商品の3DCG動画、曲に合わせた30秒のMVをお受けしています。</p>
+        <CtaButton href="/commission" trackingId="works_commission" className="mt-6">見本と価格を見る</CtaButton>
+      </Section>
       {storefrontGroups.map((group, index) => (
         <Section key={group.id} tone={index % 2 === 0 ? "white" : "soft"}>
           <h2 className="text-3xl font-semibold text-stone-950">{group.title}</h2>
