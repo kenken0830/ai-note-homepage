@@ -69,6 +69,9 @@ export function GET() {
   lines.push(
     `- [記事ライブラリ](${siteUrl}/library): note・漫画・動画・テンプレを横断するハブ`,
   );
+  lines.push(
+    `- [調べて作ったサイト](${siteUrl}/sites): 補助金・粗大ごみ・退去費用など、公式の資料を比べた7つのサイトの一覧`,
+  );
   lines.push(`- [更新情報](${siteUrl}/updates): 公開記録と運用履歴`);
   lines.push(`- [運営・検証方針](${siteUrl}/about): 編集と検証の方針`);
   lines.push("");
