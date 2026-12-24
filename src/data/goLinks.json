@@ -1,5 +1,15 @@
 {
   "_readme": "動画の説明欄に書く短いリンク /go/<コード> の飛び先の表。コードは変えない(数が続くように)。飛び先 to だけを替える。to はホームページ内のパス(/ で始まる)か、BOOTH・Unity Asset Store・Fab の https の URL。",
+  "_dated_readme": "動画や記事ごとのリンク。/go/<places の名前>-official-<sources の名前><月日2桁ずつ><同じ日の2本目からは b, c>。例 /go/work-official-lta1228。1本ごとに表へ足さなくてよい。飛び先を替える時は places の to だけを替える。",
+  "places": {
+    "work": { "to": "/commission", "note": "制作のご依頼" },
+    "shop": { "to": "/products", "note": "商品と無料キット" }
+  },
+  "sources": {
+    "lta": "Life to AI", "bba": "Built by Asking", "mos": "もしも行き", "yoi": "問いの余韻", "ani": "Factory OS アニメ",
+    "dj": "An Anonymous Tune", "ske": "Skech Room", "note": "note", "sub": "Substack", "med": "Medium", "dev": "dev.to",
+    "qii": "Qiita", "zen": "Zenn", "x": "X", "thr": "Threads", "bsk": "Bluesky", "ig": "Instagram", "li": "LinkedIn", "tt": "TikTok"
+  },
   "links": {
     "jcv-booth-m10": {
       "to": "https://d-studio.booth.pm/items/9211445",
