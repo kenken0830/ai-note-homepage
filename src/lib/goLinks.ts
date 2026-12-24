@@ -1,4 +1,5 @@
 // Short links from videos to stores: /go/<kit>-<store>-<video>.
+// Dated links to our own pages need no table row: /go/<place>-official-<source><MMDD>[b-z].
 // Counts one hit before the redirect. Only the date (JST), the code and the count are kept:
 // no cookies, no IP address, no user agent, no other personal data is stored.
 
@@ -13,6 +14,8 @@ export type GoLink = {
 };
 
 const links = goLinkTable.links as Record<string, GoLink>;
+const places = goLinkTable.places as Record<string, { to: string; note: string }>;
+const sources = goLinkTable.sources as Record<string, string>;
 
 export const GO_CODE_PATTERN = /^[a-z0-9]+-(booth|unity|fab|official)-[a-z0-9]+$/;
 
@@ -35,11 +38,25 @@ export function isAllowedGoDestination(to: string) {
   }
 }
 
-export function findGoLink(code: string): GoLink | undefined {
-  if (!GO_CODE_PATTERN.test(code) || !Object.hasOwn(links, code)) {
+// Only listed places and sources with a real month and day are accepted, so made-up codes are not counted.
+const datedCodePattern = /^([a-z]+)-official-([a-z]+?)((?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[b-z]?)$/;
+
+function findDatedLink(code: string): GoLink | undefined {
+  const [, place, source, day] = datedCodePattern.exec(code) ?? [];
+  if (!place || !Object.hasOwn(places, place) || !Object.hasOwn(sources, source)) {
     return undefined;
   }
-  const link = links[code];
+  return { to: places[place].to, kit: place, store: "official", video: source + day };
+}
+
+export function findGoLink(code: string): GoLink | undefined {
+  if (!GO_CODE_PATTERN.test(code)) {
+    return undefined;
+  }
+  const link = Object.hasOwn(links, code) ? links[code] : findDatedLink(code);
+  if (!link) {
+    return undefined;
+  }
   return isAllowedGoDestination(link.to) ? link : undefined;
 }
 

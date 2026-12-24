@@ -34,6 +34,14 @@ for (const [code, link] of entries) {
   }
 }
 
+for (const [name, place] of Object.entries(table.places ?? {})) {
+  if (!/^[a-z]+$/.test(name)) problems.push(`places.${name}: name must be lowercase letters`);
+  if (!allowedDestination(place.to)) problems.push(`places.${name}: destination is not allowed`);
+}
+for (const name of Object.keys(table.sources ?? {})) {
+  if (!/^[a-z]+$/.test(name)) problems.push(`sources.${name}: name must be lowercase letters`);
+}
+
 if (problems.length > 0) {
   console.error(`GO_LINKS_INVALID\n- ${problems.join("\n- ")}`);
   process.exit(1);
