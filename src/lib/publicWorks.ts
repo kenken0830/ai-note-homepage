@@ -1,4 +1,4 @@
-import { olderWorks, workGroups, type WorkGroup } from "@/data/studio";
+import { leadWorks, olderWorks, workGroups, type WorkGroup } from "@/data/studio";
 
 /** 確かめ直す間隔（秒）。ページの revalidate と合わせる */
 const recheckSeconds = 3600;
@@ -43,5 +43,9 @@ export async function publicWorks(now = new Date()) {
     }))
     .filter((group) => group.items.length > 0);
 
-  return { groups, older: olderWorks.filter(([id]) => states.get(id) !== "closed") };
+  // 作品ページの最初の大きな絵。見られる作品だけから、この順で1つ選ぶ
+  const open = groups.flatMap((group) => group.items);
+  const lead = leadWorks.map((id) => open.find((item) => item.id === id)).find(Boolean) ?? open[0];
+
+  return { groups, lead, older: olderWorks.filter(([id]) => states.get(id) !== "closed") };
 }

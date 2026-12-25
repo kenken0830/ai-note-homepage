@@ -4,7 +4,7 @@ export const editorialDestinations = {
     description: "手順を読み、無料キットでAI活用を試す。",
   },
   tools: {
-    href: "/tools", ja: "AIツール比較", en: "Compare AI tools",
+    href: "/tools", ja: "AIツール比較", en: "Compare tools",
     description: "業務自動化・音声・動画など、11分野の選び方を調べる。",
   },
   products: {
@@ -12,7 +12,7 @@ export const editorialDestinations = {
     description: "無料キットとゲーム向けの3D素材を探す。",
   },
   works: {
-    href: "/works", ja: "作品と販売先", en: "Works & stores",
+    href: "/works", ja: "作品と販売先", en: "Works",
     description: "記事、作品、3D素材の公開先と販売先を見る。",
   },
   consulting: {
@@ -20,7 +20,7 @@ export const editorialDestinations = {
     description: "映像と3DCGの制作と、個別相談の受付状況を確認する。",
   },
   commission: {
-    href: "/commission", ja: "制作のご依頼", en: "Commission a video",
+    href: "/commission", ja: "制作のご依頼", en: "Commissions",
     description: "お店のCM、商品の3DCG動画、曲のMVを頼む。",
   },
   sites: {
@@ -36,7 +36,7 @@ export const editorialDestinations = {
     description: "新着記事とサイトの更新を確認する。",
   },
   cases: {
-    href: "/ai-use-cases", ja: "仕事別の手順", en: "Step-by-step guides",
+    href: "/ai-use-cases", ja: "仕事別の手順", en: "Guides",
     description: "会議メモ、メール返信、週報など、仕事別の手順とプロンプトを探す。",
   },
   free: { href: "/free", ja: "無料キット", en: "Free kit", description: "" },
@@ -44,12 +44,12 @@ export const editorialDestinations = {
 
 export type EditorialDestination = keyof typeof editorialDestinations;
 
-export const mainDestinations = ["cases", "tools", "works", "products", "start"] as const;
+export const mainDestinations = ["cases", "tools", "works", "commission", "products", "start"] as const;
 export const footerDestinations = [...mainDestinations, "media", "updates"] as const;
 
 export const footerReferences = [
   { href: "/workflows", ja: "ワークフロー", en: "Workflows" },
-  { href: "/guides", ja: "ガイド", en: "Guides" },
+  { href: "/guides", ja: "ガイド", en: "Topic guides" },
   { href: "/prompts", ja: "プロンプト", en: "Prompts" },
   { href: "/library", ja: "記事一覧", en: "Library" },
   { href: "/about", ja: "運営・編集・広告の方針", en: "About, editorial & advertising policy" },

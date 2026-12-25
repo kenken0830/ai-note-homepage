@@ -4,17 +4,33 @@ import { Film } from "./StudioLab";
 import { publicWorks } from "@/lib/publicWorks";
 
 const asks = {
-  places: ["宿・お店・街の3Dを相談する", "Ask about a 3D place"],
-  anime: ["アニメを相談する", "Ask about an animated story"],
-  music: ["曲に合わせた30秒のMVを見る", "Ask about a visual for your track"],
+  places: ["3Dの映像を相談する", "Ask about a 3D place"],
+  // アニメの制作は、受ける内容と価格がまだ決まっていないので、案内を出さない
+  anime: null,
+  music: ["曲に合わせた30秒のMVを頼む", "Ask about a visual for your track"],
   explain: ["短い映像を相談する", "Ask about a short video"],
 } as const;
+
+const askHrefs = {
+  places: ["/commission#3d", "/en/commission#3d"],
+  music: ["/commission#mv", "/en/commission#music"],
+  explain: ["/commission?from=site#ask", "/en/commission#ask"],
+} as const;
+
+function Ask({ group, en }: { group: keyof typeof asks; en: boolean }) {
+  const text = asks[group];
+  if (!text || group === "anime") return null;
+  return (
+    <p className="workAsk">
+      <Link href={askHrefs[group][en ? 1 : 0]}>{text[en ? 1 : 0]} →</Link>
+    </p>
+  );
+}
 
 /** 公開中の作品の一覧。short では、まとまりごとに1本だけを並べる */
 export async function WorksShowcase({ en = false, short = false }: { en?: boolean; short?: boolean }) {
   const { groups, older } = await publicWorks();
   const pick = en ? 1 : 0;
-  const commission = en ? "/en/commission" : "/commission?from=site";
 
   if (short) {
     return (
@@ -51,9 +67,7 @@ export async function WorksShowcase({ en = false, short = false }: { en?: boolea
               </article>
             ))}
           </div>
-          <p className="workAsk">
-            <Link href={!en && group.id === "music" ? "/commission#mv" : commission}>{asks[group.id][pick]} →</Link>
-          </p>
+          <Ask group={group.id} en={en} />
         </section>
       ))}
       {older.length > 0 ? (

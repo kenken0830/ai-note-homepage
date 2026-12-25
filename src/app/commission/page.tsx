@@ -85,7 +85,13 @@ export default function CommissionPage() {
 
       <section className="cq-job" id="cm">
         <div className="editorial-shell">
-          <h2>お店の15秒CM</h2>
+          <div className="cq-head">
+            <h2>お店の15秒CM</h2>
+            <p className="cq-price">
+              12,000円<small>内容がそろった日から5日が目安です</small>
+            </p>
+            <CommissionPick service="cm">CMの相談文を作る</CommissionPick>
+          </div>
           <div className="cq-split">
             <figure className="cq-media cq-tall">
               <video
@@ -104,10 +110,14 @@ export default function CommissionPage() {
               <p className="cq-intro">
                 伝えたい一品から、スマホ向けの縦長のCMを組み立てます。構成と画面の文字を先にご提案するので、写真や台本がなくても始められます。
               </p>
-              <p className="cq-price">
-                12,000円<small>内容がそろった日から5日が目安です</small>
-              </p>
-              <dl className="cq-spec">
+              <ul className="cq-key">
+                <li><b>含む物</b><span>15秒の縦型動画1本、最大3カット。文字、曲、効果音つき</span></li>
+                <li><b>AIの使い方</b><span>場面は生成AIで作ります。実物を写した映像ではありません</span></li>
+                <li><b>直し</b><span>初稿の後の小さな直しを1回</span></li>
+              </ul>
+              <details className="cq-more">
+                <summary>くわしい条件を見る</summary>
+                <dl className="cq-spec">
                 <div>
                   <dt>含むもの</dt>
                   <dd>
@@ -140,7 +150,7 @@ export default function CommissionPage() {
                   <dd>ご依頼時に合意した自社サイト、SNS投稿、SNS有料広告</dd>
                 </div>
               </dl>
-              <CommissionPick service="cm">CMの相談文を作る</CommissionPick>
+              </details>
             </div>
           </div>
         </div>
@@ -148,7 +158,13 @@ export default function CommissionPage() {
 
       <section className="cq-job" id="3d">
         <div className="editorial-shell">
-          <h2>商品の3DCG動画</h2>
+          <div className="cq-head">
+            <h2>商品の3DCG動画</h2>
+            <p className="cq-price">
+              30,000円<small>写真と寸法がそろった日から14日が目安です</small>
+            </p>
+            <CommissionPick service="3d">3DCGの相談文を作る</CommissionPick>
+          </div>
           <div className="cq-split cq-flip">
             <figure className="cq-media cq-tall">
               <video
@@ -167,10 +183,14 @@ export default function CommissionPage() {
               <p className="cq-intro">
                 写真と寸法をもとに商品を立体にして、15秒の紹介動画に仕上げます。撮影スタジオも、実物の発送も必要ありません。角度、光、背景を選べます。
               </p>
-              <p className="cq-price">
-                30,000円<small>写真と寸法がそろった日から14日が目安です</small>
-              </p>
-              <dl className="cq-spec">
+              <ul className="cq-key">
+                <li><b>含む物</b><span>商品1点の3DCGと15秒の動画1本、最大3カット。短い文字と音楽つき</span></li>
+                <li><b>AIの使い方</b><span>商品の形は3DCGソフトで作ります。映像に生成AIを使う時は、先に了解をいただきます</span></li>
+                <li><b>直し</b><span>初稿の後の小さな直しを1回</span></li>
+              </ul>
+              <details className="cq-more">
+                <summary>くわしい条件を見る</summary>
+                <dl className="cq-spec">
                 <div>
                   <dt>含むもの</dt>
                   <dd>
@@ -210,10 +230,12 @@ export default function CommissionPage() {
                   <dd>自社サイト、通販ページ、SNS、SNS広告</dd>
                 </div>
               </dl>
-              <CommissionPick service="3d">3DCGの相談文を作る</CommissionPick>
+              </details>
             </div>
           </div>
-          <figure className="cq-media cq-second">
+          <details className="cq-more cq-second">
+            <summary>もう一つの見本（コンビニの店内、11秒）を見る</summary>
+          <figure className="cq-media">
             <video
               className="cq-wide"
               controls
@@ -224,15 +246,22 @@ export default function CommissionPage() {
               aria-label="見本 架空のコンビニの店内"
             ></video>
             <figcaption>
-              もう一つの見本。棚、商品、看板まで3DCGで作った架空のコンビニです。店内のような広い場面は基本料金に含まず、別にお見積りします。
+              棚、商品、看板まで3DCGで作った架空のコンビニです。店内のような広い場面は基本料金に含まず、別にお見積りします。
             </figcaption>
           </figure>
+          </details>
         </div>
       </section>
 
       <section className="cq-job cq-dark" id="mv">
         <div className="editorial-shell">
-          <h2>曲に合わせた30秒のMV</h2>
+          <div className="cq-head">
+            <h2>曲に合わせた30秒のMV</h2>
+            <p className="cq-price">
+              15,000円<small>曲と必要な情報がそろった日から7日が目安です</small>
+            </p>
+            <CommissionPick service="mv">MVの相談文を作る</CommissionPick>
+          </div>
           <p className="cq-intro">
             曲のいちばん聴かせたい30秒に、映像を付けます。結晶、光、霧、建造物など、人物の出ない場面を、曲の拍に合わせて切り替えます。
           </p>
@@ -249,13 +278,14 @@ export default function CommissionPage() {
             <figcaption>自社で作った31秒の見本。曲は自作で、映像は生成AIで作りました。</figcaption>
           </figure>
           <div className="cq-cols">
-            <div>
-              <p className="cq-price" style={{ marginTop: 0 }}>
-                15,000円<small>曲と必要な情報がそろった日から7日が目安です</small>
-              </p>
-              <CommissionPick service="mv">MVの相談文を作る</CommissionPick>
-            </div>
-            <dl className="cq-spec">
+              <ul className="cq-key">
+                <li><b>含む物</b><span>30秒の動画1本、最大10場面。曲名とアーティスト名の文字つき</span></li>
+                <li><b>AIの使い方</b><span>場面は生成AIで作ります。人物は出ません</span></li>
+                <li><b>直し</b><span>初稿の後の小さな直しを1回</span></li>
+              </ul>
+              <details className="cq-more">
+                <summary>くわしい条件を見る</summary>
+                <dl className="cq-spec">
               <div>
                 <dt>含むもの</dt>
                 <dd>
@@ -288,6 +318,7 @@ export default function CommissionPage() {
                 <dd>ご依頼の曲の動画として、YouTube、SNS、SNS広告</dd>
               </div>
             </dl>
+              </details>
           </div>
         </div>
       </section>
@@ -339,30 +370,30 @@ export default function CommissionPage() {
                 <li>補助金の申請書の作成や提出の代行</li>
               </ul>
             </div>
-            <div>
-              <h3>お店のCM</h3>
+            <details className="cq-more">
+              <summary>お店のCM</summary>
               <ul className="cq-dots">
                 <li>撮影、読み上げ</li>
                 <li>人物の顔や声</li>
               </ul>
-            </div>
-            <div>
-              <h3>商品の3DCG動画</h3>
+            </details>
+            <details className="cq-more">
+              <summary>商品の3DCG動画</summary>
               <ul className="cq-dots">
                 <li>撮影、読み上げ</li>
                 <li>人物や動物、布や液体の複雑な動き</li>
                 <li>細かな内部構造</li>
               </ul>
-            </div>
-            <div>
-              <h3>曲のMV</h3>
+            </details>
+            <details className="cq-more">
+              <summary>曲のMV</summary>
               <ul className="cq-dots">
                 <li>人物、歌う口の動き、実在の人や場所の再現</li>
                 <li>アニメ調やイラスト調の映像</li>
                 <li>作曲、音の調整、歌詞の全文表示</li>
                 <li>使用の許可を確認できないカバー曲や市販の曲</li>
               </ul>
-            </div>
+            </details>
           </div>
         </div>
       </section>

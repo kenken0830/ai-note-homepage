@@ -6,18 +6,21 @@ import { StoreIntent } from "./StudioEvent";
 import { LayoutLab, MinutesLab, VoiceLab } from "./StudioLab";
 import { WorksShowcase } from "./WorksShowcase";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
+import { publicWorks } from "@/lib/publicWorks";
 import { projects, signalKit, studioLabels, yorubeFacts, yorubeSteps } from "@/data/studio";
 
 const minutesGuideHref = "/ai-use-cases/meeting-notes-to-minutes";
 
-export function Studio({ en = false, works = false }: { en?: boolean; works?: boolean }) {
+export async function Studio({ en = false, works = false }: { en?: boolean; works?: boolean }) {
   const say = (ja: string, eng: string) => (en ? eng : ja);
   const label = (key: keyof typeof studioLabels) => studioLabels[key][en ? 1 : 0];
   const compare = en ? "/tools?lang=en" : "/tools";
   const more = en ? "/en/works" : "/works";
+  const { lead } = await publicWorks();
   const navigation = [
     [say("映像を見る", "Watch"), "#screen"],
     [say("映像を相談する", "Commission a video"), en ? "/en/commission" : "/commission"],
+    [say("3D素材を見る", "3D assets"), "#signal"],
     [say("お店を組み立てる", "Build a shop"), "#shop"],
     [say("仕事を自動化する", "Automate work"), "#tasks"],
     [say("11分野を比較", "Compare 11 fields"), compare],
@@ -27,22 +30,20 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
   return (
     <div className="studio" lang={en ? "en" : "ja"}>
       <section className="stage">
-        <Image
-          src="/d-studio/cqsa-cover.png"
-          alt={say("青いレンズと紫のフィンを持つSF通信装置", "Sci-fi transmitter with a blue lens and violet fins")}
-          width={1950}
-          height={1300}
-          sizes="(max-width: 760px) 100vw, 67vw"
-          priority
-        />
+        {lead ? <Image src={lead.poster} alt={lead.alt[en ? 1 : 0]} width={1280} height={720} sizes="(max-width: 760px) 100vw, 67vw" priority /> : null}
         <div className="stageText">
           <p>{label("stage")}</p>
-          <h1>{works ? say("作品と作り方", "Studio works") : "Tasmio AI"}</h1>
-          <h2>{say("ゲームの背景に、光る通信装置を。", "A signal from another world.")}</h2>
-          <p lang="en">Cyber Quantum Signal Amplifier</p>
-          <Link className="studioAction" href="#signal">
-            {say("3D素材を詳しく見る", "Explore the 3D asset")} ↓
-          </Link>
+          <h1>{works ? say("作品と販売先", "Studio works") : "Tasmio AI"}</h1>
+          <h2>{say("アニメ、曲の映像、3Dの街。", "Animation, music visuals and 3D places.")}</h2>
+          {lead ? <p>{say("絵は「", "Shown: “") + lead.title[en ? 1 : 0] + say("」から", "”")}</p> : null}
+          <div className="stageActions">
+            <Link className="studioAction" href="#screen">
+              {say("公開中の映像を見る", "Watch our films")} ↓
+            </Link>
+            <Link className="stageLink" href={en ? "/en/commission" : "/commission?from=site"}>
+              {say("制作のご依頼　見本と価格", "Commission a video")} →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -54,10 +55,17 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
         ))}
       </nav>
 
+      <section className="studioSection" id="screen">
+        <small>{label("screen")}</small>
+        <h2>{say("公開中の映像", "Watch our films")}</h2>
+        <p>{say("再生を選ぶとYouTubeに接続します。", "The player connects to YouTube only when selected.")}</p>
+        <WorksShowcase en={en} />
+      </section>
+
       <section id="signal" className="studioPair">
         <div>
           <small>{label("signal")}</small>
-          <h2>{say("通信室の主役を決める", "Design a control room")}</h2>
+          <h2>{say("SF通信装置の3D素材", "A sci-fi transmitter, ready to place")}</h2>
           <p>
             {say(
               "まず装置の青いレンズをカメラに向け、背景の明るさを下げます。次に横から見て、紫のフィンと壁が重ならない位置を探します。",
@@ -74,10 +82,13 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
             {say("BOOTHで収録内容と価格を見る", "Check contents and price on BOOTH · Japanese")} ↗
           </StoreIntent>
         </div>
-        <details>
-          <summary>{say("カバーを拡大して細部を見る", "Inspect the cover image")}</summary>
-          <Image src="/d-studio/cqsa-cover.png" alt="Cyber Quantum Signal Amplifier" width={1950} height={1300} />
-        </details>
+        <Image
+          src="/d-studio/cqsa-cover.png"
+          alt={say("青いレンズと紫のフィンを持つSF通信装置", "Sci-fi transmitter with a blue lens and violet fins")}
+          width={1950}
+          height={1300}
+          sizes="(max-width: 760px) 100vw, 40rem"
+        />
       </section>
 
       <section id="shop" className="studioPair">
@@ -97,18 +108,6 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
         <LayoutLab en={en} />
       </section>
 
-      <section className="studioSection" id="screen">
-        <small>{label("screen")}</small>
-        <h2>{say("公開中の映像", "Watch our films")}</h2>
-        <p>{say("再生を選ぶとYouTubeに接続します。", "The player connects to YouTube only when selected.")}</p>
-        <WorksShowcase en={en} />
-        {en && <VoiceLab en headingLevel="h3" />}
-        <p>{say("リンク先の記事には広告が含まれます。", "Japanese guide · Contains an affiliate link.")}</p>
-        <Link className="studioAction" href="/tools/elevenlabs">
-          {say("ElevenLabsで台本の使用量を試算する", "Estimate ElevenLabs usage")} →
-        </Link>
-      </section>
-
       <section id="tasks" className="studioSection">
         <small>{label("tasks")}</small>
         <h2>{say("次は、自分で試す", "Try it yourself")}</h2>
@@ -124,6 +123,11 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
             </Link>
           </div>
         </div>
+        {en && <VoiceLab en headingLevel="h3" />}
+        <p>{say("リンク先の記事には広告が含まれます。", "Japanese guide · Contains an affiliate link.")}</p>
+        <Link className="studioAction" href="/tools/elevenlabs">
+          {say("ElevenLabsで台本の使用量を試算する", "Estimate ElevenLabs usage")} →
+        </Link>
         <h3 className="studioListTitle">{say("ほかの作例と道具", "More to read and try")}</h3>
         <ul className="tm-index">
           {otherProjects.map(([j, e, jt, et, url]) => (

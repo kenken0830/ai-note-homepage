@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { CommissionBand } from "@/components/CommissionBand";
 import { CtaButton } from "@/components/CtaButton";
 import { SiteSearch } from "@/components/SiteSearch";
 import { Film, MinutesLab, VoiceLab } from "@/components/StudioLab";
@@ -92,6 +93,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <CommissionBand />
         <div className="tm-shell">
           <div className="tm-home-top">
             <div>
@@ -336,16 +338,7 @@ export default function Home() {
 
       <section className="tm-home-plain" aria-labelledby="works-heading">
         <div className="tm-shell tm-home-works">
-          <figure>
-            <Image
-              src="/d-studio/cqsa-cover.png"
-              alt="青いレンズと紫のフィンを持つSF通信装置の3D素材"
-              width={1950}
-              height={1300}
-              sizes="(max-width: 62rem) 100vw, 34rem"
-            />
-            <figcaption>自社の3D素材「Cyber Quantum Signal Amplifier」</figcaption>
-          </figure>
+          <Film id="wEDPrQr_urI" title="短編アニメ『何回でも』" poster="/works/nankai.jpg" alt="食堂のカウンターに並ぶ少年と大人、二つの丼" />
           <div>
             <p className="tm-kicker">自社の作例</p>
             <h2 id="works-heading">
@@ -353,7 +346,7 @@ export default function Home() {
               <span className="tm-ph">自分たちで作った映像・音楽・3D。</span>
             </h2>
             <p className="tm-lead">
-              動画、作業用BGM、ナレーション、ゲーム向けの3D素材を公開しています。その場で再生でき、3D素材は販売先で収録内容と価格を確かめられます。
+              短編アニメ、曲に合わせた映像、しくみを見せる動画、ゲーム向けの3D素材を公開しています。ここで見られる『何回でも』は、父の最後の留守電を聞けないままでいる人の話です。
             </p>
             <p className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
               <Link href="/works" className="tm-link tm-link-row">

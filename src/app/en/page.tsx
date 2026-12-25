@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
+import { CommissionBand } from "@/components/CommissionBand";
 import { FactoryDemo } from "@/components/FactoryDemo";
 import { Film, MinutesLab, VoiceLab } from "@/components/StudioLab";
 import { siteConfig } from "@/config/site";
@@ -99,7 +99,9 @@ export default function Home() {
               </p>
             </div>
           </div>
-
+        </div>
+        <CommissionBand en />
+        <div className="tm-shell">
           <nav aria-labelledby="pick-heading" className="tm-pick">
             <h2 id="pick-heading" className="tm-pick-heading">
               What do you need to get done?
@@ -273,16 +275,7 @@ export default function Home() {
 
       <section className="tm-home-plain" aria-labelledby="works-heading">
         <div className="tm-shell tm-home-works">
-          <figure>
-            <Image
-              src="/d-studio/cqsa-cover.png"
-              alt="Sci-fi transmitter with a blue lens and violet fins"
-              width={1950}
-              height={1300}
-              sizes="(max-width: 62rem) 100vw, 34rem"
-            />
-            <figcaption>Our 3D asset “Cyber Quantum Signal Amplifier”</figcaption>
-          </figure>
+          <Film id="wEDPrQr_urI" title="As Many Times as You Like, a short animation" en poster="/works/nankai.jpg" alt="A boy and a grown-up at a diner counter with two bowls" />
           <div>
             <p className="tm-kicker">Our own work</p>
             <h2 id="works-heading">

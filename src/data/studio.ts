@@ -66,6 +66,9 @@ export const workGroups:readonly WorkGroup[]=[
   ]},
 ];
 
+// 作品ページの最初の大きな絵の候補。先に書いた物から、公開されている物を使う（湯の宿 → 何回でも）
+export const leadWorks:readonly string[]=["a4QlRqkQJvU","wEDPrQr_urI"];
+
 // 前からある作品。文字のリンクで載せる。[番号, 種類, 種類(英), 題, 題(英)]
 export const olderWorks=[
  ["kpeF5XCZ-Ao","作り方","Walkthrough","AIに頼んで作った、ゲームの作り方","How we made a game by asking AI · Japanese"],
@@ -86,10 +89,10 @@ export const signalKit="https://d-studio.booth.pm/items/8669280";
 
 // 作品ページの区切りごとの見出しラベル（日本語／英語）。
 export const studioLabels={
- stage:["自社の作例と3D素材","D-Studio / 3D assets"],
- signal:["01　3D素材","01 / 3D asset"],
- shop:["02　配置を試す","02 / Layout sketch"],
- screen:["03　映像と音","03 / Film and sound"],
+ stage:["自社で作って、公開している作品","Our own published work"],
+ signal:["02　3D素材","02 / 3D asset"],
+ shop:["03　配置を試す","03 / Layout sketch"],
+ screen:["01　映像と音","01 / Film and sound"],
  tasks:["04　自分で試す","04 / Hands on"],
  kit:["3D素材　コンビニ内装キット","D-Studio / Environments"]
 } as const;

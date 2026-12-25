@@ -169,6 +169,52 @@
     display: block;
     margin-top: 0.35rem;
   }
+  .cq-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .cq-head .cq-price,
+  .cq-job .cq-head .cq-btn {
+    margin-top: 0;
+  }
+  .cq-key {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line-firm);
+  }
+  .cq-key li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .cq-key b {
+    font-size: 0.9375rem;
+  }
+  .cq-key span {
+    word-break: auto-phrase;
+  }
+  .cq-more summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding-block: 0.6rem;
+    text-decoration: underline;
+    text-decoration-color: var(--line-firm);
+    text-underline-offset: 0.35em;
+  }
+  .cq-job .cq-more {
+    margin-top: 0.75rem;
+  }
+  .cq-more .cq-spec {
+    margin-top: 0.25rem;
+  }
+  .cq-dark .cq-key,
+  .cq-dark .cq-key li {
+    border-color: #33415c;
+  }
   .cq-spec {
     margin-top: 1.5rem;
     border-top: 1px solid var(--line-firm);
@@ -219,10 +265,8 @@
   .cq-wide {
     aspect-ratio: 16/9;
   }
-  .cq-second {
-    margin-top: 2.5rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  .cq-job .cq-second {
+    margin-top: 1.5rem;
   }
   .cq-dark {
     background: var(--night);
@@ -247,7 +291,7 @@
     gap: clamp(2rem, 5vw, 4.5rem);
     margin-top: 2.5rem;
   }
-  .cq-dark .cq-cols .cq-spec {
+  .cq-dark .cq-cols > * {
     margin-top: 0;
   }
   .cq-dark .cq-btn {
@@ -510,6 +554,26 @@
     }
   }
   @media (max-width: 620px) {
+    .cq-job,
+    .cq-flow,
+    .cq-ask {
+      padding-block: 2.5rem;
+    }
+    .cq-tall video {
+      max-height: 54svh;
+    }
+    .cq-frames a:not(.cq-w) .cq-pic {
+      aspect-ratio: 4/5;
+    }
+    .cq-not .cq-grid {
+      gap: 0.75rem;
+    }
+    .cq-aside {
+      margin-top: 1.25rem;
+    }
+    .cq-key li {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
     .cq-frames {
       flex-wrap: wrap;
       gap: 1.25rem 0.9rem;
