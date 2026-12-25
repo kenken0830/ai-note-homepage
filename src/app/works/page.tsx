@@ -8,6 +8,11 @@ export const revalidate = 3600;
 
 export const metadata={title:"作品と販売先",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
 export default function Page(){return <main><Studio works />
+      <Section tone="soft">
+        <h2 className="text-3xl font-semibold text-stone-950">AIと1人で会社を作る</h2>
+        <p className="mt-3 max-w-3xl leading-8 text-stone-600">記事・動画・ゲーム・3D・アプリ・ホームページ・音楽の7つを、どう作り、どこに出し、どれだけ見られたかを全部見せます。</p>
+        <CtaButton href="/ai-company" trackingId="works_ai_company" className="mt-6">7つの仕事の今を見る</CtaButton>
+      </Section>
       <Section>
         <h2 className="text-3xl font-semibold text-stone-950">制作のご依頼</h2>
         <p className="mt-3 max-w-3xl leading-8 text-stone-600">お店の15秒CM、商品の3DCG動画、曲に合わせた30秒のMVをお受けしています。</p>

@@ -14,6 +14,14 @@ export default function Page() {
       <Studio works en />
       <div className="studio" lang="en">
         <section className="studioSection">
+          <small>One person + AI</small>
+          <h2>Building a company with AI</h2>
+          <p>How we make articles, videos, games, 3D models, apps, websites and music, where each is published and how often it has been seen.</p>
+          <div className="studioEnd">
+            <a href="/en/ai-company">See all seven →</a>
+          </div>
+        </section>
+        <section className="studioSection">
           <small>D-Studio / Stores</small>
           <h2>3D asset stores</h2>
           <p>D-Studio assets are sold on BOOTH, Fab and the Unity Asset Store. The label page lists the product lines and where to buy.</p>

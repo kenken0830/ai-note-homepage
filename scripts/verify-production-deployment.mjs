@@ -344,7 +344,7 @@ async function verifyOnce() {
   if (sitemapLocations.some((url) => !url.startsWith(`${canonicalOrigin}/`) && url !== canonicalOrigin)) {
     throw checkError("/sitemap.xml", "SITEMAP_CANONICAL_ORIGIN", canonicalOrigin, "mismatch_count>=1");
   }
-  const englishPages = ["/en", "/en/commission", "/en/tools/ai-approval", "/en/works", "/en/works/yorube"];
+  const englishPages = ["/en", "/en/ai-company", "/en/commission", "/en/tools/ai-approval", "/en/works", "/en/works/yorube"];
   const englishLocations = sitemapLocations.filter((url) => url.startsWith(canonicalOrigin + "/en"));
   if (englishLocations.length !== englishPages.length) {
     throw checkError("/sitemap.xml", "SITEMAP_EN_COUNT", englishPages.length, englishLocations.length);
