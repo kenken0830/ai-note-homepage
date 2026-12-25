@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
+import { MailAsk } from "@/components/MailAsk";
 import {
   commissionContact,
+  commissionMail,
   commissionServices,
   commissionSources,
   type CommissionService,
@@ -71,14 +73,6 @@ export function CommissionForm({ params }: { params: Params }) {
   const listing =
     current.listingUrl ??
     (service === "other" ? commissionServices.find((item) => item.listingUrl)?.listingUrl : undefined);
-  const send = listing
-    ? {
-        href: listing,
-        label: "ココナラで相談する",
-        note: "見積り相談に、できた相談文を貼り付けて送ってください。",
-      }
-    : commissionContact;
-
   function submit(event: FormEvent) {
     event.preventDefault();
     if (current.asks.some((ask, index) => ask.required && !answer(index).trim())) {
@@ -188,22 +182,33 @@ export function CommissionForm({ params }: { params: Params }) {
             </span>
             <textarea ref={text} value={draft} onChange={(event) => setDraft(event.target.value)} />
           </label>
+          <MailAsk
+            to={commissionMail.to}
+            subject={commissionMail.subject(current.label)}
+            body={draft}
+            label="メールで送る"
+            purpose={service}
+          />
           <div className="cq-row">
             <button className="cq-btn" type="button" onClick={copy}>
               相談文をコピー
             </button>
+            {listing ? (
+              <a className="cq-text" href={listing} target="_blank" rel="noopener noreferrer">
+                ココナラの出品ページを見る ↗
+              </a>
+            ) : null}
             <a
-              className="cq-btn cq-main"
-              href={send.href}
+              className="cq-text"
+              href={commissionContact.href}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("cta_click", { placement: "commission_send", purpose: service })}
             >
-              {send.label} ↗
+              {commissionContact.label}（{commissionContact.note}） ↗
             </a>
             <span role="status">{message}</span>
           </div>
-          <p className="cq-aside">{send.note}</p>
         </div>
       )}
     </form>

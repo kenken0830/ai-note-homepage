@@ -409,6 +409,71 @@
     align-items: center;
     margin-top: 1rem;
   }
+  .cq-mail {
+    margin-top: 1.25rem;
+  }
+  .cq-mail > .cq-btn {
+    min-height: 3.5rem;
+    padding-inline: 2.25rem;
+    font-size: 1.125rem;
+  }
+  .cq-to {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+  .cq-to span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1rem;
+  }
+  .cq-to b {
+    color: var(--ink);
+  }
+  .cq-text {
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--blue);
+    font: 700 0.9375rem/1.5 var(--font-sans);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+  .cq-three {
+    counter-reset: n;
+    border-top: 2px solid var(--ink);
+  }
+  .cq-three li {
+    counter-increment: n;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line-firm);
+    padding-block: 0.9rem;
+    font-weight: 700;
+  }
+  .cq-three li:before {
+    content: counter(n);
+    font: 600 1.5rem/1.2 var(--cq-serif);
+    color: var(--blue);
+  }
+  .cq-aside a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+  .cq-said {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .cq-said:empty {
+    display: none;
+  }
   @media (max-width: 900px) {
     .cq-split,
     .cq-split.cq-flip,

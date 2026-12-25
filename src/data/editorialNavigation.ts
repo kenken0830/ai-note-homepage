@@ -20,7 +20,7 @@ export const editorialDestinations = {
     description: "映像と3DCGの制作と、個別相談の受付状況を確認する。",
   },
   commission: {
-    href: "/commission", ja: "制作のご依頼", en: "Video & 3DCG commissions",
+    href: "/commission", ja: "制作のご依頼", en: "Commission a video",
     description: "お店のCM、商品の3DCG動画、曲のMVを頼む。",
   },
   sites: {
@@ -69,8 +69,14 @@ export const footerGroups = [
   references: readonly (typeof footerReferences)[number]["href"][];
 }[];
 
+// 英語版が別の住所にあるページ
+export const englishHrefs: Partial<Record<EditorialDestination, string>> = {
+  works: "/en/works",
+  commission: "/en/commission",
+};
+
 // 日本語版だけにあるページ（英語表示のときに「日本語」と添える）
-export const japaneseOnly = (purpose: EditorialDestination) => purpose !== "tools" && purpose !== "works";
+export const japaneseOnly = (purpose: EditorialDestination) => purpose !== "tools" && !(purpose in englishHrefs);
 
 export function editorialLocale(pathname: string, queryLanguage: string | null) {
   const onTools = pathname === "/tools";
@@ -80,6 +86,6 @@ export function editorialLocale(pathname: string, queryLanguage: string | null) 
     language,
     home: language === "en" ? "/en" : "/",
     tools: language === "en" ? "/tools?lang=en" : "/tools",
-    switchTo: /^\/(en\/)?(works(\/|$)|tools\/ai-approval$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
+    switchTo: /^\/(en\/)?(works(\/|$)|commission$|tools\/ai-approval$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
   } as const;
 }

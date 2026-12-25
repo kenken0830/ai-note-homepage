@@ -165,7 +165,7 @@ export function Matrix({id,language}: Props & {id: string}) {
     <details className="tm-fold">
       <summary>{ja?"試料を使って、契約前に試す":"Try a sample before subscribing"}</summary>
       <dl>{(lessons as Record<string,Record<string,string[]>>)[id][language].map((text,n)=><div key={n}><dt>{lessonLabels[n]}</dt><dd className={n===1?"tm-fold-sample":"whitespace-pre-line"}>{text}</dd></div>)}</dl>
-      <a className="tm-link tm-link-row mt-2" href={((ja?"":"/en")+"/works")+(({voice:"#voice-demo",video:"#screen",music:"#sound","3d":"/yorube",automation:"#tasks"} as Record<string,string>)[id]??"#tasks")}>{ja?"制作例を確かめる":"Explore studio examples"} <span aria-hidden>→</span></a>
+      <a className="tm-link tm-link-row mt-2" href={((ja?"":"/en")+"/works")+(({voice:"#screen",video:"#screen",music:"#works-music","3d":"/yorube",automation:"#tasks"} as Record<string,string>)[id]??"#tasks")}>{ja?"制作例を確かめる":"Explore studio examples"} <span aria-hidden>→</span></a>
     </details>
     <details className="tm-fold">
       <summary>{ja?"3候補の費用を試算・比較表をCSVで保存":"Estimate costs and download this comparison as CSV"}</summary>

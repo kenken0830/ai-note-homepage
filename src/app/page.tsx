@@ -32,7 +32,7 @@ const recommendedSlugs = [
 export const metadata: Metadata = {
   title: { absolute: "Tasmio AI ｜ 仕事のAI手順とツール比較、映像・音楽・3Dの作例" },
   description:
-    "議事録、週報、ナレーション、3D素材。仕事ごとに、AIで進める手順と依頼文、ツールの課金単位と契約前の注意点をまとめた日本語ガイド。音声の試聴と使用量の見積もりもできます。",
+    "議事録、週報、ナレーション、3D素材。仕事ごとに、AIで進める手順と依頼文、ツールの課金単位と契約前の注意点をまとめた日本語ガイド。語りの例を聞いて、使用量の見積もりもできます。",
   alternates: { canonical: "/", languages: { ja: "/", en: "/en", "x-default": "/" } },
 };
 
@@ -45,7 +45,7 @@ const sampleFieldId = "voice";
 const sampleField = fields[sampleFieldId];
 const sampleGuide = comparisonGuides.find((guide) => guide.id === sampleFieldId);
 const matrixHeadings = ["向いている作業", "料金・利用枠", "見落としやすい点"];
-const { exampleVideo, sample } = elevenLabsReview;
+const { sample } = elevenLabsReview;
 
 function PickList({ items, noteId }: { items: JobEntry[]; noteId: string }) {
   return (
@@ -197,14 +197,9 @@ export default function Home() {
 
           <div className="tm-listen-grid">
             <div>
-              <Film
-                id={exampleVideo.id}
-                title={exampleVideo.title}
-                excerpt={exampleVideo.excerpt}
-                headingLevel="h3"
-              />
+              <Film id="RD0hvF7ECjQ" title="もし終電が、本当に月まで走ったら？" poster="/works/tsuki.jpg" alt="月面の駅の看板と、地球を見上げる人" />
               <p className="tm-note mt-4">
-                自社の英語解説動画（{exampleVideo.duration}、台本{exampleVideo.characters.toLocaleString("ja-JP")}字）の一部です。声の好みや聞き取りやすさは、自分の台本でも確かめてください。
+                自社で作った日本語の動画（4分42秒）です。語りの速さや、数字の聞き取りやすさを確かめられます。声の好みは、自分の台本でも試してください。
               </p>
             </div>
             <div>

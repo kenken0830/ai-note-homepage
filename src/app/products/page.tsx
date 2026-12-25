@@ -5,9 +5,13 @@ import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
+import { WorksShowcase } from "@/components/WorksShowcase";
 import { RelatedDestinations } from "@/components/RelatedDestinations";
 import { publicProducts } from "@/data/products";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
+
+// 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "商品一覧",
@@ -86,6 +90,18 @@ export default function ProductsPage() {
           </article>
         </Section>
       ) : null}
+      <Section>
+        <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950">映像を頼む</h2>
+        <p className="mt-3 max-w-[41rem] leading-[1.9] text-stone-600">
+          お店の15秒CM、商品の3DCG動画、曲に合わせた30秒のMVを作ります。下は、自社で作って公開している作品です。再生を選ぶとYouTubeに接続します。
+        </p>
+        <div className="mt-6">
+          <WorksShowcase short />
+        </div>
+        <CtaButton href="/commission" trackingId="products_commission" className="mt-8">
+          見本と価格を見る
+        </CtaButton>
+      </Section>
       <Section>
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>

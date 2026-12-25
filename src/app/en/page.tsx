@@ -7,7 +7,6 @@ import { Film, MinutesLab, VoiceLab } from "@/components/StudioLab";
 import { siteConfig } from "@/config/site";
 import { comparisonGuides, toolsGuideHref } from "@/data/comparisonGuides";
 import { fields } from "@/data/comparisonLibrary";
-import { elevenLabsReview } from "@/data/elevenLabsReview";
 import {
   englishFieldGroups,
   englishMatrixHeadings,
@@ -51,7 +50,6 @@ const sampleField = fields[sampleFieldId];
 const sampleGuide = comparisonGuides.find((guide) => guide.id === sampleFieldId);
 const measured = comparisonGuides.filter((guide) => guide.evidence);
 const optionCount = comparisonGuides.reduce((total, guide) => total + fields[guide.id].candidates.length, 0);
-const { exampleVideo } = elevenLabsReview;
 // The two Japanese articles that carry an affiliate link keep this notice right before the link.
 const affiliateNotice = "Japanese guide · Contains an affiliate link.";
 
@@ -196,17 +194,9 @@ export default function Home() {
 
           <div className="tm-listen-grid">
             <div>
-              <Film
-                id={exampleVideo.id}
-                title={exampleVideo.title}
-                excerpt={exampleVideo.excerpt}
-                headingLevel="h3"
-                en
-              />
+              <Film id="RD0hvF7ECjQ" title="What if the last train really ran to the Moon?" en poster="/works/tsuki.jpg" alt="A station sign on the Moon and a figure looking up at Earth" />
               <p className="tm-note mt-4">
-                An excerpt from one of our own English explainer videos (script:{" "}
-                {exampleVideo.characters.toLocaleString("en-US")} characters). Judge the voice and clarity with your
-                own script as well.
+                One of our own videos, narrated in Japanese (4 min 42 s). Listen for pacing and how clearly the numbers come through, then judge a voice with your own script.
               </p>
             </div>
             <div>
@@ -300,7 +290,7 @@ export default function Home() {
               <span className="tm-ph">and 3D assets we made.</span>
             </h2>
             <p className="tm-lead">
-              Play the videos, background music and narration on the page. For 3D assets, check the contents and the
+              Play the films and music on the page. For 3D assets, check the contents and the
               price at the store.
             </p>
             <p className="mt-4 flex flex-wrap gap-x-8 gap-y-1">

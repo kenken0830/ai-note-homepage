@@ -3,9 +3,10 @@ import Link from "next/link";
 
 import { FactoryDemo } from "./FactoryDemo";
 import { StoreIntent } from "./StudioEvent";
-import { Film, LayoutLab, MinutesLab, VoiceLab } from "./StudioLab";
+import { LayoutLab, MinutesLab, VoiceLab } from "./StudioLab";
+import { WorksShowcase } from "./WorksShowcase";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
-import { projects, showcase, signalKit, studioLabels, yorubeFacts, yorubeSteps } from "@/data/studio";
+import { projects, signalKit, studioLabels, yorubeFacts, yorubeSteps } from "@/data/studio";
 
 const minutesGuideHref = "/ai-use-cases/meeting-notes-to-minutes";
 
@@ -16,8 +17,7 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
   const more = en ? "/en/works" : "/works";
   const navigation = [
     [say("映像を見る", "Watch"), "#screen"],
-    [say("音楽を聴く", "Listen"), "#sound"],
-    [say("声を試す", "Narration"), "#voice-demo"],
+    [say("映像を相談する", "Commission a video"), en ? "/en/commission" : "/commission"],
     [say("お店を組み立てる", "Build a shop"), "#shop"],
     [say("仕事を自動化する", "Automate work"), "#tasks"],
     [say("11分野を比較", "Compare 11 fields"), compare],
@@ -99,21 +99,9 @@ export function Studio({ en = false, works = false }: { en?: boolean; works?: bo
 
       <section className="studioSection" id="screen">
         <small>{label("screen")}</small>
-        <h2>{say("音と映像の試写室", "Screening room")}</h2>
+        <h2>{say("公開中の映像", "Watch our films")}</h2>
         <p>{say("再生を選ぶとYouTubeに接続します。", "The player connects to YouTube only when selected.")}</p>
-        <div className="studioFilms">
-          {showcase.map(([id, j, e, jt, et, body, desc, field], i) => (
-            <article key={id} id={i === 1 ? "sound" : i === 3 ? "voice-demo" : undefined}>
-              <div>
-                <small>{say(j, e)}</small>
-                <h3>{say(jt, et)}</h3>
-                <p>{say(body, desc)}</p>
-                <Link href={compare + "#" + field}>{say("制作ツールの条件を比較", "Compare production tools")} →</Link>
-              </div>
-              <Film id={id} title={say(jt, et)} en={en} />
-            </article>
-          ))}
-        </div>
+        <WorksShowcase en={en} />
         {en && <VoiceLab en headingLevel="h3" />}
         <p>{say("リンク先の記事には広告が含まれます。", "Japanese guide · Contains an affiliate link.")}</p>
         <Link className="studioAction" href="/tools/elevenlabs">

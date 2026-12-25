@@ -1,6 +1,7 @@
 "use client";
 import {studioAction} from "./StudioEvent";
-import {useId,useState} from "react";
+import Image from "next/image";
+import {useState} from "react";
 
 export function LayoutLab({en=false}:{en?:boolean}){
  const [angle,turn]=useState(-31),[rows,rearrange]=useState(3);
@@ -22,96 +23,16 @@ export function LayoutLab({en=false}:{en?:boolean}){
  </div>
 }
 
-type FilmExcerpt = { startSeconds: number; endSeconds: number };
-
-export function Film({id,title,en=false,excerpt,headingLevel="h2"}:{
- id:string;title:string;en?:boolean;excerpt?:FilmExcerpt;headingLevel?:"h2"|"h3";
+/** YouTubeの動画。再生を選ぶまで、YouTubeには接続しない */
+export function Film({id,title,en=false,poster,alt=""}:{
+ id:string;title:string;en?:boolean;poster?:string;alt?:string;
 }){
- if(excerpt) return <ExcerptFilm id={id} title={title} en={en} excerpt={excerpt} headingLevel={headingLevel}/>;
- return <FullFilm id={id} title={title} en={en}/>;
-}
-
-function FullFilm({id,title,en}:{id:string;title:string;en:boolean}){
  const [play,set]=useState(false);
  return <div className="film">{play?<iframe allowFullScreen referrerPolicy="strict-origin-when-cross-origin" title={title} src={"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1"} allow="autoplay; encrypted-media; picture-in-picture"/>:
- <button type="button" onClick={()=>{studioAction("player_requested",id,en);set(true)}}><span aria-hidden>▶</span> {en?"Load YouTube player":"YouTubeで再生する"}<small>{title}</small></button>}
+ <button type="button" className={poster?"hasPoster":undefined} onClick={()=>{studioAction("player_requested",id,en);set(true)}}>
+  {poster?<Image src={poster} alt={alt} fill sizes="(max-width: 760px) 100vw, 40rem"/>:null}
+  <span aria-hidden>▶</span> <b>{en?"Load YouTube player":"YouTubeで再生する"}</b><small className={poster?"sr-only":undefined}>{title}</small></button>}
  <a href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noreferrer">{en?"Watch on YouTube ↗":"別画面で見る ↗"}</a></div>
-}
-
-function ExcerptFilm({ id, title, en, excerpt, headingLevel: Heading }: {
-  id: string; title: string; en: boolean; excerpt: FilmExcerpt; headingLevel: "h2" | "h3";
-}) {
-  const headingId = useId();
-  const playerId = useId();
-  const [mode, setMode] = useState<"excerpt" | "full" | null>(null);
-  const seconds = excerpt.endSeconds - excerpt.startSeconds;
-  const videoUrl = `https://www.youtube.com/watch?v=${id}`;
-  const embedUrl = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-  const focusClass = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700";
-
-  const startMinutes = Math.floor(excerpt.startSeconds / 60);
-  const startRest = excerpt.startSeconds % 60;
-
-  function toggleFullVideo() {
-    if (mode !== "full") studioAction("player_requested", id, en);
-    setMode(mode === "full" ? null : "full");
-  }
-
-  return (
-    <section aria-labelledby={headingId} className="tm-listen border-y border-stone-900 bg-white px-4 py-4 sm:px-5 sm:py-5">
-      <Heading id={headingId} className="text-lg font-bold leading-snug text-stone-950">
-        {en ? "Listen to an English narration sample" : "英語ナレーションを試聴"}
-      </Heading>
-      {en ? (
-        <p className="mt-1 text-sm leading-7 text-stone-700">
-          About {seconds} seconds of narration, starting at {startMinutes}:{String(startRest).padStart(2, "0")} of “{title}”. The YouTube player loads only when you press play.
-        </p>
-      ) : (
-        <p className="mt-1 text-sm leading-7 text-stone-700">
-          <span lang="en">{title}</span> の{startMinutes}分{startRest}秒から約{seconds}秒間、英語の読み上げを聞けます。再生時にYouTubeを読み込みます。
-        </p>
-      )}
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button
-          type="button"
-          aria-expanded={mode === "excerpt"}
-          aria-controls={playerId}
-          onClick={() => setMode(mode === "excerpt" ? null : "excerpt")}
-          className={`inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-teal-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-teal-900 ${focusClass}`}
-        >
-          <span aria-hidden="true">{mode === "excerpt" ? "■" : "▶"}</span>
-          {mode === "excerpt"
-            ? (en ? "Close the sample" : "試聴を閉じる")
-            : (en ? `Play about ${seconds} seconds` : `約${seconds}秒を再生`)}
-        </button>
-        <button
-          type="button"
-          aria-expanded={mode === "full"}
-          aria-controls={playerId}
-          onClick={toggleFullVideo}
-          className={`min-h-12 text-sm font-bold text-teal-700 underline underline-offset-4 ${focusClass}`}
-        >
-          {mode === "full" ? (en ? "Close the full video" : "全編を閉じる") : (en ? "Play the full video" : "全編を再生")}
-        </button>
-        <a href={videoUrl} target="_blank" rel="noreferrer" className={`inline-flex min-h-12 items-center text-sm font-bold text-teal-700 underline underline-offset-4 ${focusClass}`}>
-          {en ? "Watch on YouTube" : "別画面で見る"} <span aria-hidden="true" className="ml-1">↗</span>
-        </a>
-      </div>
-      <div id={playerId} hidden={!mode}>
-        {mode && (
-          <iframe
-            key={mode}
-            title={mode === "excerpt" ? (en ? `${title} (about ${seconds}-second sample)` : `${title}（約${seconds}秒の試聴）`) : title}
-            src={mode === "excerpt" ? `${embedUrl}&start=${excerpt.startSeconds}&end=${excerpt.endSeconds}` : embedUrl}
-            className="mt-3 aspect-video w-full bg-stone-950"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-      </div>
-    </section>
-  );
 }
 
 export type VoicePlan = { name: string; monthlyPrice: number; monthlyCharacters: number; commercialUse: string };
