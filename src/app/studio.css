@@ -103,13 +103,11 @@
 .workGrid article>p{margin:.35em 0 0;color:var(--ink-soft);font-size:.9375rem;line-height:1.85}
 .studio .workAsk{margin:1.25rem 0 0}
 .workAsk a{display:inline-flex;min-height:44px;align-items:center}
-.workNote{font-size:.875rem}
 @media(min-width:761px){
  .workGrid[data-count="2"],.workGrid[data-count="3"],.workGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
  .workGrid[data-count="1"] article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(1.5rem,3vw,2.5rem)}
  .workGrid[data-count="1"] .film{grid-row:1 / span 2}
 }
-@media(min-width:900px){.workGridShort{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .planLab{background:var(--night);color:#fff;padding:1.2rem;overflow:hidden}
 .planViewport{height:clamp(255px,25vw,350px);display:grid;place-items:center;perspective:1000px}

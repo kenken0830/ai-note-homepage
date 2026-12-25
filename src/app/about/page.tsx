@@ -240,7 +240,7 @@ export default function AboutPage() {
                 記事の誤り、掲載内容の権利、プライバシーに関するご連絡は、noteの
                 「クリエイターへのお問い合わせ」からお送りください。
                 対象ページのURLと、確認してほしい箇所をお知らせください。
-                AIの個別相談や法人導入支援の窓口ではありません。映像と3DCGの制作は「制作のご依頼」をご覧ください。
+                AIの個別相談や法人導入支援の窓口ではありません。映像と3DCGの制作は<Link href="/commission" className="tm-link">「制作のご依頼」</Link>をご覧ください。
               </p>
               <p className="mt-4">
                 <a

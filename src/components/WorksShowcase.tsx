@@ -27,28 +27,10 @@ function Ask({ group, en }: { group: keyof typeof asks; en: boolean }) {
   );
 }
 
-/** 公開中の作品の一覧。short では、まとまりごとに1本だけを並べる */
-export async function WorksShowcase({ en = false, short = false }: { en?: boolean; short?: boolean }) {
+/** 公開中の作品の一覧 */
+export async function WorksShowcase({ en = false }: { en?: boolean }) {
   const { groups, older } = await publicWorks();
   const pick = en ? 1 : 0;
-
-  if (short) {
-    return (
-      <div className="workGrid workGridShort">
-        {groups
-          .filter((group) => group.id !== "explain")
-          .map((group) => ({ group, item: group.items[0] }))
-          .map(({ group, item }) => (
-            <article key={item.id}>
-              <Film id={item.id} title={item.title[pick]} en={en} poster={item.poster} alt={item.alt[pick]} />
-              <h3>{item.title[pick]}</h3>
-              <p>{item.body[pick]}</p>
-              {group.id === "places" ? <p className="workNote">{group.note[pick]}</p> : null}
-            </article>
-          ))}
-      </div>
-    );
-  }
 
   return (
     <>
