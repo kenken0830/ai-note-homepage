@@ -1,9 +1,81 @@
-export const showcase=[
- ["Y1-wIiWqDG0","映像","Film","教室にシャボン玉は何個入る？","How many bubbles fill a classroom?","教室の体積と泡の大きさから見積もる映像。最初に自分の予想を立ててみてください。","Estimate the answer before watching the calculation.","video"],
- ["7NR2oSgo5Bo","作業用BGM","Lofi","夜の机でうたた寝する猫","A sleeping cat at midnight","Sunoで作った音楽とRunwayで動かした背景。作業中に気になる動きや音の変化を聴き比べてください。","A Suno soundtrack and a Runway background. Listen for changes that might break your focus.","music"],
- ["zPE-xf_e9qE","音楽","Music","Resonant Steel","Resonant Steel","27分35秒のDJセット。仕上がりは平均 −14.41 LUFS、真のピーク −1.65 dBTP。曲のつなぎ目を聴いてみてください。","A 27 min 35 sec mix measured at −14.41 LUFS integrated and −1.65 dBTP. Listen to the transitions.","music"],
- ["GrTqkZwqJho","英語ナレーション","Narration","定期処理を英語で説明する","Explaining scheduled tasks","英語ナレーションの消費記録は5,048文字。固有名詞と文の間に注目してください。","The voice record shows 5,048 characters. Listen for proper names and pauses.","voice"],
- ["L9DzJU1QZAM","日本語ナレーション","Japanese narration","問いの余韻","A question of housing","判例を扱う語り。長い一文をどこで区切っているか、音で確かめられます。","Listen to how the narrator breaks up a long sentence in a legal story.","voice"]
+export type Work={
+ id:string;
+ /** 公開の予約がある作品。この時刻を過ぎて、YouTubeで開ける事を確かめてから載せる */
+ publishAt?:string;
+ poster:string;
+ alt:readonly [string,string];
+ title:readonly [string,string];
+ body:readonly [string,string];
+};
+export type WorkGroup={
+ id:"places"|"anime"|"music"|"explain";
+ title:readonly [string,string];
+ note:readonly [string,string];
+ items:readonly Work[];
+};
+
+// 作品ページと商品ページに載せる動画。見られなくなった物は src/lib/publicWorks.ts が自動で外す。
+export const workGroups:readonly WorkGroup[]=[
+ {id:"places",title:["街と宿を、3Dで","Towns and inns in 3D"],
+  note:["宿の建物と中は、想像で作ったものです。実在の宿ではありません。","The inns are imagined, not real places to stay."],
+  items:[
+   {id:"a4QlRqkQJvU",publishAt:"2026-12-27T19:00:00+09:00",poster:"/works/yunoyado.jpg",
+    alt:["雨上がりの夕暮れに灯りがともる、木造三階建ての宿","A three-storey wooden inn glowing at dusk after rain"],
+    title:["湯の宿","Yu no Yado, a hot-spring inn"],
+    body:["木造三階建ての宿を1軒、瓦や障子の灯り、ぬれた石畳まで作り込みました。","One wooden inn, modelled down to the roof tiles, the light behind the paper screens and the wet paving."]},
+   {id:"K1BTj-rjfDs",publishAt:"2026-12-29T19:00:00+09:00",poster:"/works/yunoyado-ue.jpg",
+    alt:["Unreal Engineで描いた湯の宿の夕景","The same inn rendered in Unreal Engine"],
+    title:["湯の宿　Unreal Engine版","Yu no Yado in Unreal Engine"],
+    body:["同じ宿をUnreal Engineに移して撮りました。光とぬれた地面の見え方を比べられます。","The same inn moved into Unreal Engine. Compare the light and the wet ground."]},
+   {id:"SMx6HUmoS7w",publishAt:"2026-12-26T19:00:00+09:00",poster:"/works/gion.jpg",
+    alt:["夕暮れの祇園白川と、川沿いの町家","Gion Shirakawa at dusk with townhouses along the canal"],
+    title:["京都・祇園　歩いて入れる宿","Gion, Kyoto: walking into an inn"],
+    body:["国の3Dデータと地図から白川の街並みを起こし、川沿いを歩いて宿の暖簾をくぐります。","We rebuilt the Shirakawa streets from open 3D city data, then walk along the canal and into an inn."]},
+   {id:"3nfCyZGj2u8",publishAt:"2026-12-25T19:00:00+09:00",poster:"/works/asakusa.jpg",
+    alt:["夜の浅草寺と、その向こうに広がる東京の灯り","Senso-ji at night with the lights of Tokyo behind it"],
+    title:["浅草から日本列島まで","From Asakusa to the whole of Japan"],
+    body:["国が公開している3Dの街のデータ、約2,761万棟を1本の映像にしました。窓の灯りや人は演出です。","About 27.61 million buildings from Japan’s open 3D city data in one film. Window lights and people are added."]},
+  ]},
+ {id:"anime",title:["物語のアニメ","Animated stories"],
+  note:["声は日本語です。","Voices are in Japanese."],
+  items:[
+   {id:"wEDPrQr_urI",poster:"/works/nankai.jpg",
+    alt:["食堂のカウンターに並ぶ少年と大人、二つの丼","A boy and a grown-up at a diner counter with two bowls"],
+    title:["何回でも","As Many Times as You Like"],
+    body:["父の最後の留守電を、聞けないままでいる人の話。5分20秒。","Someone who still cannot listen to a father’s last voicemail. 5 min 20 s."]},
+   {id:"XlGdUW-9ME8",poster:"/works/tonton.jpg",
+    alt:["不安そうに壁の方を見る少女と「毎日五時、となりの壁が鳴る。」の文字","A worried girl facing the wall, with the Japanese title text"],
+    title:["トントン","Tonton"],
+    body:["ピアノを弾くと、となりの壁が鳴る。怒られていると思っていた少女の話。5分27秒。","Every time she plays the piano, someone knocks on the wall next door. 5 min 27 s."]},
+  ]},
+ {id:"music",title:["曲に合わせた映像","Visuals cut to music"],
+  note:["曲の拍に合わせて、光と動きを付けています。","Light and movement follow the beat."],
+  items:[
+   {id:"kz0f5ywLk8w",poster:"/works/kuroikagami.jpg",
+    alt:["青と赤の光をまとった、黒い鏡の顔の巨人","A giant with a black mirror face lit in blue and red"],
+    title:["Midnight Voltage　黒い鏡の巨人","Midnight Voltage"],
+    body:["テクノの曲に合わせた4K映像。4分19秒、言葉はありません。","A 4K visual for a techno track. 4 min 19 s, no words."]},
+  ]},
+ {id:"explain",title:["しくみを見せる動画","Explainers"],
+  note:["","In Japanese."],
+  items:[
+   {id:"RD0hvF7ECjQ",poster:"/works/tsuki.jpg",
+    alt:["月面の駅の看板と、地球を見上げる人","A station sign on the Moon and a figure looking up at Earth"],
+    title:["もし終電が、本当に月まで走ったら？","What if the last train really ran to the Moon?"],
+    body:["何日かかるかを先に計算し、その数字に合わせて3Dの場面を作りました。4分42秒。","We worked out the numbers first, then built the 3D scenes around them. 4 min 42 s."]},
+  ]},
+];
+
+// 作品ページの最初の大きな絵の候補。先に書いた物から、公開されている物を使う（湯の宿 → 何回でも）
+export const leadWorks:readonly string[]=["a4QlRqkQJvU","wEDPrQr_urI"];
+
+// 前からある作品。文字のリンクで載せる。[番号, 種類, 種類(英), 題, 題(英)]
+export const olderWorks=[
+ ["kpeF5XCZ-Ao","作り方","Walkthrough","AIに頼んで作った、ゲームの作り方","How we made a game by asking AI · Japanese"],
+ ["zPE-xf_e9qE","音楽","Music","Resonant Steel　27分のDJセット","Resonant Steel, a 27-minute DJ set"],
+ ["Y1-wIiWqDG0","映像","Film","教室にシャボン玉は何個入る？","How many bubbles fill a classroom? · Japanese"],
+ ["L9DzJU1QZAM","語り","Narration","問いの余韻　仮設住宅の期限後も住み続けたら","A question of housing, a legal story · Japanese"],
+ ["7NR2oSgo5Bo","作業用BGM","Lofi","夜の机でうたた寝する猫","A sleeping cat at midnight"],
 ] as const;
 export const projects=[
  ["漫画で学ぶ","Read a comic","CSVを開くと電話番号の先頭の0が消える理由","How to keep leading zeros in Excel · Japanese","https://note.com/life_to_ai/n/n5b84d8fa5685"],
@@ -17,10 +89,10 @@ export const signalKit="https://d-studio.booth.pm/items/8669280";
 
 // 作品ページの区切りごとの見出しラベル（日本語／英語）。
 export const studioLabels={
- stage:["自社の作例と3D素材","D-Studio / 3D assets"],
- signal:["01　3D素材","01 / 3D asset"],
- shop:["02　配置を試す","02 / Layout sketch"],
- screen:["03　映像と音","03 / Film and sound"],
+ stage:["自社で作って、公開している作品","Our own published work"],
+ signal:["02　3D素材","02 / 3D asset"],
+ shop:["03　配置を試す","03 / Layout sketch"],
+ screen:["01　映像と音","01 / Film and sound"],
  tasks:["04　自分で試す","04 / Hands on"],
  kit:["3D素材　コンビニ内装キット","D-Studio / Environments"]
 } as const;

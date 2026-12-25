@@ -3,6 +3,7 @@
   "_dated_readme": "動画や記事ごとのリンク。/go/<places の名前>-official-<sources の名前><月日2桁ずつ><同じ日の2本目からは b, c>。例 /go/work-official-lta1228。1本ごとに表へ足さなくてよい。飛び先を替える時は places の to だけを替える。",
   "places": {
     "work": { "to": "/commission", "note": "制作のご依頼" },
+    "worken": { "to": "/en/commission", "note": "制作のご依頼(英語)" },
     "shop": { "to": "/products", "note": "商品と無料キット" }
   },
   "sources": {

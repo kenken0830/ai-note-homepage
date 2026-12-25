@@ -967,7 +967,19 @@ a.tm-index-row:hover .tm-index-arrow {
   position: relative;
   isolation: isolate;
   color: white;
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+/* 帯の後ろと、帯の前にある見出しの間 */
+.cb + .tm-shell {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+.tm-home-hero > .tm-shell:first-child {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.tm-home-hero > .tm-shell:first-child .tm-home-title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 .studio-opening img { z-index:-2; object-position: 65% center; }
 .studio-opening::before {

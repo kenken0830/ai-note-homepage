@@ -21,6 +21,9 @@
 .stageText p{color:var(--night-soft);margin:.4rem 0 1.6rem}
 .stageText p:first-child{color:var(--night-soft)}
 
+.stageActions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
+.studio a.stageLink:not(.studioAction,.tm-index-row){color:#fff;min-height:44px;display:inline-flex;align-items:center}
+
 .studioAction,.planBar button,.tryLab button{color:#fff;background:var(--blue);border:1px solid var(--blue);display:inline-flex;justify-content:center;align-items:center;border-radius:2px;min-height:48px;padding:.7rem 1.25rem;font-size:.9375rem;font-weight:700;cursor:pointer;line-height:1.5;text-align:center}
 .stage .studioAction,.planBar button{background:#fff;border-color:#fff;color:var(--night)}
 .studioAction:hover,.tryLab button:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
@@ -38,19 +41,10 @@
 .studioPair details{background:var(--paper-deep);padding:.75rem 1rem}
 .studioPair summary{font-weight:700;cursor:pointer;padding:.8rem 0;min-height:44px}
 .studio .studioSection .studioPair{width:100%;padding-inline:0;margin-top:2rem}
-.studioSection ol{list-style:decimal;margin:1.2rem 0 1.2rem 1.5rem}
+.studioSection ol:not(.tryLab ol){list-style:decimal;margin:1.2rem 0 1.2rem 1.5rem}
 .studioSection li{margin:.7em 0}
 
-/* 試写室: 1本目を大きく、残りを2段組で並べる */
-.studioFilms{display:grid;gap:2.25rem clamp(2rem,4vw,3.5rem);margin-top:1.75rem}
-.studioFilms article{display:flex;flex-direction:column;gap:1rem;min-width:0;border-top:1px solid var(--line);padding-top:1.5rem}
-.studioFilms article:first-child{border-top-color:var(--ink)}
-.studioFilms article>div:first-child{flex:1}
-.studioFilms h3{font-size:clamp(1.15rem,1.7vw,1.4rem)}
-.studioFilms p{margin:.5em 0}
-.studioFilms article>div:first-child a{display:inline-flex;min-height:44px;align-items:center}
-.studio .studioFilms small{margin-bottom:.35rem}
-.studioFilms + .tryLab{margin-top:2.5rem}
+.studioSection>.tryLab{margin-top:2.5rem}
 
 /* 自分で試す: 2つの例題を横に並べる */
 .studioLabs{display:grid;gap:1.75rem clamp(2rem,4vw,3.5rem);align-items:start}
@@ -58,10 +52,6 @@
 .studioListTitle{margin:2.75rem 0 .8rem;font-size:clamp(1.1rem,1.6vw,1.3rem)}
 .studioFacts{max-width:46rem;margin-top:1rem}
 .studio .studioFacts + .studioEnd{padding-top:1.75rem}
-@media(min-width:761px){
- .studioFilms{grid-template-columns:repeat(2,minmax(0,1fr))}
- .studioFilms article:first-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
-}
 @media(min-width:900px){.studioLabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 試せる部品 */
@@ -71,7 +61,7 @@
 .tryLab label{display:block;margin-top:.9rem;font-size:.9375rem;font-weight:700}
 .tryLab input,.planBar input{display:block;width:100%;height:44px;accent-color:var(--blue)}
 .tryLab output{display:block;margin-top:.6rem;font:700 clamp(1.5rem,3vw,1.9rem)/1.4 var(--font-serif);font-variant-numeric:tabular-nums}
-.tryLab ol{margin:.8rem 0;border-top:1px solid var(--line)}
+.tryLab ol{list-style:none;margin:.8rem 0;border-top:1px solid var(--line)}
 .tryLab ol li{border-bottom:1px solid var(--line);padding:.55rem 0;font-variant-numeric:tabular-nums}
 .tryLab ol li strong{color:var(--shu)}
 .tryLab button{margin-top:.4rem}
@@ -94,6 +84,30 @@
 .film button:hover{background:#1b2740}
 .film button span{font-size:2rem;color:#a3c4f3}
 .film button small{margin:.4rem 1rem 0;letter-spacing:normal;color:var(--night-soft);font-weight:400}
+.film button.hasPoster{position:relative;overflow:hidden;isolation:isolate;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:.75rem;padding:1rem}
+.film button.hasPoster img{object-fit:cover;z-index:-2;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.film button.hasPoster::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(7 13 27 / .82),rgb(7 13 27 / .12) 38%,transparent 60%)}
+.film button.hasPoster span{display:grid;place-items:center;flex:none;width:3rem;height:3rem;padding-left:.2rem;border-radius:50%;background:#fff;color:var(--night);font-size:1.05rem;line-height:1}
+.film button.hasPoster b{font-size:.9375rem;line-height:3rem;text-align:left;text-shadow:0 1px 6px rgb(0 0 0 / .6)}
+.film button.hasPoster:hover img{transform:scale(1.03)}
+
+/* 作品: まとまりごとに、見出し・動画・相談先を並べる */
+.workGroup{padding-top:clamp(2rem,4vw,3.25rem);scroll-margin-top:5.5rem}
+.workGroup + .workGroup{margin-top:clamp(2rem,4vw,3.25rem);border-top:1px solid var(--line)}
+.workHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.5rem;margin-bottom:1.25rem}
+.studio .workHead p{margin:0;color:var(--ink-soft);font-size:.9375rem}
+.studio .workGroup>h3{margin-bottom:1rem}
+.workGrid{display:grid;gap:2.25rem clamp(1.5rem,3vw,2.5rem)}
+.workGrid article{min-width:0}
+.workGrid :is(h3,h4){margin:.35rem 0 0;font-size:1.125rem;font-weight:700;line-height:1.5}
+.workGrid article>p{margin:.35em 0 0;color:var(--ink-soft);font-size:.9375rem;line-height:1.85}
+.studio .workAsk{margin:1.25rem 0 0}
+.workAsk a{display:inline-flex;min-height:44px;align-items:center}
+@media(min-width:761px){
+ .workGrid[data-count="2"],.workGrid[data-count="3"],.workGrid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workGrid[data-count="1"] article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(1.5rem,3vw,2.5rem)}
+ .workGrid[data-count="1"] .film{grid-row:1 / span 2}
+}
 
 .planLab{background:var(--night);color:#fff;padding:1.2rem;overflow:hidden}
 .planViewport{height:clamp(255px,25vw,350px);display:grid;place-items:center;perspective:1000px}
@@ -111,6 +125,7 @@
 .planBar input{accent-color:#b9e1ff}
 .planLab p{font-size:.875rem;color:#dbe5f7;margin:.8rem 0 0}
 
+@media(prefers-reduced-motion:reduce){.film button.hasPoster img{transition:none;transform:none!important}}
 @media(prefers-reduced-motion:no-preference){.shopFloor{transition:transform .12s ease-out}.studioAction{transition:background .18s}}
 @media(max-width:760px){
  .studioPair{grid-template-columns:1fr;gap:1.5rem}
@@ -122,3 +137,23 @@
  .studioNav{gap:.1rem 1.2rem}
 }
 @media(min-width:761px) and (max-width:1050px){.stage img{width:58%}.stageText h2{max-width:37vw}.stageText p{max-width:33vw}}
+
+/* トップの「制作のご依頼」の帯 */
+.cb{background:var(--night);color:#fff;padding-block:clamp(1.75rem,3.5vw,2.75rem)}
+.cb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem clamp(2rem,5vw,4.5rem);align-items:center}
+.cb h2{font-size:clamp(1.45rem,2.6vw,2.1rem);font-weight:700;line-height:1.45;word-break:auto-phrase;text-wrap:balance}
+.cb p{margin-top:.7rem;color:var(--night-soft);line-height:1.85;word-break:auto-phrase}
+.cb .cb-links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.1rem}
+.cb-main{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.7rem 1.35rem;border-radius:2px;background:#fff;color:var(--night);font-weight:700}
+.cb-main:hover{background:#dce8f8}
+.cb-stop{min-height:2.75rem;color:var(--night-soft);font-size:.875rem;text-decoration:underline;text-underline-offset:.28em;cursor:pointer}
+.cb-clips{display:grid;grid-template-columns:.5625fr .5625fr 1.7778fr;gap:.9rem;align-items:start}
+.cb-clips a{min-width:0;font-size:.875rem;line-height:1.5}
+.cb-clips video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.cb-clips a[data-wide] video{aspect-ratio:16/9}
+.cb-clips b{display:block;margin-top:.55rem;word-break:auto-phrase}
+.cb-clips span{color:var(--night-soft)}
+.cb-clips a:hover b{text-decoration:underline;text-underline-offset:.3em}
+@media(max-width:900px){.cb-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.cb-clips{grid-template-columns:1fr 1fr}.cb-clips video{aspect-ratio:1}.cb-clips a[data-wide]{grid-column:1 / -1}}
+@media(prefers-reduced-motion:reduce){.cb-stop{display:none}}

@@ -1,11 +1,10 @@
-import {VoiceLab,Film} from "@/components/StudioLab";
+import {VoiceLab} from "@/components/StudioLab";
 import { ReferralClickTracker } from "@/components/ReferralClickTracker";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "@/components/ExternalLink";
 import { elevenLabsReview } from "@/data/elevenLabsReview";
 
-const { checkedDate, plans, sample, exampleVideo } = elevenLabsReview;
+const { checkedDate, plans, sample } = elevenLabsReview;
 const { starter, creator, pro } = plans;
 const number = new Intl.NumberFormat("ja-JP");
 
@@ -31,7 +30,6 @@ const title = titleParts.join("");
 
 const contents = [
   ["fit", "向く人・向かない人"],
-  ["listen", "作例の音声を聞く"],
   ["estimate", "必要なプランを試算する"],
   ["plans", "プラン別の料金と本数"],
   ["steps", "ナレーションを作る手順"],
@@ -104,17 +102,6 @@ export default function ElevenLabsReviewPage() {
               <li>無料のまま動画を収益化したい人。</li>
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section id="listen" aria-labelledby="example-heading">
-        <h2 id="example-heading">実際に作った英語動画で、声を確かめる</h2>
-        <p>
-          <ExternalLink href={exampleVideo.url} className="tm-link" medium="tool_review">{exampleVideo.title}</ExternalLink>
-          （{exampleVideo.duration}、台本{number.format(exampleVideo.characters)}字）
-        </p>
-        <div className="mt-4 max-w-[46rem]">
-          <Film id={exampleVideo.id} title={exampleVideo.title} excerpt={exampleVideo.excerpt} headingLevel="h3" />
         </div>
       </section>
 

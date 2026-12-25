@@ -6,6 +6,7 @@ import { EditorialLink } from "@/components/EditorialLink";
 import {
   editorialDestinations,
   editorialLocale,
+  englishHrefs,
   footerReferences,
   japaneseOnly,
   mainDestinations,
@@ -28,7 +29,7 @@ function Header({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
     return (
       <li key={purpose}>
         <EditorialLink
-          href={purpose === "tools" ? tools : english && purpose === "works" ? "/en/works" : destination.href}
+          href={purpose === "tools" ? tools : english && englishHrefs[purpose] ? englishHrefs[purpose] : destination.href}
           aria-current={pathname === destination.href || pathname.startsWith(destination.href + "/") ? "page" : undefined}
           purpose={purpose}
           placement="site_header"

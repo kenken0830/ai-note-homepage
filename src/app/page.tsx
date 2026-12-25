@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { CommissionBand } from "@/components/CommissionBand";
 import { CtaButton } from "@/components/CtaButton";
 import { SiteSearch } from "@/components/SiteSearch";
 import { Film, MinutesLab, VoiceLab } from "@/components/StudioLab";
@@ -32,7 +33,7 @@ const recommendedSlugs = [
 export const metadata: Metadata = {
   title: { absolute: "Tasmio AI ｜ 仕事のAI手順とツール比較、映像・音楽・3Dの作例" },
   description:
-    "議事録、週報、ナレーション、3D素材。仕事ごとに、AIで進める手順と依頼文、ツールの課金単位と契約前の注意点をまとめた日本語ガイド。音声の試聴と使用量の見積もりもできます。",
+    "議事録、週報、ナレーション、3D素材。仕事ごとに、AIで進める手順と依頼文、ツールの課金単位と契約前の注意点をまとめた日本語ガイド。語りの例を聞いて、使用量の見積もりもできます。",
   alternates: { canonical: "/", languages: { ja: "/", en: "/en", "x-default": "/" } },
 };
 
@@ -45,7 +46,7 @@ const sampleFieldId = "voice";
 const sampleField = fields[sampleFieldId];
 const sampleGuide = comparisonGuides.find((guide) => guide.id === sampleFieldId);
 const matrixHeadings = ["向いている作業", "料金・利用枠", "見落としやすい点"];
-const { exampleVideo, sample } = elevenLabsReview;
+const { sample } = elevenLabsReview;
 
 function PickList({ items, noteId }: { items: JobEntry[]; noteId: string }) {
   return (
@@ -92,6 +93,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <CommissionBand />
         <div className="tm-shell">
           <div className="tm-home-top">
             <div>
@@ -197,14 +199,9 @@ export default function Home() {
 
           <div className="tm-listen-grid">
             <div>
-              <Film
-                id={exampleVideo.id}
-                title={exampleVideo.title}
-                excerpt={exampleVideo.excerpt}
-                headingLevel="h3"
-              />
+              <Film id="RD0hvF7ECjQ" title="もし終電が、本当に月まで走ったら？" poster="/works/tsuki.jpg" alt="月面の駅の看板と、地球を見上げる人" />
               <p className="tm-note mt-4">
-                自社の英語解説動画（{exampleVideo.duration}、台本{exampleVideo.characters.toLocaleString("ja-JP")}字）の一部です。声の好みや聞き取りやすさは、自分の台本でも確かめてください。
+                自社で作った日本語の動画（4分42秒）です。語りの速さや、数字の聞き取りやすさを確かめられます。声の好みは、自分の台本でも試してください。
               </p>
             </div>
             <div>
@@ -341,16 +338,7 @@ export default function Home() {
 
       <section className="tm-home-plain" aria-labelledby="works-heading">
         <div className="tm-shell tm-home-works">
-          <figure>
-            <Image
-              src="/d-studio/cqsa-cover.png"
-              alt="青いレンズと紫のフィンを持つSF通信装置の3D素材"
-              width={1950}
-              height={1300}
-              sizes="(max-width: 62rem) 100vw, 34rem"
-            />
-            <figcaption>自社の3D素材「Cyber Quantum Signal Amplifier」</figcaption>
-          </figure>
+          <Film id="wEDPrQr_urI" title="短編アニメ『何回でも』" poster="/works/nankai.jpg" alt="食堂のカウンターに並ぶ少年と大人、二つの丼" />
           <div>
             <p className="tm-kicker">自社の作例</p>
             <h2 id="works-heading">
@@ -358,7 +346,7 @@ export default function Home() {
               <span className="tm-ph">自分たちで作った映像・音楽・3D。</span>
             </h2>
             <p className="tm-lead">
-              動画、作業用BGM、ナレーション、ゲーム向けの3D素材を公開しています。その場で再生でき、3D素材は販売先で収録内容と価格を確かめられます。
+              短編アニメ、曲に合わせた映像、しくみを見せる動画、ゲーム向けの3D素材を公開しています。ここで見られる『何回でも』は、父の最後の留守電を聞けないままでいる人の話です。
             </p>
             <p className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
               <Link href="/works" className="tm-link tm-link-row">

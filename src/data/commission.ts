@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { dStudioSupportEmail } from "@/data/dStudio";
 
 export type CommissionService = "cm" | "3d" | "mv" | "other";
 
@@ -8,7 +9,7 @@ export const commissionServices: readonly {
   id: CommissionService;
   label: string;
   price?: string;
-  /** ココナラの出品ページ。公開されたらここにURLを入れると、送り先がココナラに替わる */
+  /** ココナラの出品ページ。公開されたらここにURLを入れると、個人のお客様の案内にリンクが出る */
   listingUrl?: string;
   asks: readonly Ask[];
 }[] = [
@@ -61,11 +62,17 @@ export const commissionServices: readonly {
   },
 ];
 
-/** 出品ページができるまでの送り先。サイトで前から案内している窓口を使う */
+/** 相談の送り先。サポートのページに出している宛先と同じ */
+export const commissionMail = {
+  to: dStudioSupportEmail,
+  subject: (service: string) => `制作の相談（${service}）`,
+} as const;
+
+/** メールを使わない人の送り先 */
 export const commissionContact = {
   href: siteConfig.contactUrl,
-  label: "noteのお問い合わせから送る",
-  note: "ココナラの出品ページは準備中です。それまでのご相談は、noteの「クリエイターへのお問い合わせ」でお受けします。",
+  label: "noteから送る",
+  note: "noteの会員登録が必要です",
 } as const;
 
 /** ?from= に付ける印と、画面での名前 */

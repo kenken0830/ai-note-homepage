@@ -3,6 +3,9 @@ import { StorefrontGrid } from "@/components/StorefrontGrid";
 import { storefrontGroups } from "@/data/storefronts";
 import {Studio} from "@/components/Studio";
 import { CtaButton } from "@/components/CtaButton";
+// 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
+export const revalidate = 3600;
+
 export const metadata={title:"作品と販売先",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
 export default function Page(){return <main><Studio works />
       <Section>

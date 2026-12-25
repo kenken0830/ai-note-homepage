@@ -1,5 +1,8 @@
 import { Studio } from "@/components/Studio";
 
+// 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Works and stores",
   alternates: { canonical: "/en/works", languages: { ja: "/works", en: "/en/works" } },

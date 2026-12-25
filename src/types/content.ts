@@ -6,6 +6,7 @@ export type PlatformId =
   | "github"
   | "x"
   | "youtube"
+  | "youtube-anime"
   | "newsletter"
   | "community";
 

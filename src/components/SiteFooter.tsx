@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import {
   editorialDestinations,
   editorialLocale,
+  englishHrefs,
   footerGroups,
   footerReferences,
   japaneseOnly,
@@ -47,7 +48,7 @@ function Footer({ pathname, queryLanguage }: { pathname: string; queryLanguage: 
                   {group.destinations.map((purpose) => (
                     <li key={purpose}>
                       <EditorialLink
-                        href={purpose === "tools" ? tools : english && purpose === "works" ? "/en/works" : editorialDestinations[purpose].href}
+                        href={purpose === "tools" ? tools : english && englishHrefs[purpose] ? englishHrefs[purpose] : editorialDestinations[purpose].href}
                         purpose={purpose} placement="site_footer">
                         {editorialDestinations[purpose][language]}{english && japaneseOnly(purpose) ? " (Japanese)" : ""}
                       </EditorialLink>

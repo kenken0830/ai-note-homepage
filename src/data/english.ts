@@ -37,7 +37,12 @@ export const englishPages: EnglishPage[] = [
   {
     href: "/en/works",
     title: "Works and stores",
-    text: "Films, music, narration and 3D assets we made, with players and store links.",
+    text: "Films, music and 3D assets we made, with players and store links.",
+  },
+  {
+    href: "/en/commission",
+    title: "Commission a video",
+    text: "What we make, what it starts from, and an email with three questions to fill in.",
   },
   {
     href: "/en/works/yorube",

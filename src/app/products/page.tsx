@@ -5,9 +5,13 @@ import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
+import { CommissionBand } from "@/components/CommissionBand";
 import { RelatedDestinations } from "@/components/RelatedDestinations";
 import { publicProducts } from "@/data/products";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
+
+// 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "商品一覧",
@@ -86,6 +90,7 @@ export default function ProductsPage() {
           </article>
         </Section>
       ) : null}
+      <CommissionBand />
       <Section>
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>

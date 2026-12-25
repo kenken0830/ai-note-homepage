@@ -57,8 +57,8 @@ export const siteConfig = {
   noteUrl: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
   contactEmail: normalizePublicEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   youtubeChannels: [
-    { name: "届いてほしい言葉", url: "https://www.youtube.com/@届いてほしい言葉" },
-    { name: "みんなの感情部屋", url: "https://www.youtube.com/@みんなの感情部屋" },
+    { name: "もしも行き", url: "https://www.youtube.com/channel/UCDhaDAODjzkQ3I4o_SGhOyw" },
+    { name: "Factory OS アニメ", url: "https://www.youtube.com/@FactoryOSアニメ" },
   ],
   links: {
     note: normalizeNoteUrl(process.env.NEXT_PUBLIC_NOTE_URL),
