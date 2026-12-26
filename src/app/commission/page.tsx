@@ -48,8 +48,8 @@ export default function CommissionPage() {
                   priority
                 />
               </div>
-              <b>お店の15秒CM</b>
-              <i>12,000円</i>
+              <b>和カフェの15秒CMを見る</b>
+              <i>お店のCM 12,000円</i>
             </a>
             <a href="#3d" style={{ "--r": 0.5625 } as CSSProperties}>
               <div className="cq-pic">
