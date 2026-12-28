@@ -263,6 +263,174 @@
       "store": "booth",
       "video": "hp01",
       "note": "無料の医療ラボ小物 02。/products から。"
+    },
+    "kousei-booth-hp03": {
+      "to": "https://booth.pm/ja/items/9542356",
+      "kit": "kousei",
+      "store": "booth",
+      "video": "hp03",
+      "note": "記事の校正キット。商品のページ /products/source-check-kit から。"
+    },
+    "kousei-booth-hp04": {
+      "to": "https://booth.pm/ja/items/9542356",
+      "kit": "kousei",
+      "store": "booth",
+      "video": "hp04",
+      "note": "記事の校正キット。職場で使うページ /for-work から。"
+    },
+    "kousei-booth-en01": {
+      "to": "https://booth.pm/en/items/9542356",
+      "kit": "kousei",
+      "store": "booth",
+      "video": "en01",
+      "note": "記事の校正キット。英語の体験版 /en/products/source-check-demo から。"
+    },
+    "scifilab-booth-en01": {
+      "to": "https://booth.pm/en/items/8719553",
+      "kit": "scifilab",
+      "store": "booth",
+      "video": "en01",
+      "note": "SFの研究室キット。/en/products から。"
+    },
+    "corridor-booth-en01": {
+      "to": "https://booth.pm/en/items/8639263",
+      "kit": "corridor",
+      "store": "booth",
+      "video": "en01",
+      "note": "SFの通路キット。/en/products から。"
+    },
+    "neonsec-booth-en01": {
+      "to": "https://booth.pm/en/items/8657313",
+      "kit": "neonsec",
+      "store": "booth",
+      "video": "en01",
+      "note": "警備の小物12点。/en/products から。"
+    },
+    "neonrbx-booth-en01": {
+      "to": "https://booth.pm/en/items/8513853",
+      "kit": "neonrbx",
+      "store": "booth",
+      "video": "en01",
+      "note": "ネオン Roblox キット Plus。/en/products から。"
+    },
+    "vtuberstudio-booth-en01": {
+      "to": "https://booth.pm/en/items/8721001",
+      "kit": "vtuberstudio",
+      "store": "booth",
+      "video": "en01",
+      "note": "VTuberの配信スタジオ。/en/products から。"
+    },
+    "chibimochi-booth-en01": {
+      "to": "https://booth.pm/en/items/9494139",
+      "kit": "chibimochi",
+      "store": "booth",
+      "video": "en01",
+      "note": "ちびモチ 12しゅるい。/en/products から。"
+    },
+    "sodatsu12-booth-en01": {
+      "to": "https://booth.pm/en/items/9494201",
+      "kit": "sodatsu12",
+      "store": "booth",
+      "video": "en01",
+      "note": "そだつモチ 12しゅるい。/en/products から。"
+    },
+    "jsk-unity-en01": {
+      "to": "https://assetstore.unity.com/packages/3d/environments/urban/japanese-subway-station-kit-liminal-anomaly-428958",
+      "kit": "jsk",
+      "store": "unity",
+      "video": "en01",
+      "note": "駅のキット Unity版。/en/products から。"
+    },
+    "jsk-fab-en01": {
+      "to": "https://www.fab.com/listings/ab4d8f75-8859-4b94-ae70-64308156b8f7",
+      "kit": "jsk",
+      "store": "fab",
+      "video": "en01",
+      "note": "駅のキット Fab版。/en/products から。"
+    },
+    "kyoto-fab-en01": {
+      "to": "https://www.fab.com/listings/73df8e8d-a905-491c-a02b-f7804b1bfed7",
+      "kit": "kyoto",
+      "store": "fab",
+      "video": "en01",
+      "note": "Kyoto-Style Retro Town Kit。/en/products から。"
+    },
+    "jcv-fab-en01": {
+      "to": "https://www.fab.com/listings/1818a14c-795d-4e5d-858b-775722961a5d",
+      "kit": "jcv",
+      "store": "fab",
+      "video": "en01",
+      "note": "Yorube Mart Convenience Store Interior Kit。/en/products から。"
+    },
+    "school-fab-en01": {
+      "to": "https://www.fab.com/listings/cc1193fc-2a09-4837-9638-fe7f69e6071b",
+      "kit": "school",
+      "store": "fab",
+      "video": "en01",
+      "note": "Japanese School & School Grounds。/en/products から。"
+    },
+    "shrine-unity-en01": {
+      "to": "https://assetstore.unity.com/packages/3d/environments/historic/japanese-shrine-approach-urp-environment-kit-415372",
+      "kit": "shrine",
+      "store": "unity",
+      "video": "en01",
+      "note": "Japanese Shrine & Approach。/en/products から。"
+    },
+    "shrine-fab-en01": {
+      "to": "https://www.fab.com/listings/56feb6ae-35af-403e-a7cb-6f2cf0a11a99",
+      "kit": "shrine",
+      "store": "fab",
+      "video": "en01",
+      "note": "Japanese Shrine & Approach。/en/products から。"
+    },
+    "cafe-unity-en01": {
+      "to": "https://assetstore.unity.com/packages/3d/environments/urban/showa-cafe-environment-kit-urp-editable-blender-414678",
+      "kit": "cafe",
+      "store": "unity",
+      "video": "en01",
+      "note": "Showa Cafe Environment Kit。/en/products から。"
+    },
+    "cafe-fab-en01": {
+      "to": "https://www.fab.com/listings/61477a96-7352-4212-b6d3-384bd4c8957c",
+      "kit": "cafe",
+      "store": "fab",
+      "video": "en01",
+      "note": "Showa Cafe Environment Kit。/en/products から。"
+    },
+    "joa-unity-en01": {
+      "to": "https://assetstore.unity.com/packages/3d/environments/historic/japanese-onsen-ryokan-alley-environment-407950",
+      "kit": "joa",
+      "store": "unity",
+      "video": "en01",
+      "note": "Japanese Onsen Ryokan & Alley Environment。/en/products から。"
+    },
+    "joa-fab-en01": {
+      "to": "https://www.fab.com/listings/19f8ef6b-bbd3-4bfe-b411-69656ca54f7b",
+      "kit": "joa",
+      "store": "fab",
+      "video": "en01",
+      "note": "Japanese Onsen Ryokan & Alley Environment。/en/products から。"
+    },
+    "signs-unity-en01": {
+      "to": "https://assetstore.unity.com/packages/3d/props/exterior/japanese-signs-pack-100-retro-street-signs-430140",
+      "kit": "signs",
+      "store": "unity",
+      "video": "en01",
+      "note": "Japanese Signs Pack。/en/products から。"
+    },
+    "shelter-fab-en01": {
+      "to": "https://www.fab.com/listings/57027acf-d92c-4ca6-b2ac-7942138f8f8e",
+      "kit": "shelter",
+      "store": "fab",
+      "video": "en01",
+      "note": "Temporary Emergency Shelter Setup Kit。/en/products から。"
+    },
+    "sfpower-fab-en01": {
+      "to": "https://www.fab.com/listings/30a543f4-da02-417b-92f9-d527e2a30826",
+      "kit": "sfpower",
+      "store": "fab",
+      "video": "en01",
+      "note": "SF Power & Maintenance Modules。/en/products から。"
     }
   }
 }

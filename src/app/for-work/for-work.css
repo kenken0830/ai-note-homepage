@@ -1,0 +1,91 @@
+.fw-button {
+  min-height: 3rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.6rem 1.15rem;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fw-button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.fw-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.fw-copy code {
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line-firm);
+  color: var(--ink);
+}
+
+.fw-sheet {
+  border: 1px solid var(--line-firm);
+  border-top: 3px solid var(--ink);
+  padding: 1.25rem;
+  background: var(--paper-card);
+}
+
+.fw-sheet .tm-facts > div {
+  padding-block: 0.6rem;
+}
+
+@media (min-width: 40rem) {
+  .fw-sheet {
+    padding: 2rem;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  .editorial-header,
+  .editorial-footer,
+  .fw-button,
+  .fw-copy [role="status"] {
+    display: none !important;
+  }
+
+  html[data-print="sheet"] .fw > :not(#sheet-part),
+  html[data-print="quote"] .fw > :not(#quote-part),
+  html[data-print] .fw-around {
+    display: none !important;
+  }
+
+  html[data-print] .fw,
+  html[data-print] .fw > * {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .fw-sheet {
+    border: 0;
+    padding: 0;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.6;
+  }
+
+  .fw-sheet .tm-facts > div {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    padding-block: 0.3rem;
+    break-inside: avoid;
+  }
+
+  .fw-sheet .tm-facts dt,
+  .fw-sheet .tm-facts dd {
+    font-size: 9.5pt;
+    line-height: 1.6;
+  }
+}

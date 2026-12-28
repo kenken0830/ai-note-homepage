@@ -41,6 +41,12 @@ export const sourceCheckKit = {
   price: "2,980円",
   href: storeHref("kousei-booth-hp01"),
   hrefFromSample: storeHref("kousei-booth-hp02"),
+  priceEn: "¥2,980",
+  hrefFromPage: storeHref("kousei-booth-hp03"),
+  hrefFromWork: storeHref("kousei-booth-hp04"),
+  hrefFromDemoEn: storeHref("kousei-booth-en01"),
+  page: "/products/source-check-kit",
+  demo: "/products/source-check-demo",
   sample: { label: "ずれを1つ見つける見本を見る", href: "/products/source-check-sample" } as SamplePage,
 };
 
@@ -117,5 +123,60 @@ export const freeStoreAssets: StoreItem[] = [
     price: "無料",
     text: "動かない3Dの小物6点です。",
     href: storeHref("medlab2-booth-hp01"),
+  },
+];
+
+/** 英語の商品の入口（/en/products）。英語の説明がある、いま買える有料の物だけ。 */
+export const englishCheckedOn = "December 28, 2026";
+
+export const englishBoothItems: StoreItem[] = [
+  {
+    id: "en-scifi-lab",
+    name: "Modular Sci-Fi Lab & Control Room Builder Kit",
+    price: "¥4,980",
+    text: "36 modular pieces for labs, control rooms and facilities, with 4 demo scenes. Unity 6000.5.2f1 with URP, plus FBX and GLB files.",
+    href: storeHref("scifilab-booth-en01"),
+  },
+  {
+    id: "en-corridor",
+    name: "Low-Poly Modular Neon Sci-Fi Corridor Kit",
+    price: "¥1,500",
+    text: "30 corridor pieces and 5 route presets. FBX, GLB and Blender files, with Unity 6000.5.2f1 and Unreal Engine 5.8 packages.",
+    href: storeHref("corridor-booth-en01"),
+  },
+  {
+    id: "en-security-props",
+    name: "Neon Security Visual Props Pack",
+    price: "¥1,400",
+    text: "12 static low-poly props for sci-fi scenes, in FBX, GLB and Blender formats. Visuals only: no gameplay code or animation.",
+    href: storeHref("neonsec-booth-en01"),
+  },
+  {
+    id: "en-roblox-neon",
+    name: "Neon Roblox Game Kit Plus",
+    price: "¥2,480",
+    text: "20 light props and one large gate for Roblox games, in GLB and FBX. You upload them to your own experience. Roblox has not reviewed them.",
+    href: storeHref("neonrbx-booth-en01"),
+  },
+  {
+    id: "en-vtuber-studio",
+    name: "Cyber VTuber Studio Builder Kit",
+    price: "¥1,280",
+    text: "A neon studio for talk and streaming scenes: 12 shapes, 3 color variants and a Unity 6000.5.2f1 scene. No avatar and no tracking or OBS software.",
+    href: storeHref("vtuberstudio-booth-en01"),
+  },
+  {
+    id: "en-chibi-mochi",
+    name: "Chibi Mochi avatar, 12 colors",
+    price: "¥3,000",
+    text: "A tiny round avatar for VRChat on PC, with colors and hats you switch in the menu. Tested inside Unity, not yet inside VRChat.",
+    href: storeHref("chibimochi-booth-en01"),
+  },
+  {
+    id: "en-growing-mochi",
+    name: "Growing Mochi pet, 12 kinds",
+    price: "¥1,500",
+    text: "A small pet for VRChat avatars on PC. It grows when you pat it. Tested inside Unity, not yet inside VRChat.",
+    href: storeHref("sodatsu12-booth-en01"),
   },
 ];

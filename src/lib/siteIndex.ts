@@ -101,6 +101,27 @@ const pageEntries: SearchEntry[] = [
     keys: "商品 販売 BOOTH 3D 素材 入札 清掃 校正 出典",
   },
   {
+    title: "記事の校正キット",
+    text: "記事の数字と、出典を写した帳面を照らす道具。完成例、手順、必要な環境、値段、よくある質問。",
+    href: "/products/source-check-kit",
+    kind: "商品",
+    keys: "校正 出典 数字 点検 記事 ファクトチェック Python BOOTH 値段",
+  },
+  {
+    title: "AIの原稿を直す3問",
+    text: "架空の社内報を元の資料と見比べ、直す所を選ぶ無料の練習。採点と理由つきです。",
+    href: "/products/source-check-demo",
+    kind: "練習",
+    keys: "体験版 無料 社内報 研修 広報 校正 ファクトチェック 割合 分母",
+  },
+  {
+    title: "職場で使う",
+    text: "校正キットを仕事で使う時の範囲、導入の手順、支払いと受け取り、印刷できる社内説明用の1枚。",
+    href: "/for-work",
+    kind: "案内",
+    keys: "会社 法人 業務 稟議 社内 導入 利用条件 人数 印刷",
+  },
+  {
     title: "記事の校正キットの見本",
     text: "元の資料は2月、写した表は4月。このずれを、点検の画面で見つける所まで見られます。",
     href: "/products/source-check-sample",

@@ -73,6 +73,7 @@ export const footerGroups = [
 export const englishHrefs: Partial<Record<EditorialDestination, string>> = {
   works: "/en/works",
   commission: "/en/commission",
+  products: "/en/products",
 };
 
 // 日本語版だけにあるページ（英語表示のときに「日本語」と添える）
@@ -86,6 +87,6 @@ export function editorialLocale(pathname: string, queryLanguage: string | null) 
     language,
     home: language === "en" ? "/en" : "/",
     tools: language === "en" ? "/tools?lang=en" : "/tools",
-    switchTo: /^\/(en\/)?(works(\/|$)|commission$|ai-company$|tools\/ai-approval$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
+    switchTo: /^\/(en\/)?(works(\/|$)|commission$|products(\/source-check-demo)?$|ai-company$|tools\/ai-approval$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
   } as const;
 }

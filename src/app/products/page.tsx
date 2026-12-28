@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "商品一覧",
   description:
     "国の入札準備表、記事の数字と出典を照らす校正キット、3D素材、商品の3DCG動画の依頼、無料の物を、使い道から選べます。",
-  alternates: { canonical: "/products" },
+  alternates: { canonical: "/products", languages: { ja: "/products", en: "/en/products" } },
 };
 
 const purposes = [
@@ -133,17 +133,30 @@ export default function ProductsPage() {
             <p className="max-w-[41rem] leading-[1.9] text-stone-600">
               記事の数字と、出典を写した帳面を照らし合わせ、合わない所を行の番号で知らせます。記事の型、点検のプログラム、表紙と図を作る道具が入っています。
             </p>
-            <p className="mt-3">
-              <Link href={sourceCheckKit.sample.href} className="tm-link tm-link-row">
-                {sourceCheckKit.sample.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </p>
+            <ul className="mt-3">
+              {[
+                [sourceCheckKit.page, "完成例・手順・よくある質問を見る"],
+                [sourceCheckKit.demo, "AIの原稿を直す3問を試す（無料）"],
+                [sourceCheckKit.sample.href, sourceCheckKit.sample.label],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="tm-link tm-link-row">
+                    {label}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <div className="mt-4">
               <CtaButton href={sourceCheckKit.href} purpose="product_purchase" trackingId={`product_${sourceCheckKit.id}`}>
                 校正キットをBOOTHで見る
               </CtaButton>
             </div>
+            <p className="mt-3">
+              <Link href="/for-work" className="tm-link tm-link-row">
+                職場で使う時はこちら<span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </div>
           <dl className="tm-facts self-start text-sm">
             <div>

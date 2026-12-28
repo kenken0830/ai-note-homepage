@@ -45,6 +45,16 @@ export const englishPages: EnglishPage[] = [
     text: "What we make, what it starts from, and an email with three questions to fill in.",
   },
   {
+    href: "/en/products",
+    title: "Products to buy",
+    text: "3D kits for Unity, Unreal Engine, Roblox and VRChat, with English descriptions, prices and store links.",
+  },
+  {
+    href: "/en/products/source-check-demo",
+    title: "Fix an AI draft in 3 questions",
+    text: "Compare a made-up draft with its source, choose what to fix, and see the reasons. Free, no sign-up.",
+  },
+  {
     href: "/en/works/yorube",
     title: "Yorube Mart kit",
     text: "What the FBX files include, what they leave out, and a layout sketch to try.",

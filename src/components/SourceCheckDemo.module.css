@@ -1,0 +1,193 @@
+.papers {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.paper {
+  border: 1px solid var(--line-firm);
+  border-top: 3px solid var(--ink);
+  padding: 1rem 1.15rem 1.15rem;
+  background: var(--paper-card);
+}
+
+.paper h2 {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.paper dl {
+  margin-top: 0.5rem;
+}
+
+.paper dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-block: 0.4rem;
+}
+
+.paper dd {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.draft {
+  margin-top: 0.6rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 2;
+}
+
+.small {
+  max-width: 46rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.questions {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+
+.questions fieldset {
+  min-width: 0;
+}
+
+.questions legend {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.questions label {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line-firm);
+  padding: 0.55rem 0.9rem;
+  background: var(--paper-card);
+  color: var(--ink);
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.questions label:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-wash);
+}
+
+.questions label:has(input:disabled) {
+  cursor: default;
+}
+
+.questions label:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.questions input {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  accent-color: var(--blue);
+}
+
+.questions label b {
+  display: inline-block;
+  margin-left: 0.6rem;
+  font-size: 0.8125rem;
+}
+
+.questions label.right {
+  border: 2px solid var(--blue);
+  background: var(--blue-wash);
+}
+
+.right b {
+  color: var(--blue);
+}
+
+.questions label.missed:has(input) {
+  border-color: var(--shu);
+  background: var(--paper-card);
+}
+
+.missed b {
+  color: var(--shu);
+}
+
+.why {
+  margin-top: 0.75rem;
+  border-left: 3px solid var(--line-firm);
+  padding-left: 1rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.score,
+.again {
+  min-height: 3rem;
+  border: 1px solid var(--blue);
+  border-radius: 2px;
+  padding: 0.65rem 1.25rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.again {
+  margin-top: 1.25rem;
+  background: var(--paper-card);
+  color: var(--blue);
+}
+
+.result {
+  margin-top: 2.25rem;
+  border-top: 3px solid var(--ink);
+  padding-top: 1.25rem;
+}
+
+.result h2 {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.result h3 {
+  margin-top: 1.25rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.result ul,
+.result ol {
+  margin-top: 0.4rem;
+  padding-left: 1.4rem;
+  list-style: disc;
+}
+
+.result ol {
+  list-style: decimal;
+}
+
+@media (min-width: 48rem) {
+  .papers {
+    grid-template-columns: 1fr 1fr;
+  }
+}

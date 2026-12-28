@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaButton } from "@/components/CtaButton";
 import { sourceCheckKit, storeCheckedOn } from "@/data/storeProducts";
 
@@ -180,6 +181,11 @@ export default function SourceCheckSamplePage() {
               校正キットをBOOTHで見る
             </CtaButton>
           </div>
+          <p className="mt-4">
+            <Link href={sourceCheckKit.page} className="tm-link tm-link-row">
+              手順と必要な環境、よくある質問を見る<span aria-hidden="true">→</span>
+            </Link>
+          </p>
           <p className="mt-8 text-sm leading-7 text-stone-600">このページは、AIと一緒に書いています。</p>
         </section>
       </div>
