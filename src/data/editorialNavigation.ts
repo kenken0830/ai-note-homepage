@@ -9,7 +9,7 @@ export const editorialDestinations = {
   },
   products: {
     href: "/products", ja: "商品", en: "Products",
-    description: "無料キットとゲーム向けの3D素材を探す。",
+    description: "記事の校正キット、3D素材、無料キットを探す。",
   },
   works: {
     href: "/works", ja: "作品と販売先", en: "Works",

@@ -29,6 +29,7 @@ const ROUTE_CONFIG: Record<
   "/workflows": { priority: 0.7, changeFrequency: "monthly" },
   "/updates": { priority: 0.6, changeFrequency: "weekly" },
   "/products": { priority: 0.5, changeFrequency: "monthly" },
+  "/products/source-check-sample": { priority: 0.6, changeFrequency: "monthly" },
   "/en": { priority: 0.8, changeFrequency: "weekly" },
   "/en/tools/ai-approval": { priority: 0.7, changeFrequency: "monthly" },
   "/en/commission": { priority: 0.7, changeFrequency: "monthly" },

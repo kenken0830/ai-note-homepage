@@ -95,10 +95,17 @@ const pageEntries: SearchEntry[] = [
   },
   {
     title: "商品と無料キット",
-    text: "無料キットと、販売中の3D素材。配布先と販売先を掲載しています。",
+    text: "記事の校正キット、3D素材、商品の動画の依頼、無料の物を、使い道から選べます。",
     href: "/products",
     kind: "案内",
-    keys: "商品 販売 BOOTH 3D 素材",
+    keys: "商品 販売 BOOTH 3D 素材 校正 出典",
+  },
+  {
+    title: "記事の校正キットの見本",
+    text: "元の資料は2月、写した表は4月。このずれを、点検の画面で見つける所まで見られます。",
+    href: "/products/source-check-sample",
+    kind: "見本",
+    keys: "校正 出典 数字 点検 記事 ファクトチェック",
   },
   {
     title: "作品と販売先",

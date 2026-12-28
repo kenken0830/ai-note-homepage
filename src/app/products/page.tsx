@@ -1,64 +1,109 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 import { CtaButton } from "@/components/CtaButton";
 import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Section } from "@/components/Section";
-import { CommissionBand } from "@/components/CommissionBand";
 import { RelatedDestinations } from "@/components/RelatedDestinations";
+import { StoreItemList } from "@/components/StoreItemList";
 import { publicProducts } from "@/data/products";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
-
-// 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
-export const revalidate = 3600;
+import { freeStoreAssets, sourceCheckKit, storeAssets, storeCheckedOn } from "@/data/storeProducts";
 
 export const metadata: Metadata = {
   title: "商品一覧",
   description:
-    `現在利用できる${siteConfig.name}の商品と無料キットを一覧できます。`,
+    "記事の数字と出典を照らす校正キット、3D素材、商品の3DCG動画の依頼、無料の物を、使い道から選べます。",
   alternates: { canonical: "/products" },
 };
 
-const categories = [...new Set(publicProducts.map((product) => product.type))];
+const purposes = [
+  { id: "writing", who: "記事を書く人に", what: "記事の校正キット", price: "2,980円" },
+  { id: "3d", who: "3Dを使う人に", what: "ゲームとVRChatの素材", price: "2,480円から" },
+  { id: "order", who: "作ってほしい会社に", what: "商品の3DCG動画", price: "30,000円" },
+  { id: "free", who: "まず無料で", what: "AIノートのキットと3Dの小物", price: "無料" },
+];
+
+const heading = "text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950";
+const columns = "mt-6 grid gap-6 border-y border-stone-900 py-7 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10";
+const bodyText = "mt-3 max-w-[41rem] leading-[1.9] text-stone-600";
 
 export default function ProductsPage() {
   return (
     <main>
       <PageHero
         eyebrow="いま入手できるもの"
-        title="商品と無料キット"
-        description="仕事で使える無料キットと、BOOTHで販売中の3D素材。各商品に配布先と販売先を掲載しています。"
-        primaryCta={{ label: "無料キットから始める", href: "/free", trackingId: "products_hero_free", eventName: "free_kit_click" }}
-        secondaryCta={{ label: "記事から選ぶ", href: "/ai-use-cases", trackingId: "products_hero_cases" }}
+        title={["使い道から選ぶ、", "商品と無料キット"]}
+        description={`記事を点検する道具、3D素材、動画の依頼、無料の物を、買う目的ごとに分けました。価格は${storeCheckedOn}に確かめた物です。`}
       />
-      <RelatedDestinations destinations={["tools", "works", "cases"]} placement="products_related" />
-      {categories.map((category) => {
-        const categoryProducts = publicProducts.filter(
-          (product) => product.type === category,
-        );
-        if (categoryProducts.length === 0) {
-          return null;
-        }
 
-        return (
-          <Section key={category}>
-            <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950">{category}</h2>
-            <div className="mt-6 grid gap-8">
-              {categoryProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+      <nav aria-label="使い道から選ぶ" className="tm-band pt-2">
+        <ul className="tm-band-inner">
+          {purposes.map((purpose) => (
+            <li key={purpose.id} className="border-b border-stone-200">
+              <a
+                href={`#${purpose.id}`}
+                className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3 hover:text-teal-700 sm:grid-cols-[13rem_minmax(0,1fr)_auto]"
+              >
+                <span className="font-bold text-stone-950">{purpose.who}</span>
+                <span className="col-start-1 text-sm text-stone-600 sm:col-start-auto sm:text-base">{purpose.what}</span>
+                <span className="col-start-2 row-span-2 row-start-1 text-sm font-bold text-teal-700 sm:col-start-auto sm:row-span-1 sm:row-start-auto">
+                  {purpose.price} <span aria-hidden="true">↓</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Section id="writing">
+        <p className="tm-kicker">記事を書く人に</p>
+        <h2 className={`mt-3 ${heading}`}>{sourceCheckKit.name}</h2>
+        <article className={columns}>
+          <div>
+            <p className="max-w-[41rem] leading-[1.9] text-stone-600">
+              記事の数字と、出典を写した帳面を照らし合わせ、合わない所を行の番号で知らせます。記事の型、点検のプログラム、表紙と図を作る道具が入っています。
+            </p>
+            <p className="mt-3">
+              <Link href={sourceCheckKit.sample.href} className="tm-link tm-link-row">
+                {sourceCheckKit.sample.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+            <div className="mt-4">
+              <CtaButton href={sourceCheckKit.href} purpose="product_purchase" trackingId={`product_${sourceCheckKit.id}`}>
+                校正キットをBOOTHで見る
+              </CtaButton>
             </div>
-          </Section>
-        );
-      })}
-      {featuredStoreProduct ? (
-        <Section tone="soft">
-          <h2 className="text-[clamp(1.45rem,2.8vw,2.1rem)] font-bold text-stone-950">販売中の3D素材</h2>
-          <article className="mt-6 grid gap-6 border-y border-stone-900 py-7 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10">
+          </div>
+          <dl className="tm-facts self-start text-sm">
+            <div>
+              <dt>価格</dt>
+              <dd>
+                <b className="text-stone-950">{sourceCheckKit.price}</b>　1人用
+              </dd>
+            </div>
+            <div>
+              <dt>必要な物</dt>
+              <dd>付属の見本を見るだけなら、Pythonは要りません。自分の記事を点検するにはPythonが要ります。</dd>
+            </div>
+            <div>
+              <dt>約束できない事</dt>
+              <dd>点検に通っても、記事が正しいとは限りません。最後は人が読んで確かめます。</dd>
+            </div>
+          </dl>
+        </article>
+      </Section>
+
+      <Section id="3d" tone="soft">
+        <p className="tm-kicker">3Dを使う人に</p>
+        <h2 className={`mt-3 ${heading}`}>ゲームとVRChatの3D素材</h2>
+        {featuredStoreProduct ? (
+          <article className={columns}>
             <div>
               <h3 className="text-2xl font-bold leading-snug text-stone-950">{featuredStoreProduct.title}</h3>
-              <p className="mt-3 max-w-[41rem] leading-[1.9] text-stone-600">
+              <p className={bodyText}>
                 FBX 291本で、床や棚、商品小物を組み合わせるコンビニ内装キット。完成シーンや当たり判定は付属しません。
               </p>
               <p className="mt-3">
@@ -67,13 +112,22 @@ export default function ProductsPage() {
                 </Link>
               </p>
               <div className="mt-4">
-                <CtaButton href={featuredStoreProduct.href} purpose="product_purchase"
-                  trackingId={"product_" + featuredStoreProduct.id}>
+                <CtaButton
+                  href={featuredStoreProduct.href}
+                  purpose="product_purchase"
+                  trackingId={"product_" + featuredStoreProduct.id}
+                >
                   よるべマートをBOOTHで見る
                 </CtaButton>
               </div>
             </div>
             <dl className="tm-facts self-start text-sm">
+              <div>
+                <dt>価格</dt>
+                <dd>
+                  <b className="text-stone-950">2,980円</b>
+                </dd>
+              </div>
               <div>
                 <dt>収録内容</dt>
                 <dd>FBX 291本（床、棚、商品小物）</dd>
@@ -83,34 +137,90 @@ export default function ProductsPage() {
                 <dd>完成シーン、当たり判定</dd>
               </div>
               <div>
-                <dt>価格と販売先</dt>
-                <dd>BOOTH。価格と収録内容は販売ページで確認できます。</dd>
+                <dt>取り込み</dt>
+                <dd>この版のUnity・Unrealへの取り込みは、まだ確かめていません。</dd>
               </div>
             </dl>
           </article>
-        </Section>
-      ) : null}
-      <CommissionBand />
-      <Section>
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">
-              このページに載せているもの
-            </h2>
-            <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
-              配布ページや販売ページが実際に開けるものだけを掲載しています。ほかのストアや記事の公開先は「作品と販売先」にまとめています。
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <CtaButton href="/works" variant="secondary" trackingId="products_works">
-              作品と販売先を見る
-            </CtaButton>
-            <CtaButton href="/tools" variant="secondary" trackingId="products_tools">
-              AIツールの比較を見る
-            </CtaButton>
-          </div>
-        </div>
+        ) : null}
+        <h3 className="mb-4 mt-10 text-xl font-bold text-stone-950">使うソフトから選ぶ</h3>
+        <StoreItemList items={storeAssets} placement="products_3d" />
+        <p className="mt-4">
+          <Link href="/works" className="tm-link tm-link-row">
+            BOOTH・Fab・Unityの店をまとめて見る<span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </Section>
+
+      <Section id="order">
+        <p className="tm-kicker">作ってほしい会社に</p>
+        <h2 className={`mt-3 ${heading}`}>商品の3DCG動画</h2>
+        <article className={columns}>
+          <div>
+            <p className="max-w-[41rem] leading-[1.9] text-stone-600">
+              4方向の写真と寸法から商品を立体にして、15秒の紹介動画に仕上げます。撮影も、実物の発送も要りません。箱や容器、家具など、形が単純な商品が対象です。
+            </p>
+            <div className="mt-5">
+              <CtaButton href="/commission?from=site#3d" purpose="commission" trackingId="products_commission_3d">
+                見本の動画と条件を見る
+              </CtaButton>
+            </div>
+            <dl className="tm-facts mt-7 text-sm">
+              <div>
+                <dt>価格</dt>
+                <dd>
+                  <b className="text-stone-950">30,000円</b>
+                </dd>
+              </div>
+              <div>
+                <dt>含む物</dt>
+                <dd>商品1点の3DCG、15秒の動画1本、最大3カット、背景1種類、短い文字と音楽、小さな直し1回</dd>
+              </div>
+              <div>
+                <dt>日数の目安</dt>
+                <dd>写真と寸法がそろった日から14日</dd>
+              </div>
+              <div>
+                <dt>ほかの動画</dt>
+                <dd>お店の15秒CMは12,000円、曲に合わせた30秒のMVは15,000円です。</dd>
+              </div>
+            </dl>
+          </div>
+          <figure>
+            <Image
+              src="/commission/sofa.jpg"
+              alt="3DCGで作った白いソファ"
+              width={720}
+              height={1280}
+              sizes="(min-width: 768px) 320px, 80vw"
+              className="mx-auto h-auto w-full max-w-80"
+            />
+            <figcaption className="mx-auto mt-2 max-w-80 text-sm leading-7 text-stone-600">
+              自社で作った見本の1場面です。架空のソファで、お客様の写真から作った物ではありません。
+            </figcaption>
+          </figure>
+        </article>
+      </Section>
+
+      <Section id="free" tone="soft">
+        <p className="tm-kicker">まず無料で</p>
+        <h2 className={`mt-3 ${heading}`}>無料で使える物</h2>
+        <div className="mt-6 grid gap-8">
+          {publicProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+        <h3 className="mb-4 mt-10 text-xl font-bold text-stone-950">無料の3D</h3>
+        <StoreItemList items={freeStoreAssets} placement="products_free" />
+      </Section>
+
+      <Section>
+        <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">このページに載せているもの</h2>
+        <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
+          配布ページや販売ページが実際に開けるものだけを掲載しています。BOOTHの商品の支払いと受け取りは、BOOTHの中で行います。価格や中身が変わる事があるので、買う前にBOOTHのページで確かめてください。
+        </p>
+      </Section>
+      <RelatedDestinations destinations={["tools", "works", "cases"]} placement="products_related" />
     </main>
   );
 }
