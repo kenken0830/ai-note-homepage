@@ -1,3 +1,5 @@
+import { PlayableWorks } from "@/components/PlayableWorks";
+import { Section } from "@/components/Section";
 import { Studio } from "@/components/Studio";
 
 // 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
@@ -12,6 +14,11 @@ export default function Page() {
   return (
     <main>
       <Studio works en />
+      <Section>
+        <h2 className="text-3xl font-semibold text-stone-950">Games and 3D props</h2>
+        <p className="mt-3 max-w-3xl leading-8 text-stone-600">Two games you can play on Roblox now, and a set of props for VRChat.</p>
+        <PlayableWorks en />
+      </Section>
       <div className="studio" lang="en">
         <section className="studioSection">
           <small>One person + AI</small>
