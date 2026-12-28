@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Game Text Overflow Checker</title>
+<style>:root{--ink:#17202b;--soft:#55616e;--paper:#f3f5f2;--card:#fff;--rule:#c9d0cc;--go:#14506b;--error:#b3261e;--check:#8a5200;--look:#3c5a78}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Segoe UI","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif}
+.sw{position:absolute;opacity:0;pointer-events:none}
+.ja{display:none}
+body:has(#ui-ja:checked) .ja{display:inline}body:has(#ui-ja:checked) .en{display:none}
+.page{max-width:920px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:2px solid var(--ink)}
+.logo{font-size:20px}.ed{margin-left:10px;color:var(--soft);font-size:14px}
+.lang{display:flex}.lang label{padding:9px 13px;min-height:44px;border:1px solid var(--ink);cursor:pointer;font-size:14px;background:var(--card)}
+.lang label+label{border-left:0}
+body:has(#ui-en:checked) .lang label[for=ui-en],body:has(#ui-ja:checked) .lang label[for=ui-ja]{background:var(--ink);color:#fff}
+body:has(#ui-en:focus-visible) .lang,body:has(#ui-ja:focus-visible) .lang{outline:3px solid var(--go);outline-offset:2px}
+h1{font-size:clamp(25px,4.6vw,36px);line-height:1.25;margin:34px 0 12px;max-width:22em;text-wrap:balance}
+h2{font-size:20px;line-height:1.35;margin:0 0 10px}h2 small{font-weight:400;color:var(--soft);font-size:14px;margin-left:10px}
+.lead{max-width:44em}
+.step{border-top:1px solid var(--rule);padding:22px 0 10px;margin-top:18px}
+.step h2 i{font-style:normal;display:inline-block;min-width:1.4em;color:var(--go)}
+.drop{display:block;border:2px dashed var(--soft);background:var(--card);padding:20px;cursor:pointer}
+.drop b{display:block;color:var(--go)}.drop input,.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within,.btn:focus-within,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.drop.over{border-style:solid;border-color:var(--go)}
+button,.btn{font:inherit;min-height:44px;padding:9px 18px;border:2px solid var(--go);background:var(--go);color:#fff;cursor:pointer;border-radius:3px}
+button.line,.btn{background:transparent;color:var(--go);display:inline-block}
+button:disabled{background:#d5dad7;border-color:#d5dad7;color:#5a636b;cursor:not-allowed}
+.go button{font-size:19px;padding:12px 34px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.fld{display:block;margin:14px 0}.fld>span{display:block;margin-bottom:4px}
+select,textarea,.boxes input{font:inherit;width:100%;max-width:100%;min-height:44px;padding:8px;border:1px solid var(--soft);background:var(--card);color:var(--ink);border-radius:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.scroll{overflow-x:auto}
+.boxes{border-collapse:collapse;width:100%}.boxes th{text-align:left;font-weight:400;font-size:14px;color:var(--soft)}.boxes td{padding:3px 6px 3px 0}.boxes td:first-child{width:44%}
+.boxes button{padding:6px 12px}
+.files{padding-left:20px}.err{color:var(--error);font-weight:700}.err:empty{display:none}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-top:14px;color:var(--soft);font-size:14px}
+/* report */
+#report:empty{display:none}
+.rep{border-top:2px solid var(--ink);margin-top:30px;padding-top:6px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);background:var(--card);margin:16px 0}
+.sum div{padding:12px 14px;border-left:1px solid var(--rule)}.sum div:first-child{border-left:0}
+.sum b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sum .error b{color:var(--error)}.sum .check b{color:var(--check)}.sum .look b{color:var(--look)}
+.facts{color:var(--soft);font-size:15px;margin:0 0 16px;overflow-wrap:anywhere}
+.not{background:var(--card);border:1px solid var(--rule);padding:12px 16px;margin:14px 0}.not ul{margin:4px 0;padding-left:20px}
+.grp{margin:26px 0;background:var(--card);border:1px solid var(--rule)}
+.grp>header{padding:14px 16px 10px;border-bottom:1px solid var(--rule)}
+.grp h3{margin:0;font-size:18px;line-height:1.4}.grp p{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:46em}
+.tag{display:inline-block;min-width:3.4em;text-align:center;color:#fff;font-size:13px;font-weight:700;line-height:1;padding:5px 7px;margin-right:10px;vertical-align:2px;border-radius:2px}
+.tag.error{background:var(--error)}.tag.check{background:var(--check)}.tag.look{background:var(--look)}
+.it{display:grid;grid-template-columns:200px 1fr;gap:4px 18px;padding:12px 16px;border-top:1px solid var(--rule)}
+.grp>header+.it{border-top:0}
+.it .k{font-size:14px;overflow-wrap:anywhere}.it .k b{display:block;font-variant-numeric:tabular-nums}
+.it .t{overflow-wrap:anywhere;white-space:pre-wrap}.it .o{color:var(--soft);font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.it .d{font-weight:700;overflow-wrap:anywhere}
+.it mark{background:#ffe08a;color:inherit;padding:0 1px}
+.it img{display:block;max-width:100%;height:auto;margin:8px 0;border:0}
+.it button{display:block;font-size:14px;margin-top:8px;padding:7px 12px}
+.none{font-size:18px;padding:16px;background:var(--card);border:1px solid var(--rule)}
+details{margin:10px 0}summary{cursor:pointer;min-height:44px;padding:9px 0;color:var(--go)}
+@media(max-width:600px){.page{padding:0 14px 40px}.it{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sum div{padding:10px}.sum b{font-size:28px}.boxes input{padding:6px;min-width:56px}.boxes td:first-child{width:38%}}
+@media print{.noprint,main,footer{display:none}body{background:#fff}.it,.grp>header{break-inside:avoid}}
+h1 .ja{word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#rep-h:focus,#setup h2:focus{outline:none}
+.rep{border-top:0;margin-top:0}
+.facts a{color:var(--go);display:inline-block;padding:9px 0}
+.rep h1{margin-top:22px}
+.back{color:var(--go)}
+.logo{line-height:1.3;display:inline-block}
+.lang{flex:none}.lang label{white-space:nowrap}.back{white-space:nowrap}
+@media(max-width:560px){.top .logo{display:block;font-size:15px;white-space:nowrap}.top .ed{margin-left:0}}
+</style>
+</head>
+<body>
+<input type="radio" name="ui" id="ui-en" class="sw" checked><input type="radio" name="ui" id="ui-ja" class="sw">
+<div class="page">
+<header class="top">
+  <div><b class="logo"><span class="en">Game Text Overflow Checker</span><span class="ja" lang="ja">ゲームの文字あふれ点検</span></b><a class="ed back" href="/en/tools/game-text-check"><span class="en">About this tool</span></a><a class="ed back" href="/tools/game-text-check"><span class="ja" lang="ja">この道具について</span></a></div>
+  <div class="lang"><label for="ui-en">English</label><label for="ui-ja">日本語</label></div>
+</header>
+<main id="setup">
+  <h1><span class="en">Will your Japanese and English text show correctly in the game?</span><span class="ja" lang="ja">日本語と<wbr>英語の文は、<wbr>ゲームの中で<wbr>正しく<wbr>出ますか？</span></h1>
+  <p class="lead"><span class="en">Open your text table. Add your game font and the size of your text boxes, and this tool shows which lines do not fit, which letters are missing, and where the translation broke. Everything stays on this computer, and your file is never changed.</span><span class="ja" lang="ja">文の表を開き、ゲームのフォントと文字の枠の大きさを入れると、入りきらない行、フォントに無い字、訳でこわれた所が分かります。全部このパソコンの中だけで動き、元のファイルは変えません。</span></p>
+  <p><button type="button" class="line" id="sample"><span class="en">Try it with a sample game</span><span class="ja" lang="ja">見本のゲームで試す</span></button></p>
+
+  <section class="step">
+    <h2><i>1</i><span class="en">Text table</span><span class="ja" lang="ja">文の表</span></h2>
+    <label class="drop" id="drop1"><input type="file" id="files" multiple accept=".csv,.tsv,.txt,.json,.po,.pot,.rpy"><b><span class="en">Choose a file or drop it here</span><span class="ja" lang="ja">ファイルを選ぶか、ここに置く</span></b><span class="en">CSV, TSV, JSON, PO, Ren'Py. Pick two files if each language has its own.</span><span class="ja" lang="ja">CSV・TSV・JSON・PO・Ren'Py。言語ごとに分かれている時は、2つ一緒に選びます。</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <div id="cols"></div>
+  </section>
+
+  <section class="step">
+    <h2><i>2</i><span class="en">Font used in the game</span><span class="ja" lang="ja">ゲームで使うフォント</span><small><span class="en">optional</span><span class="ja" lang="ja">無くてもよい</span></small></h2>
+    <label class="drop small" id="drop2"><input type="file" id="fonts" multiple accept=".ttf,.otf,.ttc,.fnt"><b><span class="en">Choose TTF, OTF, TTC or BMFont (.fnt)</span><span class="ja" lang="ja">TTF・OTF・TTC・BMFont（.fnt）を選ぶ</span></b><span class="en">With several fonts, the first one that has the letter is used. Without a font, widths are estimates and missing letters are not checked.</span><span class="ja" lang="ja">いくつか選ぶと、その字がある最初のフォントを使います。フォントが無い時、幅は見当で、足りない字は調べません。</span></label>
+    <ul id="fontlist" class="files"></ul>
+  </section>
+
+  <section class="step">
+    <h2><i>3</i><span class="en">Size of your text boxes</span><span class="ja" lang="ja">文字の枠の大きさ</span><small><span class="en">optional</span><span class="ja" lang="ja">無くてもよい</span></small></h2>
+    <p><span class="en">Use the numbers from your engine. Rows are matched by the start of the key (or a “box” column). * means every other row.</span><span class="ja" lang="ja">ゲームを作る道具の中の数字を、そのまま入れます。キーの始まり（または「box」の列）で行を選びます。* は、ほかの全部の行です。</span></p>
+    <div class="scroll"><table class="boxes"><thead><tr><th><span class="en">Key starts with</span><span class="ja" lang="ja">キーの始まり</span></th><th><span class="en">Width px</span><span class="ja" lang="ja">幅 px</span></th><th><span class="en">Lines</span><span class="ja" lang="ja">行の数</span></th><th><span class="en">Font px</span><span class="ja" lang="ja">字 px</span></th><th></th></tr></thead><tbody id="boxes"></tbody></table></div>
+    <p><button type="button" class="line" id="addbox"><span class="en">Add a box</span><span class="ja" lang="ja">枠を足す</span></button></p>
+    <label class="fld"><span><span class="en">How does your game break Japanese lines?</span><span class="ja" lang="ja">ゲームは、日本語の行をどう折り返しますか？</span></span>
+      <select id="wrap"><option value="tmp">TextMesh Pro (Unity)</option><option value="jp">Japanese rules (web browsers) / 日本語の決まりどおり</option><option value="any">Anywhere (older Unity Text, less exact) / どこでも（Unityの古い文字。少しずれる）</option><option value="space">Only at spaces / 空白の所だけ</option><option value="none">Never, I add line breaks / 折り返さない（自分で改行）</option></select></label>
+    <label class="fld"><span><span class="en">Longest values for markers, one per line (name=Alexandria)</span><span class="ja" lang="ja">印に入る、いちばん長い物。1行に1つ（name=アレクサンドリア）</span></span><textarea id="values" rows="2" spellcheck="false"></textarea></label>
+  </section>
+
+  <section class="step">
+    <h2><i>4</i><span class="en">Other settings</span><span class="ja" lang="ja">そのほか</span></h2>
+    <div class="two">
+    <label class="fld"><span><span class="en">Written first in</span><span class="ja" lang="ja">元の言葉</span></span><select id="source"><option value="en">English / 英語</option><option value="ja">Japanese / 日本語</option></select></label>
+    <label class="fld"><span><span class="en">Engine</span><span class="ja" lang="ja">作る道具</span></span><select id="profile"><option value="auto">Unity, Godot, Roblox, other</option><option value="renpy">Ren'Py</option><option value="rpgmaker">RPG Maker</option></select></label>
+    </div>
+    
+  </section>
+  <p class="go"><button type="button" id="run" disabled><span class="en">Check the text</span><span class="ja" lang="ja">点検する</span></button></p>
+</main>
+<div id="report"></div>
+<footer><span class="en">This tool finds mechanical mistakes. It does not judge whether a translation is good. Made with AI assistance; the tool itself contains no AI and sends nothing.</span><span class="ja" lang="ja">この道具は、機械で分かるまちがいを探す道具です。訳の良し悪しは決めません。AIの助けを借りて作りましたが、道具の中にAIは入っておらず、何も送りません。</span></footer>
+</div>
+<script>// Core: reads tables and finds problems. No network, no file writes.
+// Works in a browser and in Node (tests). Input text is never modified.
+const Core = (() => {
+  'use strict';
+
+  // ---------- reading files ----------
+  function decode(bytes) {
+    const b = bytes;
+    if (b[0] === 0xef && b[1] === 0xbb && b[2] === 0xbf) return { text: new TextDecoder('utf-8').decode(b), enc: 'UTF-8 (BOM)' };
+    if (b[0] === 0xff && b[1] === 0xfe) return { text: new TextDecoder('utf-16le').decode(b), enc: 'UTF-16' };
+    if (b[0] === 0xfe && b[1] === 0xff) return { text: new TextDecoder('utf-16be').decode(b), enc: 'UTF-16' };
+    try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(b), enc: 'UTF-8' }; } catch (e) { /* not UTF-8 */ }
+    return { text: new TextDecoder('shift_jis').decode(b), enc: 'Shift_JIS' };
+  }
+
+  function parseDelimited(text, delim) {
+    const rows = []; let row = [], cell = '', quoted = false, i = 0, unclosed = false;
+    while (i < text.length) {
+      const c = text[i];
+      if (quoted) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i += 2; continue; } quoted = false; i++; continue; }
+        cell += c; i++; continue;
+      }
+      if (c === '"' && cell === '') { quoted = true; i++; continue; }
+      if (c === delim) { row.push(cell); cell = ''; i++; continue; }
+      if (c === '\r' || c === '\n') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; i++; continue; }
+      cell += c; i++;
+    }
+    if (quoted) unclosed = true;
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return { rows, unclosed };
+  }
+  function guessDelim(text) {
+    const first = text.split(/\r?\n/, 1)[0];
+    return ['\t', ';', ','].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  const HEAD = {
+    key: /^(keys?|ids?|name|string ?id|label|キー|番号)$/i,
+    en: /(^|[^a-z])(en([-_][a-z]{2})?|english|eng|英語|英文)([^a-z]|$)/i,
+    ja: /(^|[^a-z])(ja([-_]jp)?|jp|jpn|japanese|日本語|和文)([^a-z]|$)/i,
+    comment: /comment|note|context|memo|備考|メモ|^[_?]/i,
+    max: /^(max|max[ _-]?(len|length|chars?|characters)|char[ _-]?limit|limit|文字数|上限)$/i,
+    box: /^(box|text[ _-]?box|ui|枠)$/i,
+    speaker: /^(speaker|character|actor|who|話者|話す人)$/i
+  };
+  function guessColumns(head) {
+    const col = { key: -1, en: -1, ja: -1, max: -1, box: -1, speaker: -1 };
+    head.forEach((h, i) => {
+      const t = String(h).trim();
+      for (const k of ['max', 'box', 'speaker', 'key']) if (col[k] < 0 && HEAD[k].test(t)) { col[k] = i; return; }
+      if (HEAD.comment.test(t)) return;
+      if (col.en < 0 && HEAD.en.test(t)) { col.en = i; return; }
+      if (col.ja < 0 && HEAD.ja.test(t)) col.ja = i;
+    });
+    if (col.key < 0 && col.en !== 0 && col.ja !== 0) col.key = 0; // Godot: the first header cell may be anything
+    return col;
+  }
+  function rowsFromTable(rows, col, structural) {
+    const out = [], width = rows[0].length;
+    rows.slice(1).forEach((r, i) => {
+      if (r.every(c => c.trim() === '')) return;
+      const g = k => (col[k] >= 0 && r[col[k]] !== undefined ? r[col[k]] : '');
+      const o = { row: i + 2, key: g('key').trim(), en: g('en'), ja: g('ja'), box: g('box').trim(), speaker: g('speaker').trim(), max: parseInt(g('max'), 10) || 0 };
+      if (r.length > width && r.slice(width).some(c => c.trim() !== '')) structural.push({ check: 'cells', o, d: { want: width, got: r.length } });
+      out.push(o);
+    });
+    return out;
+  }
+
+  function flatten(obj, prefix, out) {
+    for (const [k, v] of Object.entries(obj)) {
+      const p = prefix ? prefix + '.' + k : k;
+      if (v && typeof v === 'object') flatten(v, p, out); else out.set(p, v == null ? '' : String(v));
+    }
+    return out;
+  }
+  function langOfName(name) {
+    const base = name.replace(/\\/g, '/').split('/').pop().replace(/\.[^.]+$/, '');
+    if (HEAD.ja.test(base)) return 'ja'; if (HEAD.en.test(base)) return 'en'; return null;
+  }
+  function pairMaps(a, b) {
+    const rows = []; let n = 0;
+    for (const k of new Set([...a.keys(), ...b.keys()])) rows.push({ row: 0, n: ++n, key: k, en: a.get(k) || '', ja: b.get(k) || '', box: '', speaker: '', max: 0 });
+    return rows;
+  }
+
+  function parsePo(text) {
+    const rows = []; let cur = null, field = null, m;
+    const un = s => s.replace(/\\(n|t|"|\\)/g, (_, c) => ({ n: '\n', t: '\t', '"': '"', '\\': '\\' }[c]));
+    const flush = () => { if (cur && cur.id) rows.push(cur); cur = null; field = null; };
+    text.split(/\r?\n/).forEach((l, i) => {
+      if (/^\s*$/.test(l)) return flush();
+      if (l.startsWith('#')) return;
+      if ((m = l.match(/^(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?)\s+"(.*)"\s*$/))) {
+        if (m[1] === 'msgctxt' || (m[1] === 'msgid' && cur && cur.str !== undefined)) flush();
+        cur = cur || { line: i + 1, ctx: '', id: '' };
+        field = m[1] === 'msgctxt' ? 'ctx' : m[1] === 'msgid' ? 'id' : m[1] === 'msgid_plural' ? 'pl' : 'str';
+        if (field === 'str' && cur.str !== undefined) field = 'skip';
+        cur[field] = (field === 'skip' ? '' : '') + un(m[2]); return;
+      }
+      if ((m = l.match(/^\s*"(.*)"\s*$/)) && cur && field) cur[field] += un(m[1]);
+    });
+    flush();
+    return rows;
+  }
+  function parseRpy(text) {
+    const rows = []; let old = null, src = null, id = '';
+    const un = s => s.replace(/\\n/g, '\n').replace(/\\(["'\\ ])/g, '$1');
+    text.split(/\r?\n/).forEach((l, i) => {
+      let m;
+      if ((m = l.match(/^translate\s+\w+\s+(\w+)\s*:/))) { id = m[1]; src = old = null; return; }
+      if ((m = l.match(/^\s*old\s+"((?:\\.|[^"\\])*)"/))) { old = un(m[1]); return; }
+      if ((m = l.match(/^\s*new\s+"((?:\\.|[^"\\])*)"/)) && old !== null) { rows.push({ line: i + 1, id: old, str: un(m[1]), key: '' }); old = null; return; }
+      if ((m = l.match(/^\s*#\s*(?:(\w+)(?:\s+\w+)*\s+)?"((?:\\.|[^"\\])*)"/))) { src = { who: m[1] || '', t: un(m[2]) }; return; }
+      if (src && (m = l.match(/^\s+(?:(\w+)(?:\s+\w+)*\s+)?"((?:\\.|[^"\\])*)"/))) { rows.push({ line: i + 1, id: src.t, str: un(m[2]), key: id, who: src.who }); src = null; }
+    });
+    return rows;
+  }
+
+  // files: [{name, bytes}] -> {rows, structural, info}
+  function readFiles(files, override) {
+    const structural = [], info = { enc: [], kind: '', head: null, col: null, profile: null, notes: [] };
+    const dec = files.map(f => { const d = decode(f.bytes); info.enc.push(f.name + ': ' + d.enc); return { name: f.name, ...d }; });
+    const f = dec[0], ext = f.name.split('.').pop().toLowerCase();
+    if (dec.some(d => d.enc === 'Shift_JIS')) structural.push({ check: 'encoding', o: null, d: { enc: 'Shift_JIS' } });
+    const fromPairs = (list, kind) => {
+      const jaTarget = list.filter(r => RE.jaAny.test(r.str)).length >= list.filter(r => RE.jaAny.test(r.id)).length;
+      info.kind = kind; info.source = jaTarget ? 'en' : 'ja';
+      return list.map(r => ({ row: r.line, key: r.key !== undefined ? r.key : (r.ctx || ''), en: jaTarget ? r.id : (r.str || ''), ja: jaTarget ? (r.str || '') : r.id, box: '', speaker: r.who || '', max: 0 }));
+    };
+    if (ext === 'po' || ext === 'pot') return { rows: fromPairs(parsePo(f.text), 'PO'), structural, info };
+    if (ext === 'rpy') { info.profile = 'renpy'; return { rows: fromPairs(parseRpy(f.text), "Ren'Py"), structural, info }; }
+    if (ext === 'json') {
+      const js = dec.map(d => { try { return JSON.parse(d.text.replace(/^\uFEFF/, '')); } catch (e) { throw new Error('JSON: ' + d.name + ': ' + e.message); } });
+      info.kind = 'JSON';
+      if (js.length >= 2) {
+        let a = langOfName(dec[0].name), b = langOfName(dec[1].name);
+        if (a === b || (!a && !b)) { const c = d => (d.text.match(/[ぁ-んァ-ヶ]/g) || []).length; a = c(dec[0]) > c(dec[1]) ? 'ja' : 'en'; }
+        const en = a === 'en' || b === 'ja' ? 0 : 1;
+        return { rows: pairMaps(flatten(js[en], '', new Map()), flatten(js[1 - en], '', new Map())), structural, info };
+      }
+      const j = js[0];
+      const list = Array.isArray(j) ? j : Array.isArray(j.strings) ? j.strings : null;
+      if (list) {
+        const head = [...new Set(list.flatMap(o => Object.keys(o)))];
+        const rows = [head, ...list.map(o => head.map(h => (o[h] == null ? '' : String(o[h]))))];
+        info.head = head; info.col = Object.assign(guessColumns(head), override || {});
+        return { rows: rowsFromTable(rows, info.col, structural).map(r => ({ ...r, n: r.row - 1, row: 0 })), structural, info };
+      }
+      const ks = Object.keys(j), ke = ks.find(k => HEAD.en.test(k)), kj = ks.find(k => HEAD.ja.test(k));
+      if (ke && kj && typeof j[ke] === 'object') return { rows: pairMaps(flatten(j[ke], '', new Map()), flatten(j[kj], '', new Map())), structural, info };
+      const col = {}; let ok = 0; // {"key": {"en": "...", "ja": "..."}}
+      const rows = ks.map((k, i) => { const v = j[k]; if (v && typeof v === 'object') { const e = Object.keys(v).find(x => HEAD.en.test(x)), a = Object.keys(v).find(x => HEAD.ja.test(x)); if (e && a) ok++; return { row: 0, n: i + 1, key: k, en: String(v[e] || ''), ja: String(v[a] || ''), box: v.box || '', speaker: v.speaker || '', max: +v.max || 0 }; } return null; }).filter(Boolean);
+      if (ok) return { rows, structural, info };
+      throw new Error('ONE_LANG');
+    }
+    const p = parseDelimited(f.text.replace(/^\uFEFF/, ''), guessDelim(f.text));
+    if (p.unclosed) structural.push({ check: 'quote', o: null, d: {} });
+    if (!p.rows.length) throw new Error('EMPTY');
+    info.kind = 'CSV'; info.head = p.rows[0]; info.col = Object.assign(guessColumns(p.rows[0]), override || {});
+    if (dec.length >= 2) { // one file per language: key + text
+      const q = parseDelimited(dec[1].text.replace(/^\uFEFF/, ''), guessDelim(dec[1].text));
+      const mk = x => new Map(x.rows.slice(1).filter(r => r[0]).map(r => [r[0], r[1] || '']));
+      const enFirst = langOfName(dec[0].name) === 'en' || langOfName(dec[1].name) === 'ja';
+      info.head = null;
+      return { rows: enFirst ? pairMaps(mk(p), mk(q)) : pairMaps(mk(q), mk(p)), structural, info };
+    }
+    if (info.col.en < 0 || info.col.ja < 0) { const e = new Error('COLUMNS'); e.info = info; throw e; }
+    return { rows: rowsFromTable(p.rows, info.col, structural), structural, info };
+  }
+
+  // ---------- fonts ----------
+  function parseFont(bytes, name) {
+    const head = String.fromCharCode(...bytes.slice(0, 4));
+    if (/\.fnt$/i.test(name)) { // AngelCode BMFont, text form
+      const t = new TextDecoder().decode(bytes), size = Math.abs(+(t.match(/\bsize=(-?\d+)/) || [])[1] || 0);
+      const m = new Map(); for (const c of t.matchAll(/^char\s+id=(\d+)\b.*?xadvance=(-?\d+)/gm)) m.set(+c[1], +c[2]);
+      if (!size || !m.size) throw new Error('FONT');
+      return { name, has: c => m.has(c), adv: c => m.get(c) / size, count: m.size, bitmap: true };
+    }
+    if (head === 'wOFF' || head === 'wOF2') throw new Error('WOFF');
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const base = head === 'ttcf' ? v.getUint32(12) : 0;
+    const T = {}; const n = v.getUint16(base + 4);
+    for (let i = 0; i < n; i++) { const o = base + 12 + i * 16; T[String.fromCharCode(...bytes.slice(o, o + 4))] = v.getUint32(o + 8); }
+    if (!T.cmap || !T.head || !T.hhea || !T.hmtx) throw new Error('FONT');
+    const upm = v.getUint16(T.head + 18), nh = v.getUint16(T.hhea + 34), map = new Map();
+    const nt = v.getUint16(T.cmap + 2), subs = [];
+    for (let i = 0; i < nt; i++) { const o = T.cmap + 4 + i * 8; const pid = v.getUint16(o), eid = v.getUint16(o + 2), off = T.cmap + v.getUint32(o + 4); if (pid === 0 && eid !== 5 || (pid === 3 && (eid === 1 || eid === 10))) subs.push({ off, f: v.getUint16(off) }); }
+    subs.sort((a, b) => a.f - b.f);
+    for (const { off, f } of subs) {
+      if (f === 12) { const g = v.getUint32(off + 12); for (let i = 0; i < g; i++) { const o = off + 16 + i * 12, s = v.getUint32(o), e = v.getUint32(o + 4), id = v.getUint32(o + 8); for (let c = s; c <= e; c++) if (id + c - s) map.set(c, id + c - s); } }
+      if (f === 4) {
+        const sc = v.getUint16(off + 6) / 2, E = off + 14, S = E + sc * 2 + 2, D = S + sc * 2, R = D + sc * 2;
+        for (let i = 0; i < sc; i++) {
+          const e = v.getUint16(E + i * 2), s = v.getUint16(S + i * 2), d = v.getUint16(D + i * 2), r = v.getUint16(R + i * 2);
+          for (let c = s; c <= e && c < 0xffff; c++) { let g; if (!r) g = (c + d) & 0xffff; else { g = v.getUint16(R + i * 2 + r + (c - s) * 2); if (g) g = (g + d) & 0xffff; } if (g) map.set(c, g); }
+        }
+      }
+    }
+    if (!map.size) throw new Error('FONT');
+    return { name, count: map.size, variable: !!T.fvar, has: c => map.has(c), adv: c => v.getUint16(T.hmtx + Math.min(map.get(c), nh - 1) * 4) / upm };
+  }
+
+  // ---------- characters ----------
+  const RE = {
+    jaAny: /[ぁ-ゖァ-ヺーｦ-ﾟ一-鿿㐀-䶿々〆]/,
+    kana: /[ぁ-ゖァ-ヺｦ-ﾟ]/,
+    cjk: /[\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uff60\uffe0-\uffe6\u2010-\u2027\u2190-\u27bf]|[\ud840-\ud87f]/
+  };
+  const HALF = c => (c < 0x1100 || (c >= 0xff61 && c <= 0xffdc));
+  const isCJK = ch => { const c = ch.codePointAt(0); return (c >= 0x3000 && c <= 0x9fff) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xff01 && c <= 0xff60) || (c >= 0xff61 && c <= 0xff9f) || c >= 0x20000 && c < 0x3fffff; };
+  const INVISIBLE = c => c < 32 && c !== 10 && c !== 13 && c !== 9 || c === 0x200b || c === 0x200c || c === 0x200e || c === 0x200f || c === 0xfeff || c === 0x2060 || c === 0xa0 || c === 0xad || (c >= 0x7f && c < 0xa0) || (c >= 0x202a && c <= 0x202e);
+  const IGNORABLE = c => INVISIBLE(c) || c === 10 || c === 13 || c === 9 || c === 0x200d || (c >= 0xfe00 && c <= 0xfe0f);
+  const NOSTART1 = '、。，．・：；？！?!,.:;)]}）〕］｝〉》」』】〙〗〟’”»›…‥～〜％%';
+  const NOSTART2 = 'ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶーゝゞヽヾ々';
+  const NOEND = '([{（〔［｛〈《「『【〘〖〝‘“«‹';
+  // Characters found in ordinary Japanese systems (built from the Shift_JIS table every browser has)
+  let JP = null;
+  function jpSet() {
+    if (JP) return JP;
+    JP = new Set('𠮟剝塡頰噓吞摑繫蟬蠟軀醬鷗麵瘦禱俠搔摺嚙溢餅遡謎捗箸揃啞瀆潑疱萊蔣醱顚鹼蘒俱姸屛幷攢曾濾癬');
+    const d = new TextDecoder('shift_jis');
+    for (let a = 0x81; a <= 0xfc; a++) { if (a > 0x9f && a < 0xe0) continue; for (let b = 0x40; b <= 0xfc; b++) { if (b === 0x7f) continue; const s = d.decode(new Uint8Array([a, b])); if ([...s].length === 1 && s !== '\ufffd') JP.add(s); } }
+    return JP;
+  }
+  const CN = Object.fromEntries('说説时時对対发発现現见見话話语語门門开開关関东東长長车車马馬鱼魚鸟鳥书書买買卖売钱銭银銀铁鉄剑剣战戦败敗队隊级級组組设設选選择択确確认認续続结結终終纪紀录録读読写写页頁类類龙竜凤鳳兽獣药薬术術电電灯灯热熱红紅绿緑蓝藍黄黄颜顔头頭脑脳脸顔体体动動务務员員处処备備击撃伤傷杀殺装装备備图図画画场場块塊岛島桥橋楼楼层層阶階间間闻聞门門问問题題难難错錯误誤请請谁誰谢謝让譲记記许許试試词詞该該详詳调調变変边辺还還进進远遠连連运運过過达達迟遅适適释釈钥鍵锁鎖镜鏡险険阳陽阴陰随随际際陆陸响響须須预預领領频頻飞飛饮飲饭飯馆館饥飢罗羅节節荣栄获獲虽雖虫虫补補规規视視觉覚览覧观観贝貝负負财財责責货貨贵貴费費资資赏賞赛賽赠贈赢勝轮輪软軟轻軽输輸辈輩农農别別则則刚剛创創剧劇单単卫衛历歴压圧厅庁县県双双圆円圣聖坚堅墙壁声声够足奖奨妈母孙孫宝宝实実宠寵审審宽寛寻尋导導将将尔尔尽尽币幣帐帳带帯归帰当当忆憶总総恶悪惊驚战戦户戸扫掃扩拡护護报報担担拥擁换換损損据据摇揺擦擦敌敵数数旧旧显顕晓暁暂暫术術机机杂雑权権条条来来极極构構枪槍标標树樹样様档档检検欢歓欧欧毕畢没没浅浅测測济済浓濃湿湿满満滚転灭滅灵霊灾災炉炉点点烧焼爱愛牺犠状状狱獄狮獅猎猟猪猪环環疗療盐塩监監盘盤码碼础礎礼礼祸禍离離种種积積称称稳穏穷窮竞競笔筆签签简簡红紅约約纯純纸紙线線练練细細织織给給绝絶统統维維绳縄编編缘縁罚罰职職联聯聪聡肃粛胜勝'.match(/[\s\S]{2}/gu).map(p => [...p]).filter(p => p.length === 2 && p[0] !== p[1]));
+
+  // ---------- markers and tags ----------
+  const KNOWN = new Set('b i u s em strong color size font mark alpha sub sup align cspace mspace indent line-height line-indent link lowercase uppercase allcaps smallcaps margin noparse nobr style width gradient rotate voffset material outline shake wave rainbow tornado fade center right left fill url p table cell code font_size bgcolor fgcolor hint pulse'.split(' '));
+  const BB = new Set('b i u s color size font font_size url center right left fill wave shake rainbow tornado fade pulse outline_size outline_color bgcolor fgcolor hint img code indent p table cell ul ol lb rb br'.split(' '));
+  const SELF = new Set('br sprite space page pos zwsp nbsp img hr quad input lb rb w nw fast cps vspace image'.split(' '));
+  const RENPY = new Set('b i u s a alpha alt art cps color font k noalt outlinecolor plain rb rt size space vspace image fast nw p w done clear'.split(' '));
+
+  // Splits a text into plain characters, markers and tags.
+  function scan(text, profile) {
+    const ph = [], tags = [], seg = [], broken = [];
+    let i = 0, buf = '';
+    const push = o => { if (buf) { seg.push({ t: buf }); buf = ''; } if (o) seg.push(o); };
+    const addPh = (raw, name, kind) => { const o = { raw, name, kind }; ph.push(o); push({ ph: o }); i += raw.length; };
+    const addTag = (raw, name, close, self, attr) => { const o = { raw, name: name.toLowerCase(), close, self, attr: attr || '' }; tags.push(o); push({ tag: o }); i += raw.length; };
+    while (i < text.length) {
+      const r = text.slice(i); let m;
+      const c = text[i];
+      if (c === '{') {
+        if ((m = r.match(/^\{\{\s*([\w.]+)\s*\}\}/)) && profile !== 'renpy') { addPh(m[0], '{{' + m[1] + '}}', 's'); continue; }
+        if (profile === 'renpy') {
+          if (r.startsWith('{{')) { buf += '{'; i += 2; continue; }
+          if ((m = r.match(/^\{(\/?)([a-zA-Z_]\w*)?(=?[^{}]*)\}/)) && (RENPY.has((m[2] || '').toLowerCase()) || /^=/.test(m[3]) || /^\{#/.test(m[0]) || m[0] === '{/}')) {
+            if (/^\{#/.test(m[0])) { i += m[0].length; push(); continue; }
+            const nm = m[2] || '=style'; addTag(m[0], nm, !!m[1], SELF.has(nm) || nm === 'p' || nm === 'done' || nm === 'clear' || nm === 'art' || nm === 'alt', m[3]); continue;
+          }
+        } else {
+          let d = 0, j = i; for (; j < text.length; j++) { if (text[j] === '{') d++; if (text[j] === '}' && --d === 0) break; }
+          const inner = d === 0 && j < text.length ? text.slice(i + 1, j) : null;
+          if (inner !== null && ((m = inner.match(/^([A-Za-z_][\w.\-[\]]*|\d+|)\s*(?:[:,!(|][\s\S]*)?$/)))) {
+            const fmt = inner.slice(m[1].length);
+            const kind = /^\s*:\s*(int|fixed|num|[NDFXCP]\d*$|0|#)/i.test(fmt) || /plural/.test(fmt) || /^(n|num|count|amount|hp|mp|lv|level|score|gold|price|qty|number|days?|hours?|min|minutes|sec|seconds|time|x|y|coins?|damage|exp|points?|percent|total|floor|current|max)$/i.test(m[1]) ? 'd' : 's';
+            addPh(text.slice(i, j + 1), m[1] === '' ? '{}' : m[1], kind); continue;
+          }
+          if (inner === null && (m = r.match(/^\{([A-Za-z_]\w*|\d+)/))) broken.push(m[0]);
+        }
+      }
+      if (c === '$' && (m = r.match(/^\$\{([\w.]+)\}/))) { addPh(m[0], '${' + m[1] + '}', 's'); continue; }
+      if (c === '$' && (m = r.match(/^\$([A-Za-z_]\w*)\$/))) { addPh(m[0], m[0], 's'); continue; }
+      if (c === '%') {
+        if (r[1] === '%') { buf += '%'; i += 2; continue; }
+        if ((m = r.match(/^%\((\w+)\)([sdif])/))) { addPh(m[0], m[0], m[2] === 's' ? 's' : 'd'); continue; }
+        if ((m = r.match(/^%(?:\d(?=s(?![a-z]))|\d{1,2}(?![\d$.]|[sdifuxXcg@](?![a-z])))/)) && !/\d/.test(text[i - 1] || '')) { addPh(m[0], m[0], 's'); continue; }
+        if ((m = r.match(/^%(?:(\d+)\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?([sdifuxXcg@])/))) {
+          const next = text[i + m[0].length] || '';
+          if (!(/\d/.test(text[i - 1] || '') && /[a-z]/i.test(next))) {
+            const k = m[2] === 'i' ? 'd' : m[2]; const o = m[1] ? '%' + m[1] + '$' : '%';
+            addPh(m[0], o === '%' ? '%' : o + k, k === 's' || k === '@' || k === 'c' ? 's' : 'd'); ph[ph.length - 1].conv = k; continue;
+          }
+        }
+      }
+      if (c === '\\') {
+        if ((m = r.match(/^\\([A-Za-z]{1,12})\[(\d+)\]/))) { const up = m[1].toUpperCase(); if (up === 'C' || up === 'I' || up === 'FS') { addTag(m[0], '\\' + up, false, true, m[2]); } else addPh(m[0], '\\' + up + '[' + m[2] + ']', 's'); continue; }
+        if (/^\\[nN](?![A-Za-z]*\[)/.test(r)) { buf += '\n'; i += 2; continue; }
+        if (profile === 'rpgmaker' && (m = r.match(/^\\([.|!><^{}]|G(?![a-z]))/))) { if (m[1] === 'G') addPh(m[0], '\\G', 's'); else { i += 2; push(); } continue; }
+      }
+      if (c === '<') {
+        if ((m = r.match(/^<(\/?)(#[0-9a-f]{3,8}|[A-Za-z][\w-]*)((?:\s*=|\s)[^<>]*?)?(\/?)>/i))) { const nm = m[2][0] === '#' ? 'color' : m[2]; addTag(m[0], nm, !!m[1], !!m[4] || SELF.has(nm.toLowerCase()), m[2][0] === '#' ? '=' + m[2] : (m[3] || '').trim()); continue; }
+        if ((m = r.match(/^<\/?([A-Za-z][\w-]*)/)) && KNOWN.has(m[1].toLowerCase())) broken.push(m[0]);
+      }
+      if (c === '[') {
+        if ((m = r.match(/^\[(\/?)([a-z_]+)((?:=|\s)[^\[\]]*)?\]/i)) && BB.has(m[2].toLowerCase()) && profile !== 'renpy' && !(m[2].length === 1 && m[2] === m[2].toUpperCase())) { addTag(m[0], m[2], !!m[1], SELF.has(m[2].toLowerCase()), (m[3] || '').trim()); continue; }
+        if (profile === 'renpy') { if (r.startsWith('[[')) { buf += '['; i += 2; continue; } if ((m = r.match(/^\[([A-Za-z_][^\[\]]*(?:\[[^\]]*\])?[^\[\]]*)\]/))) { addPh(m[0], '[' + m[1].replace(/!\w+$/, '') + ']', 's'); continue; } }
+      }
+      buf += c; i++;
+    }
+    push();
+    return { ph, tags, seg, broken, plain: seg.map(s => s.t || '').join('') };
+  }
+
+  // ---------- box fit ----------
+  function makeRuler(fonts) {
+    return ch => { const c = ch.codePointAt(0); for (const f of fonts) if (f.has(c)) return f.adv(c); return HALF(c) ? 0.55 : 1; };
+  }
+  function flatText(sc, lang, values) {
+    const pages = ['']; 
+    for (const s of sc.seg) {
+      if (s.t) pages[pages.length - 1] += s.t;
+      else if (s.ph) { const nm = s.ph.name.replace(/^[{$%[(]+|[\])}$]+$/g, ''); const v = values && (values[s.ph.raw] ?? values[nm] ?? values[s.ph.name]); pages[pages.length - 1] += values === null ? '' : v !== undefined ? v : s.ph.kind === 'd' ? '9999' : 'Alexandr'; }
+      else if (s.tag.name === 'br' ) pages[pages.length - 1] += '\n';
+      else if (s.tag.name === 'page' || (s.tag.name === 'p' && s.tag.raw[0] === '{')) pages.push('');
+      else if (s.tag.name === 'sprite' || s.tag.name === '\\i' || s.tag.name === 'img') pages[pages.length - 1] += '□';
+    }
+    return pages;
+  }
+  // TextMesh Pro 3.0.6: which characters it keeps away from a line start / a line end (measured against Unity 2022.3)
+  const TMP_NOSTART = ')]｝〕〉》」』】〙〗〟’”｠»ヽヾーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々〻‐゠–〜?!‼⁇⁈⁉・、%,.:;。！？］）：；＝}¢°"†‡℃〆％，．';
+  const TMP_NOEND = '([｛〔〈《「『【〘〖〝‘“｟«$—…‥〳〴〵［（{£¥"〇＄￥￦#';
+  function wrapTmp(para, widthEm, ruler) {
+    const ch = [...para], sp = c => c === ' ' || c === '\u3000' || c === '\t', out = [];
+    const cjk = c => { const n = c.codePointAt(0); return (n > 0x2e80 && n < 0x9fff) || (n > 0xf900 && n < 0xfaff) || (n > 0xff00 && n < 0xffef); };
+    let a = 0;
+    while (a < ch.length) {
+      let w = 0, seen = 0, at = -1, i = a;
+      for (; i < ch.length; i++) {
+        const c = ch[i], n = ruler(c);
+        if (!sp(c) && w + n > widthEm + 1e-4 && i > a) break;
+        w += n; if (!sp(c)) seen = w;
+        if (sp(c) || c === '-' || (cjk(c) && !TMP_NOEND.includes(c) && !(ch[i + 1] && TMP_NOSTART.includes(ch[i + 1])))) at = i + 1;
+      }
+      let end = i, cut = false;
+      if (i < ch.length) { if (at > a) end = at; else cut = /[A-Za-z0-9]/.test(ch[i - 1]) && /[A-Za-z0-9]/.test(ch[i]); }
+      const s = ch.slice(a, end).join('').replace(/[ \u3000\t]+$/, '');
+      out.push({ s, w: [...s].reduce((x, c) => x + ruler(c), 0), cut }); a = end;
+    }
+    return out.length ? out : [{ s: '', w: 0 }];
+  }
+  function wrap(text, widthEm, mode, ruler) {
+    if (mode === 'tmp') return text.replace(/\r\n?/g, '\n').split('\n').flatMap((p, i) => wrapTmp(p, widthEm, ruler).map((l, k) => ({ ...l, hard: i > 0 && k === 0 })));
+    const lines = [], starts = [];
+    text.replace(/\r\n?/g, '\n').split('\n').forEach((para, pi) => {
+      const ch = [...para], w = ch.map(ruler); const chunks = []; let cur = { s: '', w: 0, sp: 0 };
+      ch.forEach((c, i) => {
+        if (i > 0 && mode !== 'none') {
+          const p = ch[i - 1]; let br;
+          if (mode === 'space') br = /[ \u3000]/.test(p) && c !== ' ';
+          else { br = (p === ' ' && c !== ' ') || ((isCJK(p) || isCJK(c)) && c !== ' '); if (br && mode === 'jp' && ((NOSTART1 + NOSTART2).includes(c) || NOEND.includes(p) || (/[—…‥]/.test(c) && c === p))) br = false; }
+          if (br) { chunks.push(cur); cur = { s: '', w: 0, sp: 0 }; }
+        }
+        cur.s += c; if (c === ' ') cur.sp += w[i]; else { cur.w += cur.sp + w[i]; cur.sp = 0; }
+      });
+      chunks.push(cur);
+      let line = { s: '', w: 0, sp: 0, hard: pi > 0 };
+      for (const k of chunks) {
+        if (line.s && line.w + line.sp + k.w > widthEm + 1e-6 && mode !== 'none') { lines.push(line); line = { s: '', w: 0, sp: 0, hard: false }; starts.push(lines.length); }
+        line.w += (line.s ? line.sp : 0) + k.w; line.sp = k.sp; line.s += k.s;
+      }
+      lines.push(line);
+    });
+    return lines.map(l => ({ s: l.s.replace(/ +$/, ''), w: l.w, hard: l.hard }));
+  }
+  function ruleFor(o, boxes) {
+    let best = null;
+    for (const b of boxes || []) {
+      if (!b.width || !b.size) continue;
+      const m = b.match || '';
+      if (o.box && m && o.box.toLowerCase() === m.toLowerCase()) return b;
+      if (m === '*' || m === '' || o.key.toLowerCase().startsWith(m.toLowerCase())) if (!best || (m.replace('*', '').length > (best.match || '').replace('*', '').length)) best = b;
+    }
+    return best;
+  }
+
+  // ---------- the checks ----------
+  const FW = /｛[0-9A-Za-z_０-９Ａ-Ｚａ-ｚ＿]*[｝}]|\{[0-9A-Za-z_]*[０-９Ａ-Ｚａ-ｚ＿]+[0-9A-Za-z_]*\}|\{[0-9A-Za-z_]+｝|％[sd](?![A-Za-z])|＜\/?[A-Za-zＡ-Ｚａ-ｚ]+[^＞]*＞|＼[nN]/g;
+  const hash = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+  const words = s => s.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+  const norm = s => s.normalize('NFKC');
+  const groupOf = o => o.speaker || o.box || (o.key.match(/^[^._/\-:\s\d]+/) || [''])[0];
+  const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, twenty: 20, thirty: 30, fifty: 50, hundred: 100, thousand: 1000, first: 1, second: 2, third: 3, once: 1, twice: 2, zero: 0, single: 1, half: 0.5 };
+  function nums(s) {
+    s = norm(s).replace(/(\d),(?=\d{3}\b)/g, '$1');
+    return (s.match(/\d+(?:\.\d+)?\s*[万億]?/g) || []).map(x => parseFloat(x) * (/万/.test(x) ? 1e4 : /億/.test(x) ? 1e8 : 1));
+  }
+
+  function check(rows, opt) {
+    opt = Object.assign({ source: 'en', profile: 'auto', fonts: [], boxes: [], wrap: 'tmp', values: {}, glossary: [], fitLimit: Infinity }, opt);
+    const F = [], src = opt.source, tgt = src === 'en' ? 'ja' : 'en', prof = opt.profile, ruler = makeRuler(opt.fonts);
+    const skipped = { fitNoRule: 0, fitSize: 0, fitLimit: 0, fitDone: 0 };
+    const add = (check, level, o, lang, d, marks) => {
+      const refs = Array.isArray(o) ? o : [o], first = refs[0];
+      const text = lang ? first[lang] : '';
+      F.push({ check, level, lang, d: d || {}, marks: marks || [], refs: refs.map(r => ({ row: r.row, n: r.n, key: r.key })), text, other: lang ? first[lang === 'en' ? 'ja' : 'en'] : '', id: check + '|' + refs.map(r => r.key || r.row).slice(0, 8).join(',') + '|' + (lang || '') + '|' + hash(refs.map(r => r.en + '\u0001' + r.ja).join('\u0002') + JSON.stringify(d && d.miss || d && d.chars || '')) });
+    };
+    for (const s of opt.structural || []) F.push({ check: s.check, level: s.check === 'encoding' ? 'look' : 'error', lang: null, d: s.d, marks: [], refs: s.o ? [{ row: s.o.row, key: s.o.key }] : [], text: '', other: '', id: s.check + '|' + (s.o ? s.o.key : '') });
+
+    // keys
+    const seen = new Map();
+    for (const o of rows) if (o.key) { if (seen.has(o.key)) seen.get(o.key).push(o); else seen.set(o.key, [o]); }
+    for (const [k, v] of seen) if (v.length > 1 && v.every(o => o.row)) add('dup', 'error', v, null, { key: k });
+
+    const S = rows.map(o => ({ o, en: scan(o.en, prof), ja: scan(o.ja, prof) }));
+    let fitted = 0;
+    for (const s of S) {
+      const o = s.o, a = o[src], b = o[tgt], sa = s[src], sb = s[tgt];
+      const emptyA = !a.trim(), emptyB = !b.trim();
+      if (emptyA && emptyB) continue;
+      if (emptyB) { add('missing', 'error', o, src, { lang: tgt }); }
+      else if (emptyA) { add('nosource', 'check', o, tgt, { lang: src }); }
+
+      if (!emptyA && !emptyB) {
+        // --- left untranslated
+        const same = a.trim() === b.trim(), wd = words(sa.plain).filter(w => w.length > 1), lower = wd.filter(w => /[a-z]/.test(w));
+        if (tgt === 'ja') {
+          if (!RE.jaAny.test(b)) {
+            const bw = words(sb.plain).filter(w => /[a-z]/.test(w) && w.length > 1);
+            if (lower.length && bw.length) {
+              const sentence = bw.length >= 4 || (bw.length >= 3 && /[.!?]$/.test(sb.plain.trim()));
+              if (sentence) add('untrans', 'error', o, tgt, { same }); else if (same) add('sameword', 'look', o, tgt, {});
+            }
+          } else { // an English sentence sitting inside the Japanese
+            const m = sb.plain.match(/[A-Za-z][A-Za-z'’]*(?:[ ,]+[A-Za-z][A-Za-z'’]*){4,}/);
+            if (m && sa.plain.includes(m[0].slice(0, 20))) add('leftover', 'check', o, tgt, { t: m[0] }, [m[0]]);
+          }
+        } else {
+          const left = sb.plain.match(/[ぁ-ゖァ-ヺー一-鿿々]+/g);
+          if (left) add('jaleft', 'error', o, tgt, { t: left.join(' ') }, left);
+        }
+
+        // --- markers
+        const fw = b.match(FW);
+        if (fw) add('fullmark', 'error', o, tgt, { t: fw.join(' ') }, fw);
+        const names = x => x.ph.map(p => p.name).filter(n => n !== '%' && n !== '{}');
+        const na = new Set(names(sa)), nb = new Set(names(sb));
+        const miss = [...na].filter(n => !nb.has(n)), extra = [...nb].filter(n => !na.has(n));
+        const posA = sa.ph.filter(p => p.name === '%' || p.name === '{}'), posB = sb.ph.filter(p => p.name === '%' || p.name === '{}');
+        const show = (x, n) => (x.ph.find(p => p.name === n) || {}).raw || n;
+        if (miss.length || extra.length || posA.length !== posB.length) {
+          if (!(fw && !extra.length && miss.length + Math.max(0, posA.length - posB.length) <= fw.length)) {
+            const m1 = miss.map(n => show(sa, n)), e1 = extra.map(n => show(sb, n));
+            if (posA.length > posB.length) m1.push(...posA.slice(posB.length).map(p => p.raw)); if (posB.length > posA.length) e1.push(...posB.slice(posA.length).map(p => p.raw));
+            let hint = '';
+            if (/%\s+[sd]\b|\{\s+\w+\s*\}|\{\w+\s+\}|\{\s*\{\s+/.test(b)) hint = 'space';
+            else if (miss.length === 1 && extra.length === 1) hint = miss[0].toLowerCase() === extra[0].toLowerCase() ? 'case' : 'renamed';
+            else if (sb.broken.length) hint = 'open';
+            add('marker', 'error', o, tgt, { miss: m1, extra: e1, hint }, e1);
+          }
+        } else if (posA.length > 1 && posA.some((p, i) => (p.conv || '') !== (posB[i].conv || ''))) add('order', 'error', o, tgt, { a: posA.map(p => p.raw).join(' '), b: posB.map(p => p.raw).join(' ') }, posB.map(p => p.raw));
+        else if (posA.length === 1 && (posA[0].conv || '') !== (posB[0].conv || '')) add('order', 'error', o, tgt, { a: posA[0].raw, b: posB[0].raw }, [posB[0].raw]);
+
+        // --- tags compared with the source
+        const cnt = x => { const m = {}; for (const t of x.tags) if (!t.close) m[t.name] = (m[t.name] || 0) + 1; return m; };
+        const ta = cnt(sa), tb = cnt(sb), dt = [...new Set([...Object.keys(ta), ...Object.keys(tb)])].filter(n => (ta[n] || 0) !== (tb[n] || 0) && n !== 'br' && n !== 'nobr' && n !== 'w' && n !== 'zwsp');
+        const balA = balance(sa), balB = balance(sb);
+        if (balB.bad.length && !balA.bad.length) add('tagopen', 'error', o, tgt, { t: balB.bad.join(' ') }, balB.bad);
+        else if (balA.bad.length && balB.bad.length === 0) add('tagopen', 'check', o, src, { t: balA.bad.join(' ') }, balA.bad);
+        else if (balA.bad.length) add('tagopen', 'look', o, tgt, { t: balB.bad.join(' '), both: true }, balB.bad);
+        else if (dt.length) add('tagdiff', 'check', o, tgt, { miss: dt.filter(n => (ta[n] || 0) > (tb[n] || 0)), extra: dt.filter(n => (ta[n] || 0) < (tb[n] || 0)) });
+        else if (balB.cross) add('tagcross', 'check', o, tgt, { t: balB.cross }, []);
+        else { const at = x => x.tags.filter(t => !t.close && t.name === 'color').map(t => t.attr.replace(/["'\s]/g, '').toLowerCase()).sort().join(); if (at(sa) !== at(sb)) add('tagcolor', 'check', o, tgt, { a: at(sa), b: at(sb) }); }
+
+        // --- numbers
+        const xa = nums(sa.plain), xb = nums(sb.plain.replace(FW, '')), k = v => v.slice().sort((p, q) => p - q).join();
+        if (k(xa) !== k(xb)) {
+          const wordsN = words(s.en.plain).map(w => NUMW[w.toLowerCase()]).filter(v => v !== undefined), kan = /[一二三四五六七八九十百千半両]/.test(s.ja.plain);
+          const only = (p, q) => { q = q.slice(); return p.filter(v => { const i = q.indexOf(v); if (i >= 0) { q.splice(i, 1); return false; } return true; }); };
+          const en = src === 'en' ? xa : xb, ja = src === 'en' ? xb : xa;
+          let oe = only(en, ja), oj = only(ja, en);
+          oj = oj.filter(v => !wordsN.includes(v)); if (kan) oe = [];
+          // clock times: 3 PM / 15時
+          if (/\b[ap]\.?m\b/i.test(s.en.plain)) { oe = oe.filter(v => !oj.includes(v + 12)); oj = oj.filter(v => !en.includes(v - 12)); }
+          if (oe.length && oj.length) add('number', 'check', o, tgt, { a: oe.join(', '), b: oj.join(', '), src }); else if (oe.length || oj.length) add('number', 'look', o, tgt, { a: oe.join(', ') || '-', b: oj.join(', ') || '-', src });
+        }
+        // --- line breaks written two ways
+        if (/\\n(?!\[)/.test(a) !== /\\n(?!\[)/.test(b) && (/\n/.test(a) || /\n/.test(b)) && !(/\\n/.test(a) && /\n/.test(a))) add('newline', 'check', o, tgt, {});
+      }
+
+      // --- each language on its own
+      for (const lang of [src, tgt]) {
+        const t = o[lang], x = s[lang]; if (!t.trim()) continue;
+        const moji = t.match(/\ufffd+|[縺繧繝][^ぁ-ん]{0,2}[縺繧繝]|ã[\u0080-\u00bf\u0152-\u2122]|Ã[\u0080-\u00bf]|â€|\?{3,}/g);
+        if (moji) { const q = moji.every(m => m[0] === '?'); if (!q) add('mojibake', 'error', o, lang, { t: moji.slice(0, 3).join(' ') }, moji); else if (lang === tgt && !/\?{2,}|？{2,}/.test(o[src])) add('mojibake', 'check', o, lang, { t: moji[0] }, moji); }
+        const inv = [...new Set([...t].map(c => c.codePointAt(0)).filter(INVISIBLE))];
+        if (inv.length) add('invisible', 'check', o, lang, { t: inv.map(c => 'U+' + c.toString(16).toUpperCase().padStart(4, '0')).join(' ') });
+        if (lang === 'ja') {
+          const J = jpSet();
+          const cn = [...new Set([...x.plain].filter(c => /\p{Script=Han}/u.test(c) && c !== '々' && c !== '〇' && !J.has(c)))];
+          if (cn.length && !moji) add('chinese', !RE.kana.test(t) || cn.some(c => CN[c]) ? 'error' : 'check', o, lang, { sure: cn.some(c => CN[c]), t: cn.map(c => c + (CN[c] ? ' → ' + CN[c] : '')).join('、') }, cn);
+          const hk = x.plain.match(/[ｦ-ﾟ｡-･]+/g); if (hk && !moji) add('halfkana', 'check', o, lang, { t: hk.join(' ') }, hk);
+          if (/[\u3099\u309a]/.test(t)) add('split', 'check', o, lang, { t: (t.match(/.[\u3099\u309a]/g) || []).join(' ') });
+        } else {
+          const fp = x.plain.match(/[、。「」『』【】・！？：；，．（）　０-９Ａ-Ｚａ-ｚ]+/g);
+          if (fp && !/[ぁ-んァ-ヶ一-鿿]/.test(x.plain)) add('fullpunct', 'check', o, lang, { t: fp.map(z => z.replace(/　/g, '␣')).join(' ') }, fp);
+        }
+        // length in characters
+        if (o.max) { const n = [...x.plain.replace(/\n/g, '').normalize('NFC')].length; if (n > o.max) add('chars', 'error', o, lang, { n, max: o.max }); }
+      }
+
+      // --- does it fit the box?
+      const box = ruleFor(o, opt.boxes);
+      if (!box) { skipped.fitNoRule++; continue; }
+      if (fitted >= opt.fitLimit) { skipped.fitLimit++; continue; }
+      fitted++; skipped.fitDone++;
+      for (const lang of [src, tgt]) {
+        const x = s[lang]; if (!o[lang].trim()) continue;
+        if (x.tags.some(t => (t.name === 'size' || t.name === 'font_size') && !t.close)) { skipped.fitSize++; continue; }
+        const mode = box.wrap || opt.wrap, wEm = box.width / box.size, max = box.lines || 1;
+        const run = v => { let worst = { over: -1 }; for (const p of flatText(x, lang, v)) { const L = wrap(p, wEm, max === 1 && mode !== 'none' ? 'none' : mode, ruler); const W = Math.max(...L.map(l => l.w)); const over = Math.max(0, L.length - max) * 100 + Math.max(0, W - wEm); if (over > worst.over) worst = { over, L, W }; } return worst; };
+        const full = run(opt.values);
+        const guess = !opt.fonts.length || [...x.plain].some(c => !IGNORABLE(c.codePointAt(0)) && !opt.fonts.some(f => f.has(c.codePointAt(0))));
+        const tol = guess ? 0.3 : 0.02;
+        const cut = full.L.filter(l => l.cut).map(l => l.s.split(/\s/).pop());
+        if (full.L.length > max || full.W > wEm + tol || cut.length) {
+          const bare = x.ph.length ? run(null) : full, sure = bare.L.length > max || bare.W > wEm + tol || bare.L.some(l => l.cut);
+          add('fit', sure && !guess ? 'error' : 'check', o, lang, { lines: full.L.length, max, w: Math.round(full.W * box.size), width: box.width, size: box.size, guess, value: !sure, view: full.L.map(l => ({ s: l.s, w: +(l.w * box.size).toFixed(1) })), wide: full.W > wEm + tol, cut, mode });
+        }
+        // first / last character of a line
+        const badS = [], small = [], badE = [];
+        full.L.forEach((l, i) => {
+          if (i === 0 || !l.s) return;
+          const c = [...l.s.trimStart()][0] || '', pv = [...full.L[i - 1].s].pop() || '';
+          if (!RE.jaAny.test(o[lang])) return;
+          if (NOSTART1.includes(c) && !(/[.…‥]/.test(c)) && /[^\x00-\x7f]/.test(c)) badS.push(c); else if (NOSTART2.includes(c) && !l.hard) small.push(c); else if (NOSTART2.includes(c)) badS.push(c);
+          if (NOEND.includes(pv) && pv) badE.push(pv);
+        });
+        if (badS.length || badE.length) add('linehead', 'check', o, lang, { s: badS.join(' '), e: badE.join(' '), view: full.L.map(l => ({ s: l.s, w: +(l.w * box.size).toFixed(1) })), width: box.width, size: box.size, max, mode });
+        else if (small.length) add('linehead', 'look', o, lang, { s: small.join(' '), e: '', view: full.L.map(l => ({ s: l.s, w: +(l.w * box.size).toFixed(1) })), width: box.width, size: box.size, max, mode });
+      }
+    }
+
+    // --- characters the font does not have (one item per language)
+    if (opt.fonts.length) for (const lang of [src, tgt]) {
+      const by = new Map();
+      for (const s of S) { const t = s[lang].plain + Object.values(opt.values || {}).join(''); for (const c of new Set(t)) { const cp = c.codePointAt(0); if (IGNORABLE(cp) || opt.fonts.some(f => f.has(cp))) continue; if (!by.has(c)) by.set(c, []); by.get(c).push(s.o); } }
+      if (by.size) { const list = [...new Set([...by.values()].flat())]; add('glyph', 'error', list, lang, { chars: [...by.keys()].map(c => ({ c, u: 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'), n: by.get(c).length, rows: by.get(c).slice(0, 6).map(o => o.key || o.row) })), font: opt.fonts.map(f => f.name).join(' + ') }, [...by.keys()]); }
+    }
+
+    whole(S, opt, add, src, tgt);
+    const rank = { error: 0, check: 1, look: 2 };
+    F.sort((p, q) => rank[p.level] - rank[q.level]);
+    return { findings: F, skipped, rows: rows.length, chars: { en: charset(S, 'en'), ja: charset(S, 'ja') } };
+  }
+  const charset = (S, l) => [...new Set(S.map(s => s[l].plain).join(''))].filter(c => !IGNORABLE(c.codePointAt(0))).sort().join('');
+
+  function balance(sc) {
+    const st = [], bad = sc.broken.filter(b => b[0] === '<'); let cross = '';
+    for (const t of sc.tags) {
+      if (t.self || !(KNOWN.has(t.name) || BB.has(t.name) || RENPY.has(t.name) || t.name === '=style')) continue;
+      if (!t.close) { st.push(t); continue; }
+      const i = st.map(x => x.name).lastIndexOf(t.name);
+      if (i < 0) { bad.push(t.raw); continue; }
+      if (i !== st.length - 1) cross = st[st.length - 1].raw + ' … ' + t.raw;
+      st.splice(i, 1);
+    }
+    bad.push(...st.map(t => t.raw));
+    return { bad, cross };
+  }
+
+  // Checks that need the whole table
+  function whole(S, opt, add, src, tgt) {
+    const live = S.filter(s => s.o.en.trim() && s.o.ja.trim());
+    // same source, different translations
+    const g = new Map();
+    for (const s of live) { const k = s.o[src].trim().toLowerCase(); if (!g.has(k)) g.set(k, []); g.get(k).push(s.o); }
+    for (const v of g.values()) { const u = [...new Set(v.map(o => o[tgt].trim()))]; if (u.length > 1) add('drift', 'look', v, src, { list: u }); }
+
+    // names that appear inside longer sentences
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const terms = new Map();
+    for (const s of live) {
+      const e = s.en.plain.trim(), j = s.ja.plain.trim(), n = words(e).length;
+      if (s.en.ph.length || !n || n > 3 || e.length < 4 || e.length > 28 || /[.!?…:,]/.test(e) || !words(e).every(w => /^[A-Z]/.test(w) || /^(of|the|and|a|to|in|for)$/.test(w)) || !RE.jaAny.test(j) || [...j].length < 2 || /[。！？]/.test(j)) continue;
+      if (!terms.has(e)) terms.set(e, { ja: new Set(), o: s.o }); terms.get(e).ja.add(j);
+    }
+    const gl = (opt.glossary || []).filter(t => t.en && t.ja);
+    const uses = (o, sc) => { const p = sc.plain, w = words(p); return w.length >= 4 && w.filter(x => /^[a-z]/.test(x)).length >= w.length / 3; };
+    const tally = new Map(); // one item per name, with every row where it differs
+    const note = (e, j, t, o, good) => { if (!tally.has(e)) tally.set(e, { e, j, key: t.o.key || t.o.row, good: 0, miss: [] }); const x = tally.get(e); if (good) x.good++; else x.miss.push(o); };
+    const squeeze = s => norm(s).replace(/[\s・=＝　]/g, '').toLowerCase();
+    for (const s of live) {
+      const p = s.en.plain; if (!uses(s.o, s.en)) continue;
+      const hit = [];
+      for (const [e, t] of terms) {
+        if (t.o === s.o || gl.some(x => x.en.toLowerCase() === e.toLowerCase())) continue;
+        const m = p.match(new RegExp('(^|[^A-Za-z])(' + esc(e) + ')(?:s|es)?(?![A-Za-z])')); if (!m) continue;
+        const at = m.index + m[1].length, startOf = at === 0 || /[.!?…\n"“]\s*$/.test(p.slice(0, at));
+        if (words(e).length === 1 && startOf) continue;
+        hit.push({ e, j: [...t.ja].join(' / '), t, good: [...t.ja].some(j => squeeze(s.ja.plain).includes(squeeze(j).replace(/(?<=..)[のな]$/, ''))) });
+      }
+      const longest = hit.filter(h => !hit.some(x => x !== h && x.e.includes(h.e)) && ![...terms.keys()].some(k => k !== h.e && k.includes(h.e) && p.includes(k)));
+      for (const h of longest) note(h.e, h.j, h.t, s.o, h.good);
+    }
+    const flushTerms = () => { for (const x of tally.values()) if (x.miss.length) add('term', x.miss.length >= 3 && x.miss.length > x.good ? 'look' : 'check', x.miss, src === 'ja' ? 'en' : 'ja', { list: [{ e: x.e, j: x.j, key: x.key }] }); tally.clear(); };
+    if (src === 'en') flushTerms(); else tally.clear();
+    // the same from the Japanese side, when Japanese was written first
+    if (src === 'ja') for (const s of live) {
+      const p = s.ja.plain, hit = [];
+      for (const [e, t] of terms) for (const j of t.ja) {
+        if (t.o === s.o || [...j].length < 3 || !/[ァ-ヺ一-鿿]/.test(j) || [...p].length < [...j].length + 3 || gl.some(x => x.ja === j)) continue;
+        const i = p.indexOf(j); if (i < 0) continue;
+        const same = (a, b) => a && b && ((/[ァ-ヺー]/.test(a) && /[ァ-ヺー]/.test(b)) || (/[一-鿿]/.test(a) && /[一-鿿]/.test(b)));
+        if (same(p[i - 1], j[0]) || same(j[j.length - 1], p[i + j.length])) continue;
+        hit.push({ e, j, t, good: squeeze(s.en.plain).includes(squeeze(e)) });
+      }
+      const l = hit.filter(h => !hit.some(x => x !== h && x.j.includes(h.j)) && ![...terms.values()].some(t => [...t.ja].some(k => k !== h.j && k.includes(h.j) && p.includes(k))));
+      for (const h of l) if (!RE.kana.test(s.en.plain)) note(h.e, h.j, h.t, s.o, h.good);
+    }
+    flushTerms();
+    for (const s of live) for (const t of gl) {
+      if (!new RegExp('(^|[^A-Za-z])' + esc(t.en) + '(?:s|es)?(?![A-Za-z])', 'i').test(s.en.plain) && src === 'en') continue;
+      const e = new RegExp('(^|[^A-Za-z])' + esc(t.en) + '(?:s|es)?(?![A-Za-z])', 'i').test(s.en.plain), j = t.ja.split('|').some(x => squeeze(s.ja.plain).includes(squeeze(x)));
+      if (src === 'en' ? e && !j : j && !e) add('glossary', 'check', s.o, tgt, { en: t.en, ja: t.ja.replace(/\|/g, ' / ') });
+    }
+
+    // katakana spelled two ways
+    const kata = new Map();
+    for (const s of live) for (const w of new Set(s.ja.plain.match(/[ァ-ヺー・]{3,}/g) || [])) {
+      const t = w.replace(/^・+|・+$/g, ''); if (t.replace(/[ー・]/g, '').length < 3) continue;
+      const k = t.replace(/ヴァ/g, 'バ').replace(/ヴィ/g, 'ビ').replace(/ヴェ/g, 'ベ').replace(/ヴォ/g, 'ボ').replace(/ヴ/g, 'ブ').replace(/・/g, '').replace(/ー$/, '').replace(/([エケセテネヘメレゲゼデベペ])イ/g, '$1ー').replace(/ヂ/g, 'ジ').replace(/ヅ/g, 'ズ');
+      if (!kata.has(k)) kata.set(k, new Map()); const m = kata.get(k); if (!m.has(t)) m.set(t, []); m.get(t).push(s.o);
+    }
+    for (const m of kata.values()) if (m.size > 1) { const v = [...m].sort((a, b) => b[1].length - a[1].length); add('kata', 'check', v.slice(1).flatMap(x => x[1]), 'ja', { list: v.map(x => x[0] + ' ×' + x[1].length) }, v.slice(1).map(x => x[0])); }
+
+    // US / UK spelling
+    const UK = [['color', 'colour'], ['armor', 'armour'], ['gray', 'grey'], ['favorite', 'favourite'], ['center', 'centre'], ['canceled', 'cancelled'], ['defense', 'defence'], ['honor', 'honour'], ['traveler', 'traveller'], ['harbor', 'harbour'], ['neighbor', 'neighbour'], ['jewelry', 'jewellery']];
+    for (const p of UK) { const u = p.map(w => live.filter(s => new RegExp('\\b' + w, 'i').test(s.en.plain)).map(s => s.o)); if (u[0].length && u[1].length) { const mi = u[0].length < u[1].length ? 0 : 1; add('spell', 'look', u[mi], 'en', { list: p.map((w, i) => w + ' ×' + u[i].length) }); } }
+
+    // punctuation written two ways (Japanese)
+    const sets = [
+      ['…', { '…': /…/, '...': /\.{3}/, '・・・': /・{2,}/, '。。。': /。{2,}/ }],
+      ['！', { '！': /！/, '!': /[ぁ-んァ-ヶー一-鿿]!/ }],
+      ['？', { '？': /？/, '?': /[ぁ-んァ-ヶー一-鿿]\?/ }],
+      ['0-9', { '1 2 3': /[0-9]/, '１ ２ ３': /[０-９]/ }],
+      ['〜', { '〜 (U+301C)': /〜/, '～ (U+FF5E)': /～/ }],
+      ['（', { '（ ）': /（/, '( )': /[ぁ-んァ-ヶー一-鿿]\s?\(/ }]
+    ];
+    for (const [, st] of sets) {
+      const u = Object.entries(st).map(([n, re]) => [n, live.filter(s => re.test(s.ja.plain)).map(s => s.o)]).filter(x => x[1].length).sort((a, b) => b[1].length - a[1].length);
+      if (u.length > 1 && u[1][1].length <= u[0][1].length) add('punct', 'look', u.slice(1).flatMap(x => x[1]), 'ja', { list: u.map(x => x[0] + ' ×' + x[1].length) });
+    }
+
+    // polite and plain endings inside one group (speaker, or first part of the key)
+    const pol = /(です|ます|ました|ません|でした|ましょう|ください|下さい|でしょう)(ね|よ|よね|か|が|けど|から|の|わ)?$/, pla = /(だ|である|だった|ない|なかった|た|する|いる|ある|れる|なる|だろう)(ね|よ|よね|ぞ|ぜ|な|か|わ|さ)?$/;
+    const grp = new Map();
+    for (const s of live) for (const q of s.ja.plain.split(/(?<=[。！？!?\n])/)) {
+      const z = q.replace(/[。！？!?\s…」』]+$/g, ''); if (!/[。！？!?]\s*$/.test(q) || [...z].length < 5) continue;
+      const k = pol.test(z) ? 'p' : pla.test(z) ? 'n' : ''; if (!k) continue;
+      const n = groupOf(s.o); if (!n) continue; if (!grp.has(n)) grp.set(n, { p: new Set(), n: new Set(), cap: s.o.speaker ? 0.25 : 0.15 }); grp.get(n)[k].add(s.o);
+    }
+    for (const [n, v] of grp) { const t = v.p.size + v.n.size, mi = v.p.size < v.n.size ? 'p' : 'n'; if (t >= 5 && v[mi].size && v[mi].size <= t * v.cap) add('polite', 'look', [...v[mi]], 'ja', { group: n, minor: mi, a: v.p.size, b: v.n.size }); }
+
+    // spaces at the ends (grouped)
+    const edge = live.filter(s => /^ | $/.test(s.o[src]) !== /^[ 　]| $/.test(s.o[tgt]) && !/^　/.test(s.o[tgt])).map(s => s.o);
+    if (edge.length) add('edge', 'look', edge, tgt, {});
+    // nothing to measure with: much longer than the source
+    for (const s of live) {
+      if (ruleFor(s.o, opt.boxes) || s.o.max) continue;
+      const w = t => [...t].reduce((n, c) => n + (HALF(c.codePointAt(0)) ? 0.55 : 1), 0), a = w(s[src].plain), b = w(s[tgt].plain);
+      if (a <= 9 && !/[.。!！?？\n]/.test(s[src].plain) && b > a * 1.8 && b - a > 4) add('longer', 'look', s.o, tgt, { r: (b / a).toFixed(1) });
+    }
+  }
+
+  return { decode, readFiles, parseDelimited, guessDelim, guessColumns, parseFont, scan, flatText, wrap, makeRuler, check, isCJK };
+})();
+if (typeof module !== 'undefined') module.exports = Core;
+
+// Words for each check, English first. t = title, why = what happens in the game, fix = what to do.
+const MSG = {
+  cells: { t: ['Too many cells in this row', 'この行だけ、ますの数が多い'], why: ['A comma or tab inside the text is not wrapped in quotes, so the text is cut and the rest slides into the next column.', '文の中のコンマやタブが引用符で囲まれていません。文が途中で切れ、残りが隣の列へずれます。'], d: d => [`expected ${d.want} cells, found ${d.got}`, `${d.want}ますのはずが${d.got}ます`] },
+  quote: { t: ['A quotation mark is never closed', '引用符が閉じていない'], why: ['Every row after it is swallowed into one cell.', 'その後の行が、全部1つのますに飲みこまれます。'], d: () => ['', ''] },
+  encoding: { t: ['The file is not UTF-8', 'ファイルの文字の形がUTF-8ではない'], why: ['Unity and Godot expect UTF-8. Save the table as UTF-8 before importing.', 'UnityやGodotはUTF-8で読みます。取りこむ前にUTF-8で保存してください。'], d: d => [`read as ${d.enc}`, `${d.enc} として読みました`] },
+  dup: { t: ['The same key is used twice', '同じキーが2回ある'], why: ['Only one of the rows will be shown in the game.', 'ゲームに出るのは、どちらか1つだけです。'], d: d => [d.key, d.key] },
+  missing: { t: ['No translation', '訳が空'], why: ['Players see an empty space, the key name, or the other language.', '空白・キーの名前・元の言葉のどれかが、そのまま出ます。'], d: d => [`${LN[d.lang][0]} is empty`, `${LN[d.lang][1]}が空`] },
+  nosource: { t: ['A translation without a source text', '元の文が空なのに、訳だけある'], why: ['The source may have been deleted, or the columns may have slipped.', '元の文を消した時の残りか、列のずれかもしれません。'], d: () => ['', ''] },
+  untrans: { t: ['Left in English', '英語のまま'], why: ['A whole English sentence is in the Japanese column.', '日本語の列に、英語の文がそのまま入っています。'], d: d => d.same ? ['same as the source', '元の文と同じ'] : ['no Japanese characters', '日本語の字が1つもない'] },
+  sameword: { t: ['Short text kept in English', '短い言葉が英語のまま'], why: ['Often fine in Japanese games. Check that it was on purpose.', '日本のゲームでもよくある形です。わざとかどうかだけ確かめてください。'], d: () => ['', ''] },
+  leftover: { t: ['English sentence inside the Japanese', '日本語の中に英語の文が残っている'], why: ['Half of the text was not translated.', '文の半分が訳されていません。'], d: d => [d.t, d.t] },
+  jaleft: { t: ['Japanese left in the English', '英語の中に日本語が残っている'], why: ['Many English fonts have no Japanese letters, so players see boxes.', '英語のフォントには日本語の字が無い事が多く、四角が出ます。'], d: d => [d.t, d.t] },
+  fullmark: { t: ['A marker became full-width', '差し込みの印が全角になった'], why: ['The game does not recognise it, so the marker itself is shown.', 'ゲームが印だと分からず、記号がそのまま出ます。'], d: d => [d.t, d.t] },
+  marker: { t: ['Markers do not match', '差し込みの印が合わない'], why: ['The value is not shown, or the game may stop with an error.', '数や名前が出ない、またはゲームがエラーで止まる事があります。'], d: d => { const h = { space: ['a space slipped into the marker', '印の中に空白が入っています'], case: ['capital and small letters differ', '大文字と小文字がちがいます'], renamed: ['the name was changed', '名前が変わっています'], open: ['the closing bracket is gone', '閉じかっこがありません'] }[d.hint]; const p = (m, e, j) => [m.length ? e + ' ' + m.join(' ') : '', m.length ? m.join(' ') + ' ' + j : '']; const a = p(d.miss, 'missing', 'が無い'), b = p(d.extra, 'not in source', 'は元の文に無い'); return [0, 1].map(i => [a[i], b[i], h ? h[i] : ''].filter(Boolean).join(i ? '。' : '; ')); } },
+  order: { t: ['Unnumbered markers changed order or type', '番号の無い印の、順番か種類が変わった'], why: ['Values are filled in from left to right, so a name lands where a number should be.', '左から順に入るので、数の所に名前が入ります。'], d: d => [`source ${d.a}, translation ${d.b}. Use %1$s, %2$d if your engine can`, `元は ${d.a}、訳は ${d.b}。使えるなら %1$s、%2$d の形に`] },
+  tagopen: { t: ['A tag is not closed', 'タグが閉じていない'], why: ['The colour or style runs on to the end, or the tag is shown as text.', '色や飾りが最後まで続く、またはタグがそのまま字で出ます。'], d: d => d.both ? [d.t + ' (the source is the same, so it may be on purpose)', d.t + '（元の文も同じなので、わざとかもしれません）'] : [d.t, d.t] },
+  tagdiff: { t: ['Tags differ from the source', 'タグが元の文とちがう'], why: ['Colour, italics or an icon disappeared or was added.', '色・ななめの字・絵の印が、消えたか増えています。'], d: d => [[d.miss.length ? 'missing <' + d.miss.join('> <') + '>' : '', d.extra.length ? 'extra <' + d.extra.join('> <') + '>' : ''].filter(Boolean).join('; '), [d.miss.length ? '<' + d.miss.join('> <') + '> が足りない' : '', d.extra.length ? '<' + d.extra.join('> <') + '> が多い' : ''].filter(Boolean).join('。')] },
+  tagcross: { t: ['Tags cross each other', 'タグの順番がからまっている'], why: ['Some engines handle this, some do not.', '正しく出るゲームと、出ないゲームがあります。'], d: d => [d.t, d.t] },
+  tagcolor: { t: ['The colour differs from the source', '色が元の文とちがう'], why: ['The same word gets another colour in the other language.', '言語によって、同じ言葉の色が変わります。'], d: d => [`source ${d.a || '-'}, translation ${d.b || '-'}`, `元は ${d.a || '-'}、訳は ${d.b || '-'}`] },
+  number: { t: ['Numbers differ', '数字がちがう'], why: ['A wrong price, time or count misleads players.', '値段・時間・個数が、言語によって変わってしまいます。'], d: d => { const [e, j] = d.src === 'ja' ? [d.b, d.a] : [d.a, d.b]; return [`only in English: ${e}; only in Japanese: ${j}`, `英語だけ: ${e}、日本語だけ: ${j}`]; } },
+  newline: { t: ['Line breaks are written in two ways', '改行の書き方がちがう'], why: ['One side uses a real line break, the other uses \\n. One of them may be shown as text.', '片方は本物の改行、片方は \\n です。どちらかが字のまま出るかもしれません。'], d: () => ['', ''] },
+  mojibake: { t: ['Broken characters', '文字が化けている'], why: ['The text was saved or read with the wrong encoding. Take it again from the original.', '保存か読みこみの時に、文字の形をまちがえています。元の文から入れ直してください。'], d: d => [d.t, d.t] },
+  invisible: { t: ['Invisible characters', '見えない文字が入っている'], why: ['They can show up as boxes, or stop a word from being found or wrapped.', '四角で出たり、改行の場所がおかしくなったりします。'], d: d => [d.t, d.t] },
+  chinese: { t: ['Characters not normally used in Japanese', '日本語では普通使わない漢字'], why: ['Often a Chinese form left by machine translation. Japanese players notice it at once.', '機械の訳で、中国語の形の漢字が残った時によく出ます。遊ぶ人はすぐ気づきます。'], d: d => d.sure ? [d.t, d.t] : [d.t + ' (may be a rare but correct character)', d.t + '（めずらしいだけで正しい字かもしれません）'] },
+  halfkana: { t: ['Half-width katakana', '半角カタカナ'], why: ['Looks old or broken unless you want a retro style.', '昔風にしたい時以外は、こわれて見えます。'], d: d => [d.t, d.t] },
+  split: { t: ['Voicing marks are separate characters', '「゛」「゜」が別の文字になっている'], why: ['Many game fonts draw them apart, for example か ゛.', 'ゲームのフォントでは、か ゛ のように離れて出る事があります。'], d: d => [d.t, d.t] },
+  fullpunct: { t: ['Full-width characters in English', '英語の中に全角の文字'], why: ['They leave wide gaps, and English fonts may not have them.', '間が空いて見え、英語のフォントには無い事があります。'], d: d => [d.t, d.t] },
+  chars: { t: ['Over the character limit', '文字数の上限をこえている'], why: ['The limit is from your own table.', '上限は、あなたの表に書いてある数です。'], d: d => [`${d.n} characters, limit ${d.max}`, `${d.n}字、上限は${d.max}字`] },
+  fit: { t: ['Does not fit the text box', '枠に入らない'], why: ['The end is cut off, or runs over the box.', '終わりが切れるか、枠の外へはみ出します。'], d: d => { const e = d.lines > d.max ? [`${d.lines} lines, the box holds ${d.max}`, `${d.lines}行になる。枠は${d.max}行まで`] : d.cut && d.cut.length ? [`a word is longer than the box and is cut after “${d.cut[0]}”`, `枠より長い言葉が「${d.cut[0]}」の後で切れる`] : [`${d.w} px wide, the box is ${d.width} px`, `幅${d.w}px。枠は${d.width}px`]; if (d.value) { e[0] += '; only when the inserted value is long'; e[1] += '。長い名前や数が入った時だけ'; } if (d.guess) { e[0] += ' (estimate: add your font for exact widths)'; e[1] += '（見当。フォントを入れると正確になります）'; } return e; } },
+  linehead: { t: ['A line starts or ends with the wrong character', '行の頭か終わりに、来てはいけない字がある'], why: ['In Japanese, a line should not start with 。、」 or end with 「. It looks careless.', '「。、」」で始まる行や「「」で終わる行は、読みにくく、ていねいでなく見えます。'], d: d => [[d.s ? 'line starts with ' + d.s : '', d.e ? 'line ends with ' + d.e : ''].filter(Boolean).join('; '), [d.s ? '行の頭に ' + d.s : '', d.e ? '行の終わりに ' + d.e : ''].filter(Boolean).join('。')] },
+  glyph: { t: ['Your font does not have these characters', 'フォントに無い文字'], why: ['Players see empty boxes, or another font appears in the middle of a word.', '四角が出るか、そこだけ別のフォントになります。'], d: d => { const l = d.chars.slice(0, 30).map(c => `${c.c} ${c.u} (${c.rows.slice(0, 3).join(', ')}${c.n > 3 ? ' +' + (c.n - 3) : ''})`).join(', '), m = d.chars.length > 30; return [l + (m ? ` ... ${d.chars.length} in all` : ''), l + (m ? ` … 全部で${d.chars.length}字` : '')]; } },
+  drift: { t: ['Same source, different translations', '同じ元の文に、ちがう訳がある'], why: ['May be right if the meaning differs. Otherwise players think they are two things.', '意味がちがうなら正しい形です。そうでなければ、別の物に見えます。'], d: d => [d.list.join(' / '), d.list.join(' / ')] },
+  term: { t: ['A name from your table is translated differently here', '表にある名前が、ここだけちがう訳になっている'], why: ['Players look for an item that seems not to exist.', '遊ぶ人が、無い物を探してしまいます。'], d: d => [d.list.map(t => `${t.e} = ${t.j} (${t.key})`).join('; '), d.list.map(t => `${t.e} は「${t.j}」（${t.key}）`).join('、')] },
+  glossary: { t: ['Not the word in your glossary', '用語表の言葉とちがう'], why: ['Your glossary says how this word is translated.', '用語表に、この言葉の訳が決めてあります。'], d: d => [`${d.en} = ${d.ja}`, `${d.en} = ${d.ja}`] },
+  kata: { t: ['One katakana word, spelled in two ways', '同じカタカナ語の、書き方が2つある'], why: ['Pick one. A search or an item name may not match.', 'どちらか1つに決めると、名前がそろいます。'], d: d => [d.list.join(' / '), d.list.join(' / ')] },
+  spell: { t: ['US and UK spelling are mixed', '米国式と英国式のつづりがまざっている'], why: ['Pick one for the whole game.', 'ゲーム全体で、どちらかにそろえます。'], d: d => [d.list.join(' / '), d.list.join(' / ')] },
+  punct: { t: ['Punctuation is written in two ways', '記号の書き方が2つある'], why: ['A small thing, but it shows when texts are side by side.', '小さい事ですが、並ぶと目立ちます。'], d: d => [d.list.join(' / '), d.list.join(' / ')] },
+  polite: { t: ['Speech style changes inside one group', '同じ人・同じ場所で、話し方が変わる'], why: ['Most lines are in one style (です・ます or だ・する) and these are in the other. The character sounds like someone else.', 'ほかの文は「です・ます」か「だ・する」のどちらかで、ここだけ逆です。別の人が話しているように聞こえます。'], d: d => [`${d.group}: ${d.a} polite, ${d.b} plain`, `${d.group}: です・ます ${d.a}、だ・する ${d.b}`] },
+  edge: { t: ['Spaces at the start or end differ', '文の頭か終わりの空白がちがう'], why: ['Matters only if the game joins this text with another.', 'ゲームが前後の文とつなげる時だけ、関係があります。'], d: () => ['', ''] },
+  longer: { t: ['Much longer than the source', '元の文よりずっと長い'], why: ['No box size is set for this row, so this is only a hint for short labels.', 'この行には枠の大きさが決まっていません。短い言葉だけの、目安の知らせです。'], d: d => [`about ${d.r} times as wide`, `幅が約${d.r}倍`] }
+};
+const LN = { en: ['English', '英語'], ja: ['Japanese', '日本語'] };
+const LV = { error: ['Fix', '直す'], check: ['Check', '確かめる'], look: ['Look', '見ておく'] };
+if (typeof module !== 'undefined') module.exports = { MSG, LN, LV };
+
+const SAMPLE = {"csv": "Key,Speaker,English(en),Japanese(ja),Max\nmenu.start,,New Game,はじめから,\nmenu.continue,,Continue,つづきから,\nmenu.options,,Options,設定,\nmenu.quit,,Quit,終了,\nmenu.bgm,,BGM,BGM,\nmenu.save,,Save,セーブ,\nmenu.load,,Load,ロード,\nmenu.back,,Back,戻る,\nmenu.language,,Language,言語,\nmenu.credits,,Credits,スタッフ,\nitem.lantern,,Storm Lantern,嵐のランタン,\nitem.rope,,Old Rope,古いロープ,\nitem.bell,,Tide Bell,潮の鐘,\nitem.shell,,Moon Shell,月の貝,\nitem.bread,,Salt Bread,塩パン,\nitem.key,,Rusty Key,さびた鍵,\nitem.map,,Harbor Map,港の地図,\nitem.oil,,Whale Oil,鯨油,\nitem.feather,,Gull Feather,空をただようカモメの白い羽根,\nitem.coin,,Copper Coin,銅貨,\ndesc.lantern,,\"Lights the way, even in the rain.\",雨の中でも道を照らす。,\ndesc.rope,,\"Frayed, but still strong enough to hold you.\",すり切れているが、人ひとりは支えられる。,\ndesc.bell,,Ring it to call the tide back.,鳴らすと、引いた潮が戻ってくる🔔,\ndesc.shell,,Hold it to your ear on a full moon.,満月の夜に、耳へ当ててみよう縺ｧ縺吶。,\ndesc.bread,,Restores {0} HP.,HPを回復する。,\ndesc.key,,Opens the lighthouse door.,灯台の𩸽の扉を開ける。,\ndesc.map,,Shows every pier in town。,町の桟橋がすべて載っている。,\ndesc.oil,,Fuel for the Storm Lantern.,暴風ランプの燃料。,\ndesc.feather,,You feel a little lighter.,少しだけ体が軽くなる。,\ndesc.coin,,Old Marlow collects these.,マーロウじいさんが集めている。,\ndialogue.mara_01,Mara,You're awake! The tide carried you in last night.,気がついた？　ゆうべの大潮で、この港まで流されてきたのよ。見つけた時はもう冷たくなっていて、本当にだめかと思ったんだから。ほら、温かいスープを飲んで。,\ndialogue.mara_02,Mara,My name is Mara. I keep the bell in this harbor.,私はマーラ。この港の鐘を守っているの。,\ndialogue.mara_03,Mara,\"Take this, {player}. You'll need a light after dark.\",これを持っていって、{Player}。暗くなったら明かりがいるわ。,\ndialogue.mara_04,Mara,Bring me three <color=#e0a030>Moon Shells<\/color> before sunset.,日が沈む前に、<color=#e0a030>月の貝を三つ持ってきて。,\ndialogue.mara_05,Mara,Did you hear that? Something is moving under the pier...,今の、聞こえた？　桟橋の下で何か動いてる……,\ndialogue.mara_06,Mara,Don't ring the Tide Bell until I tell you.,私が言うまで、潮の鐘は鳴らさないで。,\ndialogue.marlow_01,Marlow,\"Ho there, stranger. Fancy a trade?\",おう、見ない顔だな。取引しないか？,\ndialogue.marlow_02,Marlow,I'll give you {gold} gold for that old thing.,その古いやつなら、｛gold｝ゴールドで買うぞ。,\ndialogue.marlow_03,Marlow,That's all you've got? Come back with more Copper Coins.,それっぽっちか？　銅貨をもっと集めてから来るんだな。,\ndialogue.marlow_04,Marlow,The lighthouse has been dark for ten years.,灯台は、もう10年も暗いままだ。,\ndialogue.marlow_05,Marlow,\"If you find a Rusty Key, bring it to me first.\",さびた鍵を見つけたら、まず俺のところへ持ってこい。,\ndialogue.marlow_06,Marlow,<i>He counts the coins twice.<\/i>,彼は銅貨を二度数えた。,\ndialogue.pip_01,Pip,Are you a pirate? You look like a pirate!,ねえ、海賊なの？　海賊みたいな顔してる！,\ndialogue.pip_02,Pip,I can swim faster than %s!,% sより速く泳げるよ！,\ndialogue.pip_03,Pip,Shhh. The gulls are listening.,しーっ。カモメが聞いてるよ。,\ndialogue.pip_04,Pip,I hid it where the water is warm.,\"水があったかい所に\n、隠したんだ。\",\ndialogue.guide_01,Guide,Welcome to the harbor office.,欢迎来到港的事务所。,\ndialogue.guide_02,Guide,Please sign your name here.,こちらにお名前をご記入ください。,\ndialogue.guide_03,Guide,The last ferry leaves at 6 PM.,最後の船は18時に出ます。,\ndialogue.guide_04,Guide,\"Two tickets cost %d gold, %s.\",%s、切符は2枚で%dゴールドです。,\ndialogue.guide_05,Guide,The office is closed on stormy days.,The office is closed on stormy days.,\ndialogue.guide_06,Guide,You can store up to {max} items here.,こちらには{max}個まで預けられます。,\ndialogue.guide_07,Guide,Have a safe trip.,気をつけて行けよ、じゃあまただ。,\nsystem.saved,,Game saved.,セーブしました。,\nsystem.full,,Your bag is full.,かばんがいっぱいです。,\nsystem.got,,You got {item} x{count}!,{item}を{count}個手に入れた！,\nsystem.level,,Level up! You are now level {level}.,レベルアップ！　レベル{level}になった。,\nsystem.confirm,,Delete this save data?,このｾｰﾌﾞデータを消しますか？,\nsystem.nosignal,,Controller disconnected.,コントローラの接続が切れました。コントローラーを確認してください。,\nsystem.server,,Could not reach the server.,,\nsystem.retry,,\"Press <sprite name=\"\"A\"\"> to try again.\",\"<sprite name=\"\"A\"\">を押して、もう一度試してください。\",\nsystem.sale,,50% off at Marlow's shop today!,今日はマーロウの店が50%引き！,\nsystem.tip1,,Hold the button to run.,ボタンを押し​続けると走れます。,\nsystem.tip2,,The Storm Lantern burns for 90 seconds.,嵐のランタンは30秒間燃えます。,\nsystem.tip3,,Some doors only open at low tide.,引き潮の時だけ開く扉があります。,\nquest.shells,,Find 3 Moon Shells,月の貝を3つ見つける,24\nquest.lighthouse,,Light the lighthouse,灯台に火をともす,24\nquest.ferry,,Catch the last ferry,最後の船に乗る,24\nquest.pip,,Ask Pip about the warm water under the old pier,あたたかい水のことをピップに聞く,30\nquest.bell,,Ring the Tide Bell,潮の鐘を鳴らす,24\nend.thanks,,Thank you for playing!,遊んでくれてありがとう！,\nend.time,,Your time: {0:00}:{1:00},クリア時間　{0:00}:{1:00},\nmenu.back,,Return,戻る,\nmenu.title_back,,Back,バック,\n", "boxes": [{"match": "menu.", "width": 180, "lines": 1, "size": 24}, {"match": "item.", "width": 200, "lines": 1, "size": 20}, {"match": "desc.", "width": 380, "lines": 2, "size": 20}, {"match": "dialogue.", "width": 520, "lines": 3, "size": 24}, {"match": "system.", "width": 520, "lines": 2, "size": 24}]};
+'use strict';
+const $ = s => document.querySelector(s), LITE = true;
+const st = { files: null, fonts: [], faces: [], boxes: [], accepted: new Set(), data: null, override: null, last: null };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const two = p => p[0] === p[1] ? esc(p[0]) : `<span class="en">${esc(p[0])}</span><span class="ja" lang="ja">${esc(p[1])}</span>`;
+const say = p => { $('#err').innerHTML = p ? two(p) : ''; };
+const ERR = {
+  ONE_LANG: ['Only one language was found. Choose the English and the Japanese file together.', '言語が1つしか見つかりません。英語と日本語のファイルを一緒に選んでください。'],
+  EMPTY: ['The file is empty.', 'ファイルが空です。'],
+  WOFF: ['WOFF fonts cannot be read. Use the TTF or OTF file.', 'WOFFは読めません。TTFかOTFを選んでください。'],
+  FONT: ['This font file could not be read.', 'このフォントは読めませんでした。']
+};
+const bytesOf = async f => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+
+async function openTable(list) {
+  say(); st.override = null;
+  st.files = await Promise.all([...list].map(bytesOf)); read(true);
+}
+function read(fresh) {
+  try {
+    st.data = Core.readFiles(st.files, st.override);
+    if (fresh) { const i = st.data.info; if (i.source) $('#source').value = i.source; else if (i.col) $('#source').value = i.col.ja < i.col.en ? 'ja' : 'en'; $('#profile').value = i.profile || $('#profile').value; }
+    const i = st.data.info; $('#cols').innerHTML = `<p><b>${esc(st.files.map(f => f.name).join(' + '))}</b><br>` + two([`${st.data.rows.length} rows`, `${st.data.rows.length}行`]) + '</p>' + colPick(i); say();
+  } catch (e) {
+    st.data = null;
+    if (e.message === 'COLUMNS') { say(['Choose the columns for English and Japanese.', '英語と日本語の列を選んでください。']); $('#cols').innerHTML = colPick(e.info); }
+    else { $('#cols').innerHTML = ''; say(ERR[e.message] || [e.message, e.message]); }
+  }
+  $('#run').disabled = !st.data || !st.data.rows.length;
+}
+function colPick(i) {
+  if (!i.head) return '';
+  const sel = (k, n) => `<label class="fld"><span>${two(n)}</span><select data-col="${k}"><option value="-1">-</option>${i.head.map((h, x) => `<option value="${x}"${i.col[k] === x ? ' selected' : ''}>${esc(h || '(' + (x + 1) + ')')}</option>`).join('')}</select></label>`;
+  return '<div class="two">' + sel('key', ['Key column', 'キーの列']) + sel('en', ['English column', '英語の列']) + sel('ja', ['Japanese column', '日本語の列']) + sel('speaker', ['Speaker column (optional)', '話す人の列（無くてもよい）']) + sel('max', ['Character limit column (optional)', '文字数の上限の列（無くてもよい）']) + '</div>';
+}
+$('#cols').addEventListener('change', () => { st.override = {}; document.querySelectorAll('[data-col]').forEach(s => { st.override[s.dataset.col] = +s.value; }); read(false); });
+
+// A variable font holds many weights in one file. Unity 2022.3 used the file's own default weight (Thin for
+// Noto Sans JP); browsers use the regular one, so the browser measures that.
+function measured(font, fam) {
+  const g = document.createElement('canvas').getContext('2d'), m = new Map(); g.font = '100px ' + fam; g.fontKerning = 'none';
+  font.fileAdv = font.adv; font.regular = c => { if (!m.has(c)) m.set(c, g.measureText(String.fromCodePoint(c)).width / 100); return m.get(c); };
+}
+async function openFonts(list) {
+  for (const f of list) {
+    try {
+      const b = await bytesOf(f), font = Core.parseFont(b.bytes, b.name); st.fonts.push(font);
+      if (!font.bitmap) { const fam = 'kb' + st.fonts.length; try { const face = new FontFace(fam, b.bytes.buffer); await face.load(); document.fonts.add(face); st.faces.push(fam); if (font.variable) measured(font, fam); } catch (e) { /* preview falls back to a system font */ } }
+      say();
+    } catch (e) { say(ERR[e.message] || ERR.FONT); }
+  }
+  fontList();
+}
+const fontList = () => { $('#fontlist').innerHTML = st.fonts.map((f, i) => `<li>${esc(f.name)} (${two([f.count + ' characters', f.count + '字'])}${f.variable ? '. ' + two(['Variable font: Unity uses the default weight in the file, which can be thin. A font file with one weight is safer.', '太さを変えられる形。Unityでは、ファイルの始めの太さ（細い事がある）になります。太さが1つのファイルの方が安心です']) : ''}) <button type="button" class="line" data-rmfont="${i}">${two(['Remove', '外す'])}</button></li>`).join(''); };
+$('#fontlist').addEventListener('click', e => { const b = e.target.closest('[data-rmfont]'); if (b) { st.fonts.splice(+b.dataset.rmfont, 1); st.faces.splice(+b.dataset.rmfont, 1); fontList(); } });
+
+function drawBoxes() {
+  $('#boxes').innerHTML = st.boxes.map((b, i) => `<tr data-i="${i}">` + [['match', 'text', 'Key'], ['width', 'number', 'Width'], ['lines', 'number', 'Lines'], ['size', 'number', 'Font size']].map(([k, t, n]) => `<td><input aria-label="${n} ${i + 1}" data-k="${k}" type="${t}" ${t === 'number' ? 'min="1" inputmode="decimal"' : ''} value="${esc(b[k] || '')}"></td>`).join('') + `<td><button type="button" class="line" data-rm aria-label="Remove box ${i + 1}">×</button></td></tr>`).join('');
+}
+$('#boxes').addEventListener('input', e => { const i = e.target.closest('tr').dataset.i, k = e.target.dataset.k; st.boxes[i][k] = k === 'match' ? e.target.value.trim() : +e.target.value; });
+$('#boxes').addEventListener('click', e => { if (e.target.closest('[data-rm]')) { st.boxes.splice(+e.target.closest('tr').dataset.i, 1); drawBoxes(); } });
+$('#addbox').onclick = () => { st.boxes.push({ match: st.boxes.length ? '' : '*', width: 0, lines: 1, size: 24 }); drawBoxes(); };
+
+for (const [id, fn] of [['#drop1', openTable], ['#drop2', openFonts]]) {
+  const el = $(id);
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); }); el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); fn(e.dataTransfer.files); });
+  el.querySelector('input').addEventListener('change', e => { if (e.target.files.length) fn([...e.target.files]); e.target.value = ''; });
+}
+$('#sample').onclick = () => {
+  st.files = [{ name: 'tidebell_with_mistakes.csv', bytes: new TextEncoder().encode(SAMPLE.csv) }]; st.override = null; st.boxes = SAMPLE.boxes.map(b => ({ ...b })); drawBoxes(); read(true); run();
+};
+
+function options() {
+  const values = {}; $('#values').value.split('\n').forEach(l => { const m = l.match(/^\s*([^=]+?)\s*=\s*(.*?)\s*$/); if (m) values[m[1]] = m[2]; });
+  const o = { source: $('#source').value, profile: $('#profile').value, wrap: $('#wrap').value, fonts: st.fonts, boxes: st.boxes, values, structural: st.data.structural };
+  const unity = o.wrap === 'tmp' || o.wrap === 'any'; st.fonts.forEach(f => { if (f.regular) f.adv = unity ? f.fileAdv : f.regular; });
+  if (LITE) o.fitLimit = 20;
+  
+  return o;
+}
+
+// Picture of the box, drawn with the game font
+function picture(d) {
+  const s = d.size, lh = s * 1.4, pad = 8, W = Math.max(d.width, ...d.view.map(l => l.w)), H = Math.max(d.max, d.view.length) * lh, z = Math.min(2, 1100 / (W + pad * 2));
+  const c = document.createElement('canvas'); c.width = Math.ceil((W + pad * 2) * z); c.height = Math.ceil((H + pad * 2) * z);
+  const g = c.getContext('2d'); g.scale(z, z); g.fillStyle = '#fff'; g.fillRect(0, 0, 9999, 9999);
+  g.fillStyle = '#f7ddda'; g.fillRect(pad, pad, W, d.view.length * lh); g.fillStyle = '#e6ece8'; g.fillRect(pad, pad, d.width, d.max * lh); g.strokeStyle = '#17202b'; g.lineWidth = 1.5; g.strokeRect(pad, pad, d.width, d.max * lh);
+  g.fillStyle = '#17202b'; g.textBaseline = 'middle'; g.font = `${s}px ${[...st.faces, 'system-ui', 'sans-serif'].join(',')}`;
+  d.view.forEach((l, i) => { const real = g.measureText(l.s).width || 1; g.save(); g.translate(pad, pad + lh * (i + .5)); g.scale(l.w / real, 1); g.fillText(l.s, 0, 0); g.restore(); });
+  return `<img alt="" width="${Math.round(c.width / z)}" src="${c.toDataURL('image/png')}">`;
+}
+function marked(text, marks) {
+  const m = [...new Set(marks)].filter(x => x && x.trim()).sort((a, b) => b.length - a.length); if (!m.length) return esc(text);
+  const re = new RegExp(m.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu'); let out = '', at = 0;
+  for (const x of text.matchAll(re)) { out += esc(text.slice(at, x.index)) + '<mark>' + esc(x[0]) + '</mark>'; at = x.index + x[0].length; }
+  return out + esc(text.slice(at));
+}
+const where = r => (r.row ? two(['Row ' + r.row, r.row + '行']) : r.n ? two(['No. ' + r.n, r.n + '番']) : '');
+
+// The report takes the place of the settings, so the result is always the first thing on the screen.
+function setup(show) {
+  $('#setup').hidden = !show; $('#report').hidden = show;
+  const h = show ? $('#setup h2') : $('#rep-h'); if (show) h.tabIndex = -1;
+  scrollTo({ top: 0, behavior: 'instant' }); h.focus({ preventScroll: true });
+  if (show) h.scrollIntoView({ behavior: 'instant' });
+}
+function run() {
+  if (!st.data) return;
+  const o = options(), x = Core.check(st.data.rows, o); st.last = { x, o };
+  render(); setup(false);
+}
+function render() {
+  const { x, o } = st.last, live = x.findings.filter(f => !st.accepted.has(f.id)), hid = x.findings.length - live.length;
+  const n = { error: 0, check: 0, look: 0 }; live.forEach(f => n[f.level]++);
+  const groups = new Map(); live.forEach(f => { const k = f.level + f.check; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f); });
+  let pics = 0;
+  const item = f => {
+    const d = MSG[f.check].d(f.d), many = f.refs.length > 1;
+    const k = f.refs.slice(0, many ? 8 : 1).map(r => `<b>${where(r)}</b>${esc(r.key || '')}`).join('<br>') + (f.refs.length > 8 ? `<br>+${f.refs.length - 8}` : '');
+    let t = f.d.view && pics++ < 60 ? picture(f.d) : '';
+    const body = f.lang && f.check !== 'glyph' && f.check !== 'drift' && !many ? `<div class="t"${f.lang === 'ja' ? ' lang="ja"' : ''}>${marked(f.text, f.marks)}</div>` + (f.other ? `<div class="o">${esc(f.other)}</div>` : '') : '';
+    return `<div class="it" data-id="${esc(f.id)}"><div class="k">${k}</div><div>${d[0] || d[1] ? `<div class="d">${two(d)}</div>` : ''}${t}${body}</div></div>`;
+  };
+  const first = g => (g[0].check === 'fit' ? 0 : 1); // the box pictures come first
+  const gs = [...groups.values()].sort((a, b) => first(a) - first(b)).map(g => { const m = MSG[g[0].check], L = g[0].level; const shown = g.slice(0, 200); return `<section class="grp"><header><h3><span class="tag ${L}">${two(LV[L])}</span>${two(m.t)} <small>(${g.length})</small></h3><p>${two(m.why)}</p></header>${shown.map(item).join('')}${g.length > 200 ? `<p>+${g.length - 200}</p>` : ''}</section>`; }).join('');
+  const no = [], sk = x.skipped;
+  if (!o.fonts.length) no.push(['Letters missing from your font: no font was added. Widths are estimates.', 'フォントに無い字：フォントが入っていません。幅は見当です。']);
+  if (sk.fitNoRule) no.push([`Box fit: ${sk.fitNoRule} rows have no box size.`, `枠に入るか：${sk.fitNoRule}行は、枠の大きさが決まっていません。`]);
+  if (sk.fitLimit) no.push([`Box fit: this version measures the first 20 rows. ${sk.fitLimit} rows were not measured.`, `枠に入るか：この版で測るのは最初の20行です。${sk.fitLimit}行は測っていません。`]);
+  if (sk.fitSize) no.push([`Box fit: ${sk.fitSize} texts change the letter size with a tag.`, `枠に入るか：${sk.fitSize}個の文は、途中で字の大きさが変わります。`]);
+  no.push(['Whether the translation is good, natural or correct. A person has to read it.', '訳が正しいか、自然か。これは人が読んで決めます。']);
+  const name = st.files.map(f => f.name).join(' + '), day = new Date().toLocaleDateString('sv');
+  $('#report').innerHTML = `<div class="rep"><h1 id="rep-h" tabindex="-1">${two(['Text report', '文の点検の結果'])}</h1>
+  <p class="facts">${esc(name)} / ${two([x.rows + ' rows', x.rows + '行'])} / ${day}${o.fonts.length ? ' / ' + esc(o.fonts.map(f => f.name).join(' + ')) : ''}${hid ? ' / ' + two([hid + ' marked as fine', 'これでよい ' + hid + '件']) : ''}</p>
+  <div class="sum">${['error', 'check', 'look'].map(l => `<div class="${l}"><b>${n[l]}</b>${two({ error: ['to fix', '直す'], check: ['to check', '確かめる'], look: ['to look at', '見ておく'] }[l])}</div>`).join('')}</div>
+  <p class="facts"><a href="#not">${two([`${no.length} things were not checked`, `調べていない事が${no.length}つ`])}</a></p>
+  <p class="row noprint"><button type="button" id="savehtml">${two(['Save this report', 'この結果を保存'])}</button><button type="button" class="line" id="showset">${two(['Show settings', '設定を見る'])}</button></p>
+  ${gs || `<p class="none">${two(['Nothing found in the checks that ran.', '調べた範囲では、見つかりませんでした。'])}</p>`}
+  <div class="not" id="not"><b>${two(['Not checked', '調べていない事'])}</b><ul>${no.map(p => `<li>${two(p)}</li>`).join('')}</ul></div></div>`;
+}
+function save(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const stem = () => st.files[0].name.replace(/\.[^.]+$/, '');
+function reportHtml() {
+  const c = $('#report').cloneNode(true); c.querySelectorAll('.noprint').forEach(e => e.remove());
+  const ja = $('#ui-ja').checked;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Text Overflow Checker - ${esc(st.files[0].name)}</title><style>${document.querySelector('style').textContent}</style><body><input type="radio" name="ui" id="ui-en" class="sw"${ja ? '' : ' checked'}><input type="radio" name="ui" id="ui-ja" class="sw"${ja ? ' checked' : ''}><div class="page">${$('.top').outerHTML}${c.innerHTML}${$('footer').outerHTML}</div></body></html>`;
+}
+$('#report').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'showset') return setup(true);
+  if (b.id === 'savehtml') save(stem() + '_report.html', reportHtml(), 'text/html');
+  
+});
+
+$('#run').onclick = run;
+$('#ui-ja').addEventListener('change', () => { document.documentElement.lang = 'ja'; }); $('#ui-en').addEventListener('change', () => { document.documentElement.lang = 'en'; });
+st.boxes = [{ match: '*', width: 0, lines: 1, size: 24 }]; drawBoxes();
+if (/[?&]lang=ja\b/.test(location.search)) { $('#ui-ja').checked = true; document.documentElement.lang = 'ja'; }
+if (/[?&]sample\b/.test(location.search)) $('#sample').click();
+</script>
+</body>
+</html>

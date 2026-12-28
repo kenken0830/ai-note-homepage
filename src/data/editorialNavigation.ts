@@ -87,6 +87,6 @@ export function editorialLocale(pathname: string, queryLanguage: string | null) 
     language,
     home: language === "en" ? "/en" : "/",
     tools: language === "en" ? "/tools?lang=en" : "/tools",
-    switchTo: /^\/(en\/)?(works(\/|$)|commission$|products(\/source-check-demo)?$|ai-company$|tools\/ai-approval$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
+    switchTo: /^\/(en\/)?(works(\/|$)|commission$|products(\/source-check-demo)?$|ai-company$|tools\/(ai-approval|game-text-check)$)/.test(pathname) ? (language==="en"?pathname.slice(3):"/en"+pathname) : onTools ? (language === "en" ? "/tools" : "/tools?lang=en") : (language === "en" ? "/" : "/en"),
   } as const;
 }

@@ -10,7 +10,7 @@ import { fields } from "@/data/comparisonLibrary";
  * - 価格、実測値、更新日はここに書かない。各ページのデータを正とする。
  */
 
-export type JobKind = "手順" | "比較" | "記事" | "計算ツール" | "設定ツール";
+export type JobKind = "手順" | "比較" | "記事" | "計算ツール" | "設定ツール" | "点検ツール";
 
 export type JobEntry = {
   id: string;
@@ -135,6 +135,13 @@ export const calculators: JobEntry[] = [
     gain: "任せる仕事と毎回聞く仕事を選ぶと、Claude CodeとCodexの設定ができます。",
     href: "/tools/ai-approval",
     kind: "設定ツール",
+  },
+  {
+    id: "game-text-check",
+    job: "ゲームの日本語と英語の文を点検する",
+    gain: "枠に入らない文、フォントに無い字、訳でこわれた印が、行の番号で分かります。文は送りません。",
+    href: "/tools/game-text-check",
+    kind: "点検ツール",
   },
   {
     id: "payment-check",

@@ -35,6 +35,11 @@ export const englishPages: EnglishPage[] = [
     text: "Pick what the AI may do without asking, and copy a settings file. No sign-up.",
   },
   {
+    href: "/en/tools/game-text-check",
+    title: "Check Japanese and English game text",
+    text: "See which lines do not fit the box, which characters your font lacks and which markers broke. No sign-up.",
+  },
+  {
     href: "/en/works",
     title: "Works and stores",
     text: "Films, music and 3D assets we made, with players and store links.",
