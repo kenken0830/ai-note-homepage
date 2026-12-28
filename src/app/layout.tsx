@@ -6,6 +6,7 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from "@/components/JsonLd";
+import { DocumentShell } from "@/components/DocumentShell";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteConfig } from "@/config/site";
@@ -66,7 +67,7 @@ export default function RootLayout({
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
   return (
-      <html lang="ja" suppressHydrationWarning>
+    <DocumentShell>
       <head>
         <JsonLd data={[buildWebSiteSchema(), buildOrganizationSchema()]} />
       </head>
@@ -90,6 +91,6 @@ export default function RootLayout({
           </>
         ) : null}
       </body>
-    </html>
+    </DocumentShell>
   );
 }

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseRevenueRouteRows } from "./revenue-route-rows.mjs";
 
@@ -105,6 +105,15 @@ if (process.argv.includes("--check-build")) {
     }),
   );
   comparePublishedSlugs(builtSlugs, "build");
+
+  // 届く HTML の時点で html lang が住所と合っているか（開いた後の書きかえは見えないので、ここで見る）。
+  for (const route of Object.keys(manifest.routes)) {
+    const file = resolve(root, `.next/server/app${route === "/" ? "/index" : route}.html`);
+    if (route === "/_global-error" || !existsSync(file)) continue;
+    const expected = /^\/(?:en|d-studio)(?:\/|$)/.test(route) ? "en" : "ja";
+    const actual = readFileSync(file, "utf8").match(/<html[^>]*\blang="([^"]+)"/)?.[1];
+    if (actual !== expected) errors.push(`html lang: ${route} expected=${expected} actual=${actual ?? "missing"}`);
+  }
 }
 for (const slug of NON_PUBLIC_SLUGS) {
   if (publishedSlugs.has(slug)) errors.push(`planned use case is public: ${slug}`);

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PlayableWorks } from "@/components/PlayableWorks";
 import { StreetWalksBand } from "@/components/StreetWalksPage";
 import { Section } from "@/components/Section";
@@ -31,7 +32,7 @@ export default function Page() {
           <h2>Building a company with AI</h2>
           <p>How we make articles, videos, games, 3D models, apps, websites and music, where each is published and how often it has been seen.</p>
           <div className="studioEnd">
-            <a href="/en/ai-company">See all seven →</a>
+            <Link href="/en/ai-company" prefetch={false}>See all seven →</Link>
           </div>
         </section>
         <section className="studioSection">
