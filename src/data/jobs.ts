@@ -144,6 +144,20 @@ export const calculators: JobEntry[] = [
     kind: "点検ツール",
   },
   {
+    id: "product-photo",
+    job: "商品写真の大きさと余白をそろえる",
+    gain: "4枚まで並べて、大きさ、余白、背景の明るさの差を数字で比べ、そろえた画像を保存できます。写真は外へ送りません。",
+    href: "/tools/product-photo",
+    kind: "計算ツール",
+  },
+  {
+    id: "card-check",
+    job: "名刺・カードの画像を入稿前に点検する",
+    gain: "塗り足し、解像度、端に近い文字を調べ、何mm動かすかを示します。画像は外へ送りません。",
+    href: "/tools/card-check",
+    kind: "計算ツール",
+  },
+  {
     id: "payment-check",
     job: "請求額と入金額を照らし合わせる",
     gain: "2列で貼ると、未入金・一部入金・入金済みと残額が分かります。入力は送信も保存もしません。",

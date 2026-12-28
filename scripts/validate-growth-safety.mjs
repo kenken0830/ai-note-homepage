@@ -170,6 +170,8 @@ requireCondition(
 const englishPages = ["/en", "/en/ai-company", "/en/commission", "/en/products", "/en/products/source-check-demo", "/en/tools/ai-approval", "/en/tools/game-text-check", "/en/works", "/en/works/yorube"];
 const englishLocations = [...builtSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => match[1]).filter((url) => url.startsWith(canonicalOrigin + "/en"));
+// 画像を端末の中だけで調べる無料の道具
+englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
 requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", `expected ${englishPages.length} English routes`);
 for (const route of englishPages) {
   const url = canonicalOrigin + route;

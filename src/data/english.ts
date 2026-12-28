@@ -45,6 +45,16 @@ export const englishPages: EnglishPage[] = [
     text: "Films, music and 3D assets we made, with players and store links.",
   },
   {
+    href: "/en/tools/product-photo",
+    title: "Match your product photos",
+    text: "Compare product size, margins and background brightness in up to four photos, then save them aligned. Free, no sign-up.",
+  },
+  {
+    href: "/en/tools/card-check",
+    title: "Card artwork check",
+    text: "Check bleed, resolution and text near the edge before you send a card to print. Free, no sign-up.",
+  },
+  {
     href: "/en/commission",
     title: "Commission a video",
     text: "What we make, what it starts from, and an email with three questions to fill in.",

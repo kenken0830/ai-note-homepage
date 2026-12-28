@@ -83,6 +83,12 @@ export function editorialLocale(pathname: string, queryLanguage: string | null) 
   const onTools = pathname === "/tools";
   // /d-studio は本文がすべて英語のため、ヘッダーとフッターも英語にする。
   const language = /^\/(?:en|d-studio)(?:\/|$)/.test(pathname) || (onTools && queryLanguage === "en") ? "en" : "ja";
+  // 画像を端末の中だけで調べる無料の道具は、同じ道具の別の言葉のページへ行き来する。
+  if (/^\/(en\/)?tools\/(product-photo|card-check)$/.test(pathname)) {
+    return language === "en"
+      ? ({ language, home: "/en", tools: "/tools?lang=en", switchTo: pathname.slice(3) } as const)
+      : ({ language, home: "/", tools: "/tools", switchTo: `/en${pathname}` } as const);
+  }
   return {
     language,
     home: language === "en" ? "/en" : "/",

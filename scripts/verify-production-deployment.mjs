@@ -346,6 +346,8 @@ async function verifyOnce() {
   }
   const englishPages = ["/en", "/en/ai-company", "/en/commission", "/en/products", "/en/products/source-check-demo", "/en/tools/ai-approval", "/en/tools/game-text-check", "/en/works", "/en/works/yorube"];
   const englishLocations = sitemapLocations.filter((url) => url.startsWith(canonicalOrigin + "/en"));
+  // 画像を端末の中だけで調べる無料の道具
+  englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
   if (englishLocations.length !== englishPages.length) {
     throw checkError("/sitemap.xml", "SITEMAP_EN_COUNT", englishPages.length, englishLocations.length);
   }
