@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section";
 import { StorefrontGrid } from "@/components/StorefrontGrid";
 import { storefrontGroups } from "@/data/storefronts";
+import { PlayableWorks } from "@/components/PlayableWorks";
 import {Studio} from "@/components/Studio";
 import { CtaButton } from "@/components/CtaButton";
 // 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
@@ -8,6 +9,11 @@ export const revalidate = 3600;
 
 export const metadata={title:"作品と販売先",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
 export default function Page(){return <main><Studio works />
+      <Section>
+        <h2 className="text-3xl font-semibold text-stone-950">遊べるゲームと、3Dの小物</h2>
+        <p className="mt-3 max-w-3xl leading-8 text-stone-600">Robloxで公開中のゲーム2本と、VRChat向けの小物です。</p>
+        <PlayableWorks />
+      </Section>
       <Section tone="soft">
         <h2 className="text-3xl font-semibold text-stone-950">AIと1人で会社を作る</h2>
         <p className="mt-3 max-w-3xl leading-8 text-stone-600">記事・動画・ゲーム・3D・アプリ・ホームページ・音楽の7つを、どう作り、どこに出し、どれだけ見られたかを全部見せます。</p>
