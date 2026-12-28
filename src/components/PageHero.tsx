@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CtaButton } from "@/components/CtaButton";
 
 type PageHeroProps = {
@@ -19,6 +20,8 @@ type PageHeroProps = {
     trackingId?: string;
     contentSlug?: string;
   };
+  /** ボタンの代わりに、最初の画面でそのまま使える物を置くとき */
+  children?: ReactNode;
 };
 
 export function PageHero({
@@ -27,6 +30,7 @@ export function PageHero({
   description,
   primaryCta,
   secondaryCta,
+  children,
 }: PageHeroProps) {
   return (
     <section className="tm-hero tm-band pt-9 sm:pt-12 lg:pt-14">
@@ -46,6 +50,7 @@ export function PageHero({
             <p className="max-w-[41rem] text-base leading-[1.95] text-stone-600">
               {description}
             </p>
+            {children}
             {(primaryCta || secondaryCta) ? (
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {primaryCta ? (

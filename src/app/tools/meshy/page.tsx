@@ -4,11 +4,14 @@ import { ExternalLink } from "@/components/ExternalLink";
 import { MeshyEstimator } from "./Estimator";
 
 const checkedDate = "2026年12月3日";
+// 使ってよい条件と、無料版の回数・保存の決まりを読み直した日
+const rightsDate = "2026年12月28日";
 
 const links = {
   pricing: "https://www.meshy.ai/pricing",
   credits: "https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost",
   freePlan: "https://help.meshy.ai/ja/articles/15696428-what-is-included-on-the-free-plan",
+  docs: "https://docs.meshy.ai/ja/webapp/pricing",
   selling: "https://help.meshy.ai/en/articles/16102951-can-you-publish-or-sell-meshy-models-on-marketplaces",
 };
 
@@ -21,9 +24,9 @@ const estimates = [1, 2, 4].map((tries) => ({
 }));
 
 const titleParts = ["Meshyの無料版で、", "3D小物は月に何個", "作って保存できる？"];
-const title = titleParts.join("");
 
 const contents = [
+  ["commercial", "無料版は商用で使えるか"],
   ["fit", "無料版が向く人・向かない人"],
   ["estimate", "作り直す回数から見積もる"],
   ["before", "払う前に押さえること"],
@@ -32,9 +35,9 @@ const contents = [
 ] as const;
 
 export const metadata: Metadata = {
-  title,
+  title: "Meshyの無料版は商用で使える？月10回の保存と、名前を表示する条件",
   description:
-    "Meshyの無料版は、色や模様のない3D小物を月に最大10回生成して10回保存できます。1個に使う回数ごとの個数と、Pro（月20米ドル）との違いを紹介します。",
+    "Meshyの無料版で作ったモデルは、Meshyの名前を表示すれば商用でも使えます（CC BY 4.0）。無料で保存できるのは色や模様のないモデルを月10回まで。1個に使う回数ごとの個数も載せています。",
   alternates: { canonical: "/tools/meshy" },
 };
 
@@ -78,7 +81,7 @@ export default function MeshyGuidePage() {
         <dl className="tm-article-meta">
           <div>
             <dt>料金と条件を確かめた日</dt>
-            <dd>{checkedDate}（Meshy公式の料金表と案内）</dd>
+            <dd>料金は{checkedDate}、商用の条件と無料版の回数は{rightsDate}（Meshy公式の料金表と案内）</dd>
           </div>
           <div>
             <dt>見積もりの前提</dt>
@@ -95,6 +98,46 @@ export default function MeshyGuidePage() {
           ))}
         </ol>
       </nav>
+
+      <section id="commercial" aria-labelledby="commercial-heading">
+        <h2 id="commercial-heading">無料版は、商用で使えるか</h2>
+        <p>
+          <strong>使えます。条件は、Meshyの名前を表示することです。</strong>
+          無料版で作ったモデルは「CC BY 4.0」という決まりで使います。公式の案内は、商品ページや動画の説明に入れる言葉の例として “Model created with Meshy – CC BY 4.0 License” を挙げています。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">作った時のプラン</th>
+              <th scope="col">商用</th>
+              <th scope="col">名前の表示</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">無料</th>
+              <td>使える</td>
+              <td>必要</td>
+            </tr>
+            <tr>
+              <th scope="row">有料</th>
+              <td>使える</td>
+              <td>いらない</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          作ったモデルを素材の売り場で売ることも、公式の案内では認められています。無料版で作った物なら、商品の説明に名前の表示を入れます。売り場にも決まりがあるので、出す前に両方を読んでください。人の絵やキャラクターなど、使う許可のない画像から作った物は、どのプランでも商用で使えないことがあります。
+        </p>
+        <p className="tm-article-source">
+          <Official href={links.docs}>プランごとの使ってよい条件</Official>
+          <span aria-hidden="true"> ／ </span>
+          <Official href={links.selling}>商用で使う時の公式案内（英語）</Official>
+          <span aria-hidden="true"> ／ </span>
+          <Official href={links.freePlan}>無料プランの案内</Official>
+          （{rightsDate}に確認）
+        </p>
+      </section>
 
       <section id="fit" aria-labelledby="fit-heading">
         <h2 id="fit-heading">無料版が向く人・向かない人</h2>
@@ -150,7 +193,7 @@ export default function MeshyGuidePage() {
           生成枠と保存枠は、毎月1日の日本時間午前9時に切り替わります。無料で保存できるのは、Meshy 6 Liteで作った、テクスチャ（表面の色や模様の画像）が付いていないモデルです。
         </p>
         <p className="tm-article-source">
-          <Official href={links.freePlan}>Meshy公式の無料プラン案内</Official>（{checkedDate}に確認）
+          <Official href={links.freePlan}>Meshy公式の無料プラン案内</Official>（{rightsDate}に確認）
         </p>
 
         <h3>Proの通常月額は20米ドルです</h3>
@@ -159,15 +202,9 @@ export default function MeshyGuidePage() {
         </p>
         <PricingSources />
 
-        <h3>作品に組み込む前に、使い方の条件を確認します</h3>
+        <h3>名前の表示がいらない形で使いたい時</h3>
         <p>
-          無料版の出力について、Meshyの無料プラン案内は、Meshyの名前など必要な情報を表示する条件で使える「CC BY 4.0」と説明しています。モデルそのものの販売については、Meshyの販売向け案内と出品先の決まりを先に読みましょう。
-        </p>
-        <p className="tm-article-source">
-          <Official href={links.freePlan}>無料プランの利用条件</Official>
-          <span aria-hidden="true"> ／ </span>
-          <Official href={links.selling}>モデル販売時の公式案内</Official>
-          （{checkedDate}に確認）
+          有料プランの間に作ったモデルは、Meshyの名前を表示せずに使えます。無料版で作った物の条件は、<a href="#commercial" className="tm-link">無料版は商用で使えるか</a>にまとめました。
         </p>
       </section>
 

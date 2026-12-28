@@ -8,14 +8,14 @@ import { Section } from "@/components/Section";
 import { adNotice, guideJob } from "@/data/jobs";
 import { promptCategories } from "@/data/prompts";
 
+const promptCount = promptCategories.reduce((sum, category) => sum + category.examples.length, 0);
+const firstPrompt = promptCategories[0].examples[0];
+
 export const metadata: Metadata = {
-  title: "AIノート用プロンプト集",
-  description:
-    "会議メモ、読書メモ、学習、note記事化、振り返り、企画、商品化に使えるAIノート用サンプルプロンプトを整理します。",
+  title: `仕事で使えるAIの依頼文${promptCount}個｜議事録・読書メモ・振り返りをコピペで`,
+  description: `会議メモ、読書メモ、学習、振り返りなど${promptCategories.length}つの用途の依頼文${promptCount}個。コピーして、自分のメモを続けて貼るだけで使えます。`,
   alternates: { canonical: "/prompts" },
 };
-
-const promptCount = promptCategories.reduce((sum, category) => sum + category.examples.length, 0);
 
 const categories = promptCategories.map((category) => ({
   ...category,
@@ -36,11 +36,18 @@ export default function PromptsPage() {
     <main>
       <PageHero
         eyebrow="そのまま貼れる依頼文"
-        title="AIノートを次の行動に変えるプロンプト集。"
-        description={`会議、読書、学習、記事づくりなど${promptCategories.length}つの用途ごとに、最初に試す依頼文を1〜2個ずつ、合わせて${promptCount}個載せています。コピーして、自分のメモを続けて貼るだけで使えます。`}
-        primaryCta={{ label: "無料キットの10個を見る", href: "/free-starter-kit/prompt-10-pack.md" }}
-        secondaryCta={{ label: "無料キットへ", href: "/free" }}
-      />
+        title={["コピペで使える", `AIの依頼文${promptCount}個`]}
+        description="コピーして、自分のメモを続けて貼るだけです。よく使う議事録の依頼文を、先に置きました。"
+      >
+        <div className="mt-5 max-w-[46rem]">
+          <h2 id="first-prompt-title" className="font-serif text-lg font-bold leading-8 text-stone-950">
+            {firstPrompt.title}
+          </h2>
+          <div className="mt-2">
+            <PromptCopy text={firstPrompt.prompt} titleId="first-prompt-title" />
+          </div>
+        </div>
+      </PageHero>
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
@@ -109,6 +116,22 @@ export default function PromptsPage() {
                 ) : null}
               </section>
             ))}
+
+            <div>
+              <h2 className="text-xl font-bold leading-8 text-stone-950">続けて使うもの</h2>
+              <p className="tm-pair mt-3">
+                <span>自分の作業の抜け漏れを防ぐ</span>
+                <Link href="/ai-use-cases/make-checklist" className="tm-link">
+                  チェックリストを作る依頼文と、記入ずみの見本
+                </Link>
+              </p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <CtaButton href="/free-starter-kit/prompt-10-pack.md">無料キットの10個を見る</CtaButton>
+                <CtaButton href="/free" variant="secondary">
+                  無料キットへ
+                </CtaButton>
+              </div>
+            </div>
 
             {showsAdNote ? (
               <p id={adNoteId} className="text-sm leading-7 text-stone-600">

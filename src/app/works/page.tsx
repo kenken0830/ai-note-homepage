@@ -7,7 +7,7 @@ import { CtaButton } from "@/components/CtaButton";
 // 動画が見られるかを、1時間ごとに確かめ直す（src/lib/publicWorks.ts）
 export const revalidate = 3600;
 
-export const metadata={title:"作品と販売先",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
+export const metadata={title:"作品と販売先",description:"「何回でも」「トントン」「湯の宿」など、公開中のアニメと3Dの映像をまとめて見られます。3D素材の入口もここです。",alternates:{canonical:"/works",languages:{ja:"/works",en:"/en/works"}}};
 export default function Page(){return <main><Studio works />
       <Section>
         <h2 className="text-3xl font-semibold text-stone-950">遊べるゲームと、3Dの小物</h2>

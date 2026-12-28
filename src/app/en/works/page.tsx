@@ -7,6 +7,8 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: "Works and stores",
+  description:
+    "Watch our films: a father's last voicemail, a piano answered by a knock on the wall, and about 27.61 million buildings of Japan in 3D.",
   alternates: { canonical: "/en/works", languages: { ja: "/works", en: "/en/works" } },
 };
 

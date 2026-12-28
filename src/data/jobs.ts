@@ -41,7 +41,7 @@ export function hasAd(href: string) {
 
 /** 「AIで〜する方法」を、一覧で読みやすい「〜する」の形にする。 */
 export function jobLabel(title: string) {
-  return title.replace(/^AIで/, "").replace(/方法$/, "");
+  return title.replace(/｜.*$/, "").replace(/^AIで/, "").replace(/方法$/, "");
 }
 
 export function guideJob(slug: string): JobEntry | undefined {
