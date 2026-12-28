@@ -350,6 +350,8 @@ async function verifyOnce() {
   englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
   // ブラウザで歩ける4つの街
   englishPages.push("/en/works/street-walks");
+  // public に置いた1枚もののページ
+  englishPages.push("/en/what-if", "/en/what-if/ocean-drain", "/en/what-if/paper-moon", "/en/what-if/watermelon-sun", "/en/play/gold-knot", "/en/tools/draft-check");
   if (englishLocations.length !== englishPages.length) {
     throw checkError("/sitemap.xml", "SITEMAP_EN_COUNT", englishPages.length, englishLocations.length);
   }

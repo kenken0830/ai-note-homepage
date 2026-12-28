@@ -70,6 +70,21 @@ export const englishPages: EnglishPage[] = [
     text: "Compare a made-up draft with its source, choose what to fix, and see the reasons. Free, no sign-up.",
   },
   {
+    href: "/en/tools/draft-check",
+    title: "Draft Check",
+    text: "Paste your notes and an AI draft. See which numbers, dates, links and names changed. Free, no sign-up.",
+  },
+  {
+    href: "/en/what-if",
+    title: "What if?",
+    text: "Three picture stories about size: a drained ocean, a sheet of paper folded to the Moon, and a Sun as big as a watermelon.",
+  },
+  {
+    href: "/en/play/gold-knot",
+    title: "Gold Knot",
+    text: "A music visualizer for your own songs. Save a 15-second clip. Your song stays on your device.",
+  },
+  {
     href: "/en/works/street-walks",
     title: "Street Walks",
     text: "Four small made-up streets you can walk in your browser. Go into the shops and pick things up.",

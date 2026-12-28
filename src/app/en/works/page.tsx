@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrowserPlay } from "@/components/BrowserPlay";
 import { PlayableWorks } from "@/components/PlayableWorks";
 import { StreetWalksBand } from "@/components/StreetWalksPage";
 import { Section } from "@/components/Section";
@@ -20,6 +21,9 @@ export default function Page() {
       <Studio works en />
       <Section tone="soft">
         <StreetWalksBand locale="en" />
+      </Section>
+      <Section>
+        <BrowserPlay locale="en" />
       </Section>
       <Section>
         <h2 className="text-3xl font-semibold text-stone-950">Games and 3D props</h2>

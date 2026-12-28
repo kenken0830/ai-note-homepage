@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Knot: a free music visualizer for your own songs</title><meta name="description" content="Drop in a song and watch 420 glowing threads move with it. Save a 15-second clip in a wide, square or tall shape. Free, no sign-up, and your song stays on your device.">
+<link rel="canonical" href="https://www.ai-compass-journal.com/en/play/gold-knot"><meta property="og:type" content="website"><meta property="og:title" content="Gold Knot: a free music visualizer"><meta property="og:description" content="Drop in a song, watch the threads move with it, and save a 15-second clip."><meta property="og:url" content="https://www.ai-compass-journal.com/en/play/gold-knot"><meta property="og:image" content="https://www.ai-compass-journal.com/gold-knot/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html{background:#04070d;-webkit-text-size-adjust:100%}
+body{margin:0;background:#04070d;color:#edf1f5;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #ffcf6b;outline-offset:3px}
+.bar{display:flex;justify-content:space-between;padding:4px 18px;font-size:15px}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+#stage{height:min(62svh,860px);display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab;position:relative}
+#stage:active{cursor:grabbing}
+canvas{max-width:100%;max-height:100%;display:block}
+.in{max-width:1000px;margin:auto;padding:0 18px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:18px 0 8px;letter-spacing:-.01em}
+h2{font-size:1.25rem;margin:0 0 .4em}
+.lead{max-width:36em;margin:0}
+.grp{align-content:start;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;align-items:center}
+.lab{flex:0 0 100%;font-size:15px;color:#a9b4c0;margin-bottom:-4px}
+button,.file{font:inherit;min-height:48px;padding:9px 18px;border:1.5px solid #7d8b99;border-radius:4px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;touch-action:manipulation}
+button[aria-pressed=true]{background:#edf1f5;color:#04070d;border-color:#edf1f5}
+button:disabled{opacity:.45;cursor:default}
+.hot{background:#ffcf6b;border-color:#ffcf6b;color:#1b1206;font-weight:700}
+.file:focus-within{outline:3px solid #ffcf6b;outline-offset:3px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+[hidden]{display:none!important}
+#say{min-height:1.6em;margin:6px 0}
+#out{margin:10px 0 0}
+#out video{display:block;max-width:100%;max-height:420px;margin:12px 0;background:#000}
+.notes{display:grid;gap:26px;border-top:1px solid #29333e;margin-top:34px;padding:26px 0 20px}
+@media(min-width:760px){.notes{grid-template-columns:1fr 1fr}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}}
+.notes p{margin:0 0 .6em;max-width:34em}
+footer{border-top:1px solid #29333e;padding:16px 0 34px;font-size:15px;color:#a9b4c0}
+</style></head><body>
+<nav class="bar" aria-label="Site"><a href="/en/works">All works</a><a href="/en">Home</a></nav>
+<div id="stage"><canvas id="c" role="img" aria-label="A knot of 420 glowing threads that moves with the music"></canvas></div>
+<main class="in"><h1>Watch your song tie itself in a knot</h1>
+<p class="lead">Choose a song. The bass opens the knot and each beat lights it up. Drag the picture to turn it.</p>
+<div class="grp"><label class="file hot">Choose a song<input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"></label><button id="demo">Try the sample beat</button><button id="mic">Use the microphone</button><button id="play" hidden>Pause</button></div>
+<p id="say" role="status"></p>
+<div class="cols"><div class="grp" id="cols"><span class="lab">Color</span></div>
+<div class="grp" id="shapes"><span class="lab">Shape of the picture</span></div></div>
+<div class="grp"><button id="rec" disabled>Save a 15-second clip</button><button id="pic">Save a still picture</button></div>
+<div id="out"></div>
+<div class="notes"><section><h2>Your song stays with you</h2><p>The page plays the file from your device and draws in your browser. It does not send the song anywhere.</p><p>To use the microphone, your browser will ask you first. The clip then has no sound, so it will not record the room.</p></section>
+<section><h2>Using your clip</h2><p>You may post the clips and pictures you save here, also for paid work. You need the rights to the song you use.</p><p>Clips save as MP4 where the browser can make one, and as WebM where it cannot. If your app will not take WebM, open this page in Safari or a recent Chrome.</p></section></div>
+<footer>I made this page with AI.</footer></main>
+<script>const $=s=>document.querySelector(s),cv=$('#c'),say=t=>$('#say').textContent=t
+const gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false})
+const LINES=420,STEPS=720
+const COLORS={'Gold and blue':[1.7,.34,1.05],'Rose and teal':[1.75,.85,.55],'Green and violet':[.75,1.5,.95],'Silver':[1,1,1]}
+const COLB={'Gold and blue':[.34,1,1.9],'Rose and teal':[.25,1.3,1.4],'Green and violet':[1.25,.45,2],'Silver':[.85,.95,1.15]}
+const COLA={'Gold and blue':[1.95,1.1,.16],'Rose and teal':[2,.62,.85],'Green and violet':[.45,1.55,.7],'Silver':[1.15,1.05,.95]}
+const SHAPES={'Wide':[1920,1080],'Square':[1080,1080],'Tall':[1080,1920]}
+let color='Gold and blue',shape=innerWidth<700?'Square':'Wide',rx=0,ry=0,ac,an,out,src,audio,stream,beat=0,low=0,open=.25,avg=0,url,buf,sampleOn=false,timer,T=0,last=0
+function choose(box,names,get,set){for(const n of names){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===get());b.onclick=()=>{set(n);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};box.append(b)}}
+choose($('#cols'),Object.keys(COLORS),()=>color,n=>color=n)
+choose($('#shapes'),Object.keys(SHAPES),()=>shape,n=>{shape=n;size()})
+const V=`#version 300 es
+precision highp float;uniform float t,k,drop,asp,px;uniform vec2 turn;out float c;out float g;
+float h(float n){return fract(sin(n*91.345+4.1)*47453.5453);}
+void main(){
+ float j=float(gl_InstanceID),i=float(gl_VertexID);
+ float v=j/${LINES}.*6.2831853,u=i/${STEPS-1}.*6.2831853;
+ float f=(h(j)+h(j+500.)+h(j+900.)-1.5)*.024;float w=.3+.7*pow(h(j+77.),3.);if(mod(j,37.)<.5)w=4.3;
+ float b=u*3.-t*.78,q=v+u*2.+t*.48+.45*sin(b);
+ float r=274.+(65.+drop*40.)*cos(b)+(80.+42.*drop+30.*k)*cos(q)+38.*sin(5.*u+v+t*.5)+f*265.;
+ float z=148.*sin(b)+109.*sin(q)+52.*cos(5.*u+v+t*.5);
+ float X=r*cos(u+t*.14+turn.x),Y=r*sin(u+t*.14+turn.x);
+ float a=.56+.49*sin(.4*t+.8)+turn.y;
+ float y=Y*cos(a)-z*sin(a),d=Y*sin(a)+z*cos(a);
+ float zoom=.94+.1*cos(t*.52)+.07*(1.-drop)+.035*k,m=zoom*1120./(1250.-d);
+ float s=asp<1.2?.86:1.;
+ gl_Position=asp<.8?vec4(y*m*1.12/540.,-X*1.2*m*1.12/960.,0.,1.):vec4(X*1.2*m*s/(540.*max(asp,1.)),y*m*s/540.,0.,1.);
+ c=w*(.18+pow(.5+.5*cos(u*4.-t*2.+v*.4),4.)*1.8)*(.85+d/645.)*(.8+k*.75);g=0.;}`
+const F=`#version 300 es
+precision highp float;in float c;in float g;uniform float gain;out vec4 o;void main(){o=vec4(vec3(c*gain),1.);}`
+const Q=`#version 300 es
+out vec2 p;void main(){p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`
+const B=`#version 300 es
+precision highp float;in vec2 p;uniform sampler2D a;uniform vec2 d;out vec4 o;void main(){float s=0.;float n=0.;for(int i=-6;i<=6;i++){float e=exp(-float(i*i)/14.);s+=e*texture(a,p+d*float(i)).r;n+=e;}o=vec4(vec3(s/n),1.);}`
+const E=`#version 300 es
+precision highp float;in vec2 p;uniform sampler2D a,b,c;uniform vec3 ca,cb;uniform float mixv,asp,t,k;out vec4 o;
+float h(vec2 n){return fract(sin(dot(n,vec2(12.99,78.23)))*43758.5);}
+void main(){float e=texture(a,p).r*.95+texture(b,p).r*.75+texture(c,p).r*.85;float z=.5+.5*cos((p.x*7.7*max(asp,.6))+(1.-p.y)*3.2+mixv);
+ vec2 q=p*vec2(asp,1.)*46.;vec2 i=floor(q);float s=h(i);float star=s>.93?smoothstep(.07,.0,length(fract(q)-.2-.6*vec2(h(i+3.),h(i+9.))))*(.35+.35*sin(t*2.+s*300.))*(1.+k):0.;
+ vec3 x=(e+star*.35)*mix(cb,ca,z);o=vec4(vec3(.0157,.0275,.051)+x/(1.+x),1.);}`
+let P={},R=[],float=true
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}}
+function target(w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);float?gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,w,h,0,gl.RED,gl.HALF_FLOAT,null):gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}}
+let small=false
+function size(){let[w,h]=SHAPES[shape];if(small){w=w*2/3|0;h=h*2/3|0}cv.width=w;cv.height=h;R.forEach(r=>{gl.deleteTexture(r.t);gl.deleteFramebuffer(r.f)});R=[target(w,h),target(w/4|0,h/4|0),target(w/4|0,h/4|0),target(w/16|0,h/16|0),target(w/16|0,h/16|0)]}
+const bind=(n,r,u)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,r.t);gl.uniform1i(u,n)}
+function blur(from,to,dx,dy){gl.useProgram(P.b.p);gl.bindFramebuffer(gl.FRAMEBUFFER,to.f);gl.viewport(0,0,to.w,to.h);bind(0,from,P.b.u.a);gl.uniform2f(P.b.u.d,dx,dy);gl.drawArrays(gl.TRIANGLES,0,3)}
+function draw(){
+ const w=cv.width,h=cv.height,[a,b,b2,c,c2]=R,u=P.l.u
+ gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(P.l.p);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)
+ gl.uniform1f(u.t,T);gl.uniform1f(u.k,beat);gl.uniform1f(u.drop,open);gl.uniform1f(u.asp,w/h);gl.uniform2f(u.turn,rx,ry);gl.uniform1f(u.gain,float?.26:.14)
+ gl.drawArraysInstanced(gl.LINE_STRIP,0,STEPS,LINES);gl.disable(gl.BLEND)
+ blur(a,b2,1.5/w,0);blur(b2,b,0,1/b.h);blur(b,c2,1/b.w,0);blur(c2,c,0,1/c.h);blur(c,c2,1/c.w,0);blur(c2,c,0,1/c.h)
+ gl.useProgram(P.e.p);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);const e=P.e.u
+ bind(0,a,e.a);bind(1,b,e.b);bind(2,c,e.c);gl.uniform3fv(e.ca,COLA[color]);gl.uniform3fv(e.cb,COLB[color]);gl.uniform1f(e.mixv,T*.4+open*1.5);gl.uniform1f(e.asp,w/h);gl.uniform1f(e.t,T);gl.uniform1f(e.k,beat);gl.drawArrays(gl.TRIANGLES,0,3)}
+function listen(dt){
+ let hit=0,loud=0
+ if(an){an.getByteFrequencyData(buf);let s=0,z=0;const n=Math.max(2,Math.round(140/(ac.sampleRate/an.fftSize)));for(let i=1;i<=n;i++)s+=buf[i];s/=n*255;for(let i=1;i<200;i++)z+=buf[i];loud=z/199/255;hit=s>avg*1.12+.03&&s>low+.015?1:0;avg+=(s-avg)*Math.min(1,dt*2.2);low=s}
+ beat=Math.max(hit&&beat<.55?1:0,beat*Math.exp(-dt*7));open+=((an?Math.min(1,loud*2.1):.25)-open)*Math.min(1,dt*1.8)}
+let slow=0,recing=false
+function frame(now){const dt=Math.min(.05,(now-last)/1000||0);if(now-last>45&&last)slow++;else slow=Math.max(0,slow-1);last=now
+ if(slow>50&&!small&&!recing){small=true;slow=0;size()}
+ if(!still||an){T+=dt*(1+open*.35)}listen(dt);draw();requestAnimationFrame(frame)}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+function start(){ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();if(!out){out=ac.createMediaStreamDestination()}}
+function stop(){clearInterval(timer);sampleOn=false;if(audio){audio.pause();audio=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(src){src.disconnect();src=null}an=null;avg=low=0;$('#play').hidden=true}
+function hook(node,heard){src=node;an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.35;buf=new Uint8Array(an.frequencyBinCount);node.connect(an);if(heard){node.connect(ac.destination);node.connect(out)}$('#rec').disabled=!window.MediaRecorder||!cv.captureStream}
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;start();stop();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);audio=new Audio(url);audio.loop=true;const me=audio
+ try{await audio.play();hook(ac.createMediaElementSource(audio),true);say('Playing '+f.name);$('#play').hidden=false;$('#play').textContent='Pause'}catch(x){if(audio===me){stop();say('This browser could not play that file. Try an MP3 or a WAV.')}}e.target.value=''}
+$('#play').onclick=()=>{if(sampleOn){stop();say('Stopped.');return}if(!audio)return;audio.paused?(audio.play(),$('#play').textContent='Pause'):(audio.pause(),$('#play').textContent='Play')}
+$('#mic').onclick=async()=>{start();try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});stop();stream=s;hook(ac.createMediaStreamSource(s),false);say('Listening. Play some music near your device.')}catch(x){say('The microphone is off. Allow it in your browser, or choose a song instead.')}}
+// 見本の音。ここで計算して鳴らす（録音した曲は使っていない）
+$('#demo').onclick=()=>{start();stop();const bus=ac.createGain();bus.gain.value=.5;hook(bus,true);sampleOn=true;const step=60/124/4;let n=0,at=ac.currentTime+.08
+ const noise=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate),d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1
+ const env=(v,t,l)=>{const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);g.connect(bus);return g}
+ function tick(){while(at<ac.currentTime+.4){const s=n%16
+  if(s%4===0){const o=ac.createOscillator();o.frequency.setValueAtTime(150,at);o.frequency.exponentialRampToValueAtTime(46,at+.11);o.connect(env(1,at,.32));o.start(at);o.stop(at+.33)}
+  if(s%4===2){const b=ac.createBufferSource(),f=ac.createBiquadFilter();b.buffer=noise;f.type='highpass';f.frequency.value=7500;b.connect(f).connect(env(.2,at,.07));b.start(at)}
+  if([3,6,10,13].includes(s)){const root=[55,55,65.4,49][(n>>5)%4],o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=root;f.frequency.value=420;o.connect(f).connect(env(.3,at,.2));o.start(at);o.stop(at+.21)}
+  if(s===0||s===7||s===10)for(const r of[1,1.5,1.8,2.4]){const o=ac.createOscillator();o.type='triangle';o.frequency.value=[220,220,261.6,196][(n>>5)%4]*r;o.connect(env(.07,at,.5));o.start(at);o.stop(at+.5)}
+  n++;at+=step}}
+ tick();timer=setInterval(tick,100);say('Playing the sample beat.');$('#play').hidden=false;$('#play').textContent='Stop'}
+let was=null
+$('#stage').onpointerdown=e=>{was=[e.clientX,e.clientY]}
+onpointermove=e=>{if(!was)return;rx+=(e.clientX-was[0])*.006;if(e.pointerType==='mouse')ry+=(e.clientY-was[1])*.005;was=[e.clientX,e.clientY]}
+onpointerup=onpointercancel=()=>was=null
+function give(b,name,video){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.className='hot';a.textContent='Download '+name;a.style.cssText='display:inline-block;padding:10px 18px;border-radius:4px;text-decoration:none';const v=video?Object.assign(document.createElement('video'),{src:u,controls:true,playsInline:true}):Object.assign(new Image(),{src:u,alt:'Your saved picture',style:'display:block;max-width:100%;max-height:420px;margin:12px 0'});$('#out').replaceChildren(v,a);a.scrollIntoView({block:'nearest'})}
+$('#pic').onclick=()=>{draw();cv.toBlob(b=>give(b,'gold-knot.png',false),'image/png')}
+$('#rec').onclick=()=>{
+ const s=cv.captureStream(30);if(!stream&&out)out.stream.getAudioTracks().forEach(t=>s.addTrack(t))
+ const type=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));let r
+ try{r=new MediaRecorder(s,{mimeType:type,videoBitsPerSecond:1e7})}catch(x){say('This browser cannot save video. You can still save a picture.');return}
+ const parts=[];recing=true;let left=15;const lock=x=>['#rec','#file','#demo','#mic','#play'].forEach(q=>$(q).disabled=x);lock(true);document.querySelectorAll('#shapes button').forEach(b=>b.disabled=true);r.ondataavailable=e=>e.data.size&&parts.push(e.data)
+ const tick=()=>$('#rec').textContent='Recording, '+left+' seconds left';tick();const id=setInterval(()=>{left--;left>0?tick():(clearInterval(id),r.stop())},1000)
+ r.onstop=()=>{recing=false;lock(false);document.querySelectorAll('#shapes button').forEach(b=>b.disabled=false);$('#rec').textContent='Save a 15-second clip';const mp4=r.mimeType.includes('mp4');give(new Blob(parts,{type:r.mimeType}),'gold-knot.'+(mp4?'mp4':'webm'),true);say('Your clip is ready.')};r.start(1000)}
+if(!gl){say('This browser cannot draw the knot. Try a newer version of Chrome, Edge, Firefox or Safari.');document.querySelectorAll('main button,main input').forEach(b=>b.disabled=true)}
+else{float=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));P={l:prog(V,F),b:prog(Q,B),e:prog(Q,E)};size();T=7;draw();requestAnimationFrame(frame)}
+</script></body></html>

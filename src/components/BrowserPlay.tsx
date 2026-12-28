@@ -1,0 +1,60 @@
+import Image from "next/image";
+
+type Item = { href: string; image: string; title: string; text: string; alt: string };
+
+// ブラウザでそのまま見られる・遊べるページ。行き先は public に置いた1枚もの（src/data/staticPages.json）。
+const items: { ja: Item[]; en: Item[] } = {
+  en: [
+    {
+      href: "/en/what-if",
+      image: "/what-if/watermelon-sun/og.jpg",
+      title: "What if?",
+      text: "If the Sun were a watermelon, how big would Earth be? Three picture stories, each with something to try.",
+      alt: "A watermelon standing in for the Sun",
+    },
+    {
+      href: "/en/play/gold-knot",
+      image: "/gold-knot/og.jpg",
+      title: "Gold Knot",
+      text: "Choose a song and watch 420 glowing threads move with it. You can save a 15-second clip.",
+      alt: "A knot of glowing gold and blue threads",
+    },
+  ],
+  ja: [
+    {
+      href: "/en/what-if",
+      image: "/what-if/watermelon-sun/og.jpg",
+      title: "もしも、の絵の話（英語）",
+      text: "太陽がスイカの大きさなら、地球はどのくらい？ 自分で動かせる絵の話が3つあります。",
+      alt: "太陽の代わりに置いたスイカ",
+    },
+    {
+      href: "/en/play/gold-knot",
+      image: "/gold-knot/og.jpg",
+      title: "曲で動く、光の結び目（英語）",
+      text: "好きな曲を選ぶと、420本の光の糸が音に合わせて動きます。15秒の動画を保存できます。",
+      alt: "金と青に光る糸の結び目",
+    },
+  ],
+};
+
+export function BrowserPlay({ locale }: { locale: "ja" | "en" }) {
+  return (
+    <>
+      <h2 className="text-3xl font-semibold text-stone-950">{locale === "en" ? "Open in your browser" : "ブラウザで開いて遊べるもの"}</h2>
+      <ul className="mt-8 grid gap-8 md:grid-cols-2">
+        {items[locale].map((item) => (
+          <li key={item.href}>
+            <a href={item.href} className="group block">
+              <span className="relative block aspect-[1200/630] overflow-hidden rounded-lg bg-stone-100">
+                <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </span>
+              <span className="mt-4 block text-lg font-bold text-stone-950 underline underline-offset-4">{item.title}</span>
+              <span className="mt-1 block text-sm leading-7 text-stone-600">{item.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

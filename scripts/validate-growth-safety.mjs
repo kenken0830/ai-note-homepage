@@ -174,11 +174,14 @@ const englishLocations = [...builtSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
 // ブラウザで歩ける4つの街
 englishPages.push("/en/works/street-walks");
+// public に置いた1枚もののページ
+englishPages.push("/en/what-if", "/en/what-if/ocean-drain", "/en/what-if/paper-moon", "/en/what-if/watermelon-sun", "/en/play/gold-knot", "/en/tools/draft-check");
+const staticPages = JSON.parse(read("src/data/staticPages.json"));
 requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", `expected ${englishPages.length} English routes`);
 for (const route of englishPages) {
   const url = canonicalOrigin + route;
   requireCondition(sitemapSource.includes('"' + route + '":') && englishLocations.includes(url), "SITEMAP_EN_ROUTE", route);
-  const html = read(".next/server/app" + route + ".html");
+  const html = read(staticPages[route] ? "public" + staticPages[route] : ".next/server/app" + route + ".html");
   // The production runner has no npm install. Parse attributes independently of order and quoting.
   const canonicalLinks = [];
   let blockedByMeta = false;

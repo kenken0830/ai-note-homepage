@@ -1,6 +1,7 @@
 import { Section } from "@/components/Section";
 import { StorefrontGrid } from "@/components/StorefrontGrid";
 import { storefrontGroups } from "@/data/storefronts";
+import { BrowserPlay } from "@/components/BrowserPlay";
 import { PlayableWorks } from "@/components/PlayableWorks";
 import { StreetWalksBand } from "@/components/StreetWalksPage";
 import {Studio} from "@/components/Studio";
@@ -12,6 +13,9 @@ export const metadata={title:"作品と販売先",description:"「何回でも�
 export default function Page(){return <main><Studio works />
       <Section tone="soft">
         <StreetWalksBand locale="ja" />
+      </Section>
+      <Section>
+        <BrowserPlay locale="ja" />
       </Section>
       <Section>
         <h2 className="text-3xl font-semibold text-stone-950">遊べるゲームと、3Dの小物</h2>

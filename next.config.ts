@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import staticPages from "./src/data/staticPages.json";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -9,6 +10,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
+  },
+  // public に置いた1枚もののページを、短いアドレスで開く。
+  async rewrites() {
+    return Object.entries(staticPages).map(([source, destination]) => ({ source, destination }));
   },
   experimental: {
     cpus: 1,

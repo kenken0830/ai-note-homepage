@@ -151,6 +151,13 @@ export const calculators: JobEntry[] = [
     kind: "計算ツール",
   },
   {
+    id: "draft-check",
+    job: "AIの原稿で、変わった数字やリンクを探す",
+    gain: "元のメモと原稿を貼ると、合わない数字・日付・リンク・名前に印が付きます。文は外へ送りません。",
+    href: "/tools/draft-check",
+    kind: "計算ツール",
+  },
+  {
     id: "card-check",
     job: "名刺・カードの画像を入稿前に点検する",
     gain: "塗り足し、解像度、端に近い文字を調べ、何mm動かすかを示します。画像は外へ送りません。",
