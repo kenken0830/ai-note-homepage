@@ -166,6 +166,20 @@
       "video": "nt01",
       "note": "note の無料記事『3D小物を作り始める前に「何ができたら合格か」を1行で書く』から。"
     },
+    "nyusatsu-booth-hp01": {
+      "to": "https://booth.pm/ja/items/9542370",
+      "kit": "nyusatsu",
+      "store": "booth",
+      "video": "hp01",
+      "note": "国の入札準備表。/products から。"
+    },
+    "nyusatsu-booth-hp02": {
+      "to": "https://booth.pm/ja/items/9542370",
+      "kit": "nyusatsu",
+      "store": "booth",
+      "video": "hp02",
+      "note": "国の入札準備表。見本のページ /products/bid-list-sample から。"
+    },
     "kousei-booth-hp01": {
       "to": "https://booth.pm/ja/items/9542356",
       "kit": "kousei",

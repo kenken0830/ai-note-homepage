@@ -23,6 +23,18 @@ function storeHref(code: string) {
 /** 見本ページの入口 */
 type SamplePage = { label: string; href: string };
 
+export const bidList = {
+  id: "bid-list",
+  name: "国の入札準備表",
+  href: storeHref("nyusatsu-booth-hp01"),
+  hrefFromSample: storeHref("nyusatsu-booth-hp02"),
+  sample: { label: "地域別の件数と、3件を探した見本を見る", href: "/products/bid-list-sample" } as SamplePage,
+  editions: [
+    { name: "清掃版", price: "9,800円", text: "清掃 881件" },
+    { name: "10業種版", price: "19,800円", text: "清掃を含む 3,311件" },
+  ],
+};
+
 export const sourceCheckKit = {
   id: "source-check-kit",
   name: "記事の数字と出典を照合する校正キット",

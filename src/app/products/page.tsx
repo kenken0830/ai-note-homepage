@@ -9,16 +9,17 @@ import { RelatedDestinations } from "@/components/RelatedDestinations";
 import { StoreItemList } from "@/components/StoreItemList";
 import { publicProducts } from "@/data/products";
 import { featuredStoreProduct } from "@/data/featuredStoreProduct";
-import { freeStoreAssets, sourceCheckKit, storeAssets, storeCheckedOn } from "@/data/storeProducts";
+import { bidList, freeStoreAssets, sourceCheckKit, storeAssets, storeCheckedOn } from "@/data/storeProducts";
 
 export const metadata: Metadata = {
   title: "商品一覧",
   description:
-    "記事の数字と出典を照らす校正キット、3D素材、商品の3DCG動画の依頼、無料の物を、使い道から選べます。",
+    "国の入札準備表、記事の数字と出典を照らす校正キット、3D素材、商品の3DCG動画の依頼、無料の物を、使い道から選べます。",
   alternates: { canonical: "/products" },
 };
 
 const purposes = [
+  { id: "company", who: "会社の仕事に", what: "国の入札準備表", price: "9,800円から" },
   { id: "writing", who: "記事を書く人に", what: "記事の校正キット", price: "2,980円" },
   { id: "3d", who: "3Dを使う人に", what: "ゲームとVRChatの素材", price: "2,480円から" },
   { id: "order", who: "作ってほしい会社に", what: "商品の3DCG動画", price: "30,000円" },
@@ -35,7 +36,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="いま入手できるもの"
         title={["使い道から選ぶ、", "商品と無料キット"]}
-        description={`記事を点検する道具、3D素材、動画の依頼、無料の物を、買う目的ごとに分けました。価格は${storeCheckedOn}に確かめた物です。`}
+        description={`仕事で使う表と道具、3D素材、動画の依頼、無料の物を、買う目的ごとに分けました。価格は${storeCheckedOn}に確かめた物です。`}
       />
 
       <nav aria-label="使い道から選ぶ" className="tm-band pt-2">
@@ -57,7 +58,74 @@ export default function ProductsPage() {
         </ul>
       </nav>
 
-      <Section id="writing">
+      <Section id="company">
+        <p className="tm-kicker">会社の仕事に</p>
+        <h2 className={`mt-3 ${heading}`}>{bidList.name}</h2>
+        <article className={columns}>
+          <div>
+            <p className="max-w-[41rem] leading-[1.9] text-stone-600">
+              国の入札資格を持つ会社が、次の仕事の準備をいつ始めるかを決めるための表です。過去の落札の記録から、次の公告が出そうな時期を予測し、前回の額と並べました。
+            </p>
+            <picture className="mt-5 block border border-stone-200 bg-white">
+              <source media="(min-width: 640px)" srcSet="/products/bid-list-l.webp" width={1220} height={784} />
+              <img
+                src="/products/bid-list-s.webp"
+                width={390}
+                height={980}
+                alt="清掃版の表の画面。地方、県、公告の月、額などで絞る欄と、役所、仕事の名前が並ぶ行"
+                className="h-auto w-full"
+                loading="lazy"
+              />
+            </picture>
+            <p className="mt-2 text-sm leading-7 text-stone-600">清掃版（第2版）の本物の画面です。</p>
+            <p className="mt-3">
+              <Link href={bidList.sample.href} className="tm-link tm-link-row">
+                {bidList.sample.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+            <div className="mt-5">
+              <CtaButton href={bidList.href} purpose="product_purchase" trackingId={`product_${bidList.id}`}>
+                入札準備表をBOOTHで見る
+              </CtaButton>
+            </div>
+          </div>
+          <dl className="tm-facts self-start text-sm">
+            {bidList.editions.map((edition) => (
+              <div key={edition.name}>
+                <dt>{edition.name}</dt>
+                <dd>
+                  <b className="text-stone-950">{edition.price}</b>　{edition.text}
+                </dd>
+              </div>
+            ))}
+            <div>
+              <dt>選び方</dt>
+              <dd>清掃だけなら清掃版で足ります。10業種版にも同じ清掃の表が入るので、両方は要りません。</dd>
+            </div>
+            <div>
+              <dt>入っている物</dt>
+              <dd>Excelの表、ブラウザで絞って印刷できる表、使い方と資格の手順、予測の説明</dd>
+            </div>
+            <div>
+              <dt>買う前に</dt>
+              <dd>
+                2026年12月24日時点の資料で作った表の、第2版（12月28日）です。公告は目安より早く出る事があり、もう出ている仕事もあります。日を待たず、先に調達ポータルで探してください。自治体の案件は入っていません。国の発表ではなく、募集や受注を約束する物でもありません。
+              </dd>
+            </div>
+            <div>
+              <dt>公告の目安</dt>
+              <dd>清掃版は、2027年1〜2月が800件、2026年のうちが47件、2027年3〜6月が34件。日の目安が弱い240件には、その印があります。</dd>
+            </div>
+            <div>
+              <dt>県が分からない行</dt>
+              <dd>清掃版で264件、10業種版で1,397件。県は案件の名前から推定しています。</dd>
+            </div>
+          </dl>
+        </article>
+      </Section>
+
+      <Section id="writing" tone="soft">
         <p className="tm-kicker">記事を書く人に</p>
         <h2 className={`mt-3 ${heading}`}>{sourceCheckKit.name}</h2>
         <article className={columns}>
@@ -96,7 +164,7 @@ export default function ProductsPage() {
         </article>
       </Section>
 
-      <Section id="3d" tone="soft">
+      <Section id="3d">
         <p className="tm-kicker">3Dを使う人に</p>
         <h2 className={`mt-3 ${heading}`}>ゲームとVRChatの3D素材</h2>
         {featuredStoreProduct ? (
@@ -152,7 +220,7 @@ export default function ProductsPage() {
         </p>
       </Section>
 
-      <Section id="order">
+      <Section id="order" tone="soft">
         <p className="tm-kicker">作ってほしい会社に</p>
         <h2 className={`mt-3 ${heading}`}>商品の3DCG動画</h2>
         <article className={columns}>
@@ -202,7 +270,7 @@ export default function ProductsPage() {
         </article>
       </Section>
 
-      <Section id="free" tone="soft">
+      <Section id="free">
         <p className="tm-kicker">まず無料で</p>
         <h2 className={`mt-3 ${heading}`}>無料で使える物</h2>
         <div className="mt-6 grid gap-8">
@@ -214,7 +282,7 @@ export default function ProductsPage() {
         <StoreItemList items={freeStoreAssets} placement="products_free" />
       </Section>
 
-      <Section>
+      <Section tone="soft">
         <h2 className="text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold text-stone-950">このページに載せているもの</h2>
         <p className="mt-3 max-w-[41rem] leading-[1.95] text-stone-600">
           配布ページや販売ページが実際に開けるものだけを掲載しています。BOOTHの商品の支払いと受け取りは、BOOTHの中で行います。価格や中身が変わる事があるので、買う前にBOOTHのページで確かめてください。
