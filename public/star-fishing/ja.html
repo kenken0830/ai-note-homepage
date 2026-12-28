@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星つり夜ふかし｜ブラウザで遊べる小さなゲーム</title><meta name="description" content="ブラウザで遊べる無料の30秒ゲーム。海を通る星が輪に入ったらタッチして釣ります。日替わりの色の星が1つまざっています。"><link rel="canonical" href="https://www.ai-compass-journal.com/play/star-fishing">
+<link rel="alternate" hreflang="en" href="https://www.ai-compass-journal.com/en/play/star-fishing"><link rel="alternate" hreflang="ja" href="https://www.ai-compass-journal.com/play/star-fishing"><link rel="alternate" hreflang="x-default" href="https://www.ai-compass-journal.com/en/play/star-fishing">
+<meta property="og:type" content="website"><meta property="og:title" content="星つり夜ふかし"><meta property="og:description" content="ブラウザで遊べる無料の30秒ゲーム。海を通る星が輪に入ったらタッチして釣ります。日替わりの色の星が1つまざっています。"><meta property="og:url" content="https://www.ai-compass-journal.com/play/star-fishing"><meta property="og:image" content="https://www.ai-compass-journal.com/star-fishing/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#071c32">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c32;color:#fff6dc;font-family:system-ui,"Meiryo",sans-serif;text-align:center}
+main{width:min(100%,460px,64svh);min-width:min(100%,310px);margin:auto;padding:clamp(10px,3svh,32px) 14px 16px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:clamp(22px,6vw,30px);margin:0;letter-spacing:.03em}
+button,a{font:inherit;font-weight:750;color:inherit;cursor:pointer;touch-action:manipulation;border:none;background:none;text-decoration:none}
+#lang{border:1px solid #537891;border-radius:22px;min-width:64px;height:42px;font-size:14px}
+p{margin:10px 0 14px;font-size:clamp(13px,3.6vw,16px);color:#bce7ea}
+#sea{padding:0;display:block;width:100%;overflow:hidden;border-radius:24px;position:relative;user-select:none;-webkit-tap-highlight-color:transparent}
+svg,img{display:block;width:100%;height:auto}
+#stats{position:absolute;inset:4% 5% auto;display:flex;justify-content:space-between;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+#feedback{position:absolute;top:52%;left:0;width:100%;font-size:20px;font-weight:900;color:#fff6dc}
+.row{margin-top:15px}
+.row>*{flex:1;padding:15px 4px;border-radius:30px;background:#ffcf59;color:#142439;font-size:17px}
+#save{background:#b4eee4}
+button:active:not(#sea),a:active{transform:scale(.98)}
+[hidden]{display:none!important}
+#card{border-radius:22px}
+#hint{font-size:13px;margin:9px 0}
+@media(max-height:650px){main{padding-top:4px}p,.row{margin:5px 0}.row>*{padding:10px 2px}}
+main{height:100svh;display:flex;flex-direction:column;padding-bottom:max(12px,env(safe-area-inset-bottom));padding-top:max(10px,env(safe-area-inset-top))}
+header,.row,p{flex:none}
+h1{margin-right:auto}
+#sound{min-width:62px;height:42px;font-size:14px;color:#b4eee4}
+#sea{flex:1;min-height:240px;background:#082f49}
+#art{position:absolute;inset:0}
+#art svg{height:100%}
+#daily{font-size:14px;color:#fff3cf;margin:10px 0 0}
+#daily::before{content:"";display:inline-block;width:16px;height:16px;background:var(--color);vertical-align:-2px;margin-right:7px;clip-path:polygon(50% 0,65% 32%,100% 38%,75% 64%,81% 100%,50% 83%,19% 100%,25% 64%,0 38%,35% 32%)}
+#card{min-height:0;flex:1;object-fit:contain}
+@media(max-width:365px){header{gap:3px}h1{font-size:19px}#lang,#sound{min-width:55px}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:2px 14px;height:48px;font-size:15px;line-height:1.4}.bar a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.2em}
+main{height:calc(100svh - 48px);max-height:900px}a:focus-visible,button:focus-visible{outline:3px solid #ffcf59;outline-offset:2px}
+.txt{max-width:640px;margin:0 auto;padding:34px 20px 44px;text-align:left;line-height:1.7}.txt h2{font-size:1.3rem;margin:0 0 .4em}.txt p{font-size:17px;color:inherit;margin:0 0 1em}.txt ul{list-style:none;padding:0;margin:0 0 1.4em}.txt a{display:inline-block;padding:8px 0;text-decoration:underline;text-underline-offset:.2em}.txt footer{border-top:2px solid;padding-top:14px;font-size:15px}
+</style>
+<nav class="bar" aria-label="メニュー"><a href="/">ホーム</a><a href="/en/play/star-fishing" lang="en">English</a></nav>
+<main>
+<header><h1>星つり夜ふかし</h1><button id="sound"></button></header>
+<p id="guide"></p>
+<button id="sea"><span id="art"></span><span id="stats"><span id="score"></span><span id="clock"></span></span><span id="feedback"></span></button>
+<img hidden id="card" alt="">
+<p id="daily"></p>
+<div class="row"><button id="action"></button><a hidden id="save" download="star-fishing.png"></a></div>
+<p hidden id="hint"></p>
+</main>
+<div class="txt"><h2>輪のまん中を待つ</h2><p>星が輪を通る時に、1回だけタッチします。輪に入っていれば1点、まん中なら2点。パソコンでは空白キーでも釣れます。</p><p>30秒で15ひき通ります。だんだん速くなって、全部まん中で釣ると30点です。</p><p>15ひきのうち1つは、その日の色の星です。何番目に来るかは、下に書いてあります。</p><h2>ほかの小さなゲーム</h2><ul><li><a href="/play/fox-hat-bluff">キツネの手品</a></li><li><a href="/play/rice-ball-roll">おにぎり坂</a></li><li><a href="/play/pop-the-flock">泡ひつじ</a></li></ul><footer>無料で、登録も広告もありません。記録は、この端末の中だけに残ります。ゲームは、AIと一緒に作りました。</footer></div>
+<noscript><p>遊ぶには JavaScript が要ります。</p></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sea=$('sea'),action=$('action'),card=$('card'),save=$('save');
+let en=false,mode='ready',elapsed=0,start=0,attempt=-1,points=0,caught=0,perfect=0,last=-1000,gain=0,revision=0;
+const t=(ja,eng)=>en?eng:ja,NAME=t('星つり夜ふかし','Star Fishing');
+const ink='#102945',cream='#fff3cf',gold='#ffd153';
+const days=[
+ ['さくら星','Cherry','#ff9eae'],['しずく星','Dew','#89efff'],['すみれ星','Violet','#d3afff'],
+ ['みかん星','Orange','#ffae66'],['若葉星','Leaf','#9bf4ad'],['真珠星','Pearl','#fff3cf'],['こはく星','Amber','#ffc090']
+];
+function today(){
+ const d=new Date(),n=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+ return {n,kind:days[n%7],turn:3+n%9};
+}
+let special=-1,day=today(),won=false,muted=false,audio;
+function read(k){try{return localStorage.getItem(k)}catch{}}
+function write(k,v){try{localStorage.setItem(k,v)}catch{}}
+muted=read('sf.mute')==='1';
+function refresh(){
+ const next=today();won=(won&&day.n===next.n)||read('sf.star')===String(next.n);day=next;
+}
+refresh();
+function daily(){
+ const [ja,eng,color]=day.kind;
+ $('daily').style.setProperty('--color',color);
+ $('daily').textContent=t('今日の星　'+ja,'Today’s star: '+eng)+' · '+(won?t('つれた！','caught!'):t((day.turn+1)+'ひき目', 'number '+(day.turn+1)+' of 15'))+(mode==='done'&&won?t('　また明日',' · See you tomorrow'):'');
+}
+function soundLabel(){
+ $('sound').textContent=muted?t('音なし','Muted'):t('音あり','Sound');
+ $('sound').setAttribute('aria-pressed',String(!muted));
+}
+function unlock(){
+ if(muted)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(Audio)audio??=new Audio();
+  if(audio?.state==='suspended')audio.resume().catch(()=>{});
+ }catch{}
+}
+function chime(){
+ if(muted||!audio)return;
+ try{
+  const o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime;
+  o.frequency.setValueAtTime(620,a);o.frequency.exponentialRampToValueAtTime(gain===2?1480:1050,a+.09);
+  g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.09,a+.008);g.gain.exponentialRampToValueAtTime(.0001,a+.19);
+  o.connect(g);g.connect(audio.destination);o.start(a);o.stop(a+.2);
+ }catch{}
+}
+function star(x,y,r,face=false,color=gold){
+ let d='';
+ for(let i=0;i<10;i++){
+  let a=i*Math.PI/5,b=i%2?r*.55:r;
+  d+=(i?'L':'M')+(x+Math.sin(a)*b).toFixed(2)+' '+(y-Math.cos(a)*b).toFixed(2);
+ }
+ return '<path d="'+d+'Z" fill="'+color+'" stroke="'+color+'" stroke-width="'+r*.16+'" stroke-linejoin="round"/>'+
+ (face?'<g fill="'+ink+'"><circle cx="'+(x-5)+'" cy="'+y+'" r="2"/><circle cx="'+(x+5)+'" cy="'+y+'" r="2"/></g>':'');
+}
+let laneDepth=0,best=+read('sf.best')||0,isNew=false;
+function scene(result=false){
+ let sparks='',reef='',ripples='';
+ const extra=result?0:Math.max(0,Math.round(360*sea.clientHeight/sea.clientWidth-450)||0);
+ const depth=Math.round(extra*.52);
+ if(!result)laneDepth=depth;
+ if(!result)$('feedback').style.top=(232+depth)/(450+extra)*100+'%';
+ for(let i=0;i<32;i++){
+  let x=10+i*73%344,y=45+i*i*17%119;
+  if(x>230&&x<330&&y<128)continue;
+  sparks+=i%5?'<circle cx="'+x+'" cy="'+y+'" r="'+(i%3*.45+.6)+'" fill="#b6e5eb"/>':star(x,y,4);
+ }
+ for(let i=0;i<18;i++){
+  let x=i*23%360,y=450+i%4*5;
+  reef+='<path transform="translate('+x+' '+y+') scale(1 '+(.48+i*7%9/10)+')" fill="'+(i%2?'#137783':'#09536a')+'" d="M-7 0 Q-24 -35 -12 -65 Q-12 -36 0 -27 Q10 -45 7 -75 Q25 -42 8 0Z"/>';
+  ripples+='<path d="M'+(i*67%354)+' '+(209+i*23%43)+'h'+(6+i%4*6)+'" stroke="#72d6cf" stroke-width="2" stroke-linecap="round"/>';
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="${450+extra}" viewBox="0 0 360 ${450+extra}">
+ <rect width="360" height="450" fill="#113457"/>${sparks}
+ <path fill="${cream}" d="M292 43A37 37 0 1 0 324 95A36 36 0 0 1 292 43"/>
+ <path fill="#225476" d="M0 153Q38 121 68 158T151 176L218 153Q235 125 272 156Q311 109 360 135V220H0Z"/>
+ <path fill="#0a2944" d="M0 172L26 158L74 187L212 201L274 166L296 175L336 146L360 150V215H0Z"/>
+ <path fill="#e9e5cb" d="M302 175L305 144H315L318 175Z"/><path fill="#fc795c" d="M301 144L310 136L319 144ZM304 154H316V161H304Z"/>
+ <path fill="#208e9c" d="M0 194Q30 184 60 194T120 194T180 194T240 194T300 194T360 194V450H0Z"/>
+ ${ripples}
+ <rect y="244" width="360" height="${206+extra}" fill="#096078"/>
+ <path fill="#096078" d="M0 243Q45 231 90 243T180 243T270 243T360 243V450H0Z"/>
+ <g transform="translate(0 ${depth})"><rect y="370" width="360" height="${80+extra-depth}" fill="#084560"/><path fill="#084560" d="M0 355Q90 330 180 361T360 338V450H0Z"/>
+ </g><g transform="translate(0 ${extra})">${reef}<path fill="#082f49" d="M0 404Q40 391 98 425T220 423Q280 390 360 410V450H0Z"/>
+ </g><g transform="translate(0 ${depth})" fill="none" stroke="#58b9be" stroke-width="1.5"><circle cx="35" cy="350" r="5"/><circle cx="45" cy="337" r="2"/><circle cx="309" cy="283" r="4"/><circle cx="298" cy="270" r="2"/><circle cx="262" cy="384" r="3"/></g>
+ <g id="boat">
+ <path d="M63 180C21 186 17 145 38 149Q46 151 41 161Q36 169 63 166" fill="none" stroke="#ffab55" stroke-width="13" stroke-linecap="round"/>
+ <path fill="#ffac57" d="M52 183Q51 144 76 139Q102 134 111 183Z"/>
+ <path fill="${cream}" d="M78 182Q76 154 95 152L107 181Z"/>
+ <path fill="#ffac57" d="M48 118L51 81Q52 78 56 81L74 94L93 93L111 80Q115 80 115 86L117 116Q124 148 85 150Q41 150 48 118"/>
+ <path fill="#eb7353" d="M55 90L66 98L54 104ZM109 89L110 101L101 97Z"/>
+ <path fill="#d76b38" d="M71 94L76 106L80 93M84 93L89 105L93 93M48 114L60 119L48 123"/>
+ <path fill="${cream}" d="M63 137Q63 123 89 123Q114 119 115 134Q112 149 85 150Q68 149 63 137"/>
+ <g id="eyes" opacity="${result&&caught?0:1}" fill="${ink}"><ellipse cx="77" cy="117" rx="3.5" ry="5"/><ellipse cx="104" cy="116" rx="3.5" ry="5"/></g><g id="joy" opacity="${result&&caught?1:0}"><path d="M71 118Q77 106 83 118M98 117Q104 105 110 117" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path fill="#e76549" d="M84 133Q91 151 98 133Z"/>${star(39,83,8)}${star(129,73,6)}</g><g fill="${ink}"><path d="M86 125Q91 122 96 125L91 130Z"/></g>
+ <path d="M83 132Q88 137 91 130Q94 137 99 132M61 127L39 124M61 132L41 136M113 125L128 121M114 130L130 132" stroke="${ink}" stroke-width="1.7" fill="none"/>
+ <path fill="#ff6853" d="M57 144Q79 153 104 144L101 155Q70 162 57 154L28 147L39 140L27 132Q48 131 57 144"/>
+ <path d="M85 175Q140 53 180 108" fill="none" stroke="#ffc175" stroke-width="5" stroke-linecap="round"/>
+ <ellipse fill="${cream}" cx="100" cy="158" rx="11" ry="9"/>
+ <path fill="#e86143" d="M16 175H158L140 208H42Z"/><path fill="#ffb458" d="M15 173H160V182H15Z"/>
+ <path stroke="${cream}" stroke-width="4" d="M31 193H148"/>${star(87,192,9)}
+ </g>
+ <path fill="#208e9c" d="M0 205Q15 196 30 205T60 205T90 205T120 205T150 205T180 205V212H0Z"/>
+ <path id="line" stroke="${cream}" stroke-width="1.6" d="M180 107V${269+depth}"/>
+ <circle cx="180" cy="236" r="7" fill="#ff7655"/><path stroke="white" stroke-width="4" d="M173 236H187"/>
+ ${result?Array.from({length:caught},(_,i)=>star(60+i%5*60,277+Math.floor(i/5)*47,16,true,i===special?day.kind[2]:gold)).join(''):`
+ <g id="lane" transform="translate(0 ${depth})"><circle cx="180" cy="306" r="37" stroke="${cream}" stroke-width="3" fill="none"/>
+ <circle cx="180" cy="306" r="10" stroke="#87dcd5" stroke-dasharray="3 4" fill="none"/>
+ <g id="spray" opacity="0" stroke="#b4eee4" stroke-width="4" stroke-linecap="round"><path d="M147 274l-8 -9M213 274l8 -9M135 292l-10 -2M225 292l10 -2"/></g>
+ <g id="fish" transform="translate(111 306)">${star(0,0,21,true)}</g></g>`}
+ </svg>`;
+}
+function state(){
+ let turn=0,offset=elapsed;
+ while(turn<14&&offset>=2420-60*turn){offset-=2420-60*turn;turn++}
+ const duration=2420-60*turn,phase=offset/duration;
+ return {turn,duration,offset,x:180+(turn%2?-1:1)*160*Math.sin((phase-.5)*Math.PI),used:attempt===turn};
+}
+function draw(){
+ const {turn,x,used}=state(),age=elapsed-last;
+ const bob=Math.sin(elapsed/390)*2;
+ $('boat').setAttribute('transform','translate(0 '+bob+')');
+ $('line').setAttribute('d','M180 '+(107+bob)+'V'+(269+laneDepth));
+ const happy=gain>0&&age<600;
+ $('eyes').setAttribute('opacity',happy?0:1);
+ $('joy').setAttribute('opacity',happy?1:0);
+ const f=$('fish'),color=turn===day.turn?day.kind[2]:gold;
+ if(f.color!==color){f.innerHTML=star(0,0,21,true,color);f.color=color}
+ const jump=Math.min(1,age/540);
+ $('fish').setAttribute('transform','translate('+(used&&gain?180+92*jump:x)+' '+(306-(used&&gain?135*4*jump*(1-jump):0))+')');
+ $('fish').setAttribute('opacity',used?(gain?Math.max(0,Math.min(1,(540-age)/150)):.35):1);
+ $('spray').setAttribute('opacity',gain?Math.max(0,1-age/420):0);
+ $('feedback').textContent=age<650?(gain===2?t('ぴったり！ +2','Perfect! +2'):gain?t('つれた！ +1','Caught! +1'):t('おしい！','Miss!')):'';
+ $('score').textContent=points+t(' 点',' pts');
+ $('clock').textContent=Math.ceil((30000-elapsed)/1000)+t(' 秒',' s');
+ action.disabled=used;
+ action.textContent=used?t('次の星を待とう','Wait for the next star'):t('つる！','Catch!');
+}
+function display(){
+ const done=mode==='done',ready=mode==='ready';
+ soundLabel();daily();
+ $('guide').textContent=done?summary():ready?t('星が輪に入ったらタップ。真ん中は2点！','Tap when the star is in the ring. Center scores 2!'):t('星が輪を通るたびに、1回だけタップ。','One tap per pass. Center scores 2!');
+ sea.hidden=done;card.hidden=save.hidden=$('hint').hidden=true;
+ $('stats').hidden=mode!=='play';
+ if(done){
+  action.disabled=false;action.textContent=t('もう一度','Play again');
+  save.textContent=t('画像を保存','Save image');
+  makeCard();
+ }else{
+  $('art').innerHTML=scene();
+  if(ready){$('feedback').textContent='';action.disabled=false;action.textContent=t('30秒で遊ぶ','Play for 30s')}
+  else draw();
+  sea.setAttribute('aria-label',ready?action.textContent:t('つる','Catch'));
+ }
+}
+function summary(){return (isNew?t('新記録！ ','New best! '):'')+(en?points+' pts · '+caught+'/15 caught · '+perfect+' perfect':points+'点　'+caught+'ひき / 15ひき　ぴったり '+perfect+'回')+(isNew?'':t('　これまでの記録 '+best+'点',' · best '+best))}
+function makeCard(){
+ const id=++revision,img=new Image();
+ img.onload=()=>{
+  if(id!==revision)return;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;
+  const ctx=c.getContext('2d');ctx.scale(3,3);ctx.drawImage(img,0,0,360,450);
+  ctx.textAlign='center';ctx.fillStyle=cream;
+  ctx.font='bold 19px system-ui, sans-serif';ctx.fillText(NAME,180,31);
+  ctx.font='bold 23px system-ui, sans-serif';ctx.fillText(points+t(' 点',' pts'),180,411);
+  ctx.font='bold 14px system-ui, sans-serif';ctx.fillText(en?caught+'/15 caught   ·   '+perfect+' perfect':caught+'ひき / 15ひき　ぴったり '+perfect+'回',180,436);
+  card.alt=NAME+' '+summary();save.href=card.src=c.toDataURL('image/png');
+  card.hidden=save.hidden=$('hint').hidden=false;
+  $('hint').textContent=t('スマホでは絵の長押しでも保存できます。','You can also press and hold the image.');
+ };
+ img.onerror=()=>{if(id===revision){$('hint').hidden=false;$('hint').textContent=t('画像を作れませんでした。','Could not create the image.')}};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene(true));
+}
+function tick(){
+ if(mode!=='play')return;
+ elapsed=Math.min(30000,performance.now()-start);
+ if(elapsed>=30000){mode='done';isNew=points>best;if(isNew){best=points;write('sf.best',String(best))}display()}else draw();
+}
+function loop(){tick();if(mode==='play')requestAnimationFrame(loop)}
+function press(){
+ if(mode!=='play'){
+  unlock();refresh();special=-1;revision++;elapsed=points=caught=perfect=gain=0;attempt=-1;last=-1000;
+  start=performance.now();mode='play';display();requestAnimationFrame(loop);return;
+ }
+ tick();if(mode!=='play')return;
+ const {turn,x,used}=state();if(used)return;
+ attempt=turn;last=elapsed;
+ const d=Math.abs(x-180);gain=d<=10?2:d<=37?1:0;
+ points+=gain;if(gain){
+  if(turn===day.turn){special=caught;won=true;write('sf.star',String(day.n));daily()}
+  caught++;chime();
+ }if(gain===2)perfect++;draw();
+}
+for(const b of [action,sea]){
+ let played=false;
+ b.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  played=mode==='play';
+  if(played){e.preventDefault();press()}
+ };
+ b.onclick=e=>{if(e.detail===0||(!played&&mode!=='play'))press();played=false};
+}
+$('sound').onclick=()=>{muted=!muted;write('sf.mute',muted?'1':'0');soundLabel();unlock()};
+window.addEventListener('resize',()=>{if(mode!=='done')display()});
+setInterval(()=>{if(mode==='ready'&&today().n!==day.n){refresh();daily()}},1000);
+document.addEventListener('keydown',e=>{
+ if(e.repeat){if(e.code==='Space')e.preventDefault();return}
+ if(e.code==='Space'&&!e.target.closest?.('a,#sound')){e.preventDefault();press()}
+});
+window.render_game_to_text=()=>JSON.stringify({mode,en,elapsed,points,caught,perfect,muted,won,day,special,...(mode==='play'?{...state(),target:'x=180, radius 37, perfect 10, left origin, width 360'}:{})});
+window.advanceTime=ms=>{if(mode==='play'&&ms>=0){start-=ms;tick()}};
+display();
+</script>
+</html>

@@ -75,6 +75,31 @@ export const englishPages: EnglishPage[] = [
     text: "Paste your notes and an AI draft. See which numbers, dates, links and names changed. Free, no sign-up.",
   },
   {
+    href: "/en/play/fox-hat-bluff",
+    title: "Fox Hat Bluff",
+    text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",
+  },
+  {
+    href: "/en/play/rice-ball-roll",
+    title: "Rice Ball Roll",
+    text: "One button. Jump the spikes and roll as many slopes as you can.",
+  },
+  {
+    href: "/en/play/pop-the-flock",
+    title: "Pop the Flock",
+    text: "Pop groups of bubbles on a woolly sheep for 30 seconds. The order you pop them in changes your score.",
+  },
+  {
+    href: "/en/play/star-fishing",
+    title: "Star Fishing",
+    text: "A cat in a boat, a ring under the sea, and 15 stars in 30 seconds. Tap when one is in the middle.",
+  },
+  {
+    href: "/en/tools/input-lab",
+    title: "Game input lab",
+    text: "Try two common game bugs before and after the fix: repeated jumps and fast diagonals. Free, no sign-up.",
+  },
+  {
     href: "/en/what-if",
     title: "What if?",
     text: "Three picture stories about size: a drained ocean, a sheet of paper folded to the Moon, and a Sun as big as a watermelon.",

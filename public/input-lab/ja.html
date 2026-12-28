@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ゲームの操作テスト室｜キー・ボタン・コントローラーの記録</title><meta name="description" content="押しっぱなしのジャンプと、ななめ移動の速さ。ゲーム作りでよくある2つのまちがいを、直す前と後で動かして比べられます。登録は要りません。"><link rel="canonical" href="https://www.ai-compass-journal.com/tools/input-lab">
+<link rel="alternate" hreflang="en" href="https://www.ai-compass-journal.com/en/tools/input-lab"><link rel="alternate" hreflang="ja" href="https://www.ai-compass-journal.com/tools/input-lab"><link rel="alternate" hreflang="x-default" href="https://www.ai-compass-journal.com/en/tools/input-lab">
+<meta property="og:type" content="website"><meta property="og:title" content="ゲームの操作テスト室"><meta property="og:description" content="押しっぱなしのジャンプと、ななめ移動の速さ。ゲーム作りでよくある2つのまちがいを、直す前と後で動かして比べられます。登録は要りません。"><meta property="og:url" content="https://www.ai-compass-journal.com/tools/input-lab"><meta property="og:image" content="https://www.ai-compass-journal.com/input-lab/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#faf9f4">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#163931;font:15px/1.6 "Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:26px 4%}
+header,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:15px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,3vw,32px);letter-spacing:.04em}h2{font-size:18px}
+small,footer,p{font-size:13px;color:#48615c}
+article{display:grid;grid-template-columns:1.65fr 1fr;gap:4%;margin:24px 0}
+section,aside,figure{min-width:0}
+button,textarea{font:inherit;color:inherit;border:1px solid #829991;border-radius:5px;background:white;padding:8px 13px}
+button{cursor:pointer;font-weight:bold;min-height:44px}
+button:hover{background:#e0eee5}button[aria-pressed=true],#copy{background:#154c3e;color:white;border-color:#154c3e}
+button:focus-visible{outline:3px solid #b84b22;outline-offset:2px}
+nav{justify-content:flex-start;margin-bottom:16px}nav small{margin-left:auto}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{display:block;width:100%;background:#dfede5;margin:7px 0;image-rendering:pixelated}
+figcaption{font-size:14px}strong{color:#12604a}
+#landing,#diagonal{display:block;color:#933916;font-weight:bold;min-height:1.6em}
+#vector{overflow-wrap:anywhere}
+.controls{margin:18px 0 12px;justify-content:space-evenly;background:#e7ebe5;padding:14px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cross{display:grid;grid-template-columns:repeat(3,50px);gap:3px}
+.controls button{height:48px;touch-action:none;font-size:18px;padding:0}
+.cross button:first-child,.cross button:last-child{grid-column:2}
+.cross button:nth-child(2){grid-column:1}
+.cross button:nth-child(3){grid-column:3}
+#jump{width:98px;height:98px;border-radius:50%;font-size:15px;border:2px solid #154c3e}
+.controls button[aria-pressed=true]{background:#ad431d;border-color:#ad431d;transform:translateY(2px)}
+#live{min-height:66px;font-weight:bold;padding:9px 0;overflow-wrap:anywhere}
+#live small{display:block;font-weight:400}
+aside .row{border-bottom:1px solid #afc2b9;padding-bottom:10px}
+#clear{font-size:13px}
+#log{height:300px;overflow:auto;margin:8px 0 14px;font-size:14px;overflow-wrap:anywhere}
+#log div{padding:7px 0;border-bottom:1px solid #ced8d1}
+#log small{display:block}#copy{width:100%}textarea{width:100%;height:160px}
+footer{border-top:1px solid #afc2b9;padding:12px 0}
+@media(max-width:800px){
+main{padding:14px 4%}article{display:block;margin:14px 0}header{gap:2px;padding-bottom:10px}
+nav{margin-bottom:10px}nav small{font-size:12px}nav button{padding:6px 9px}
+.scenes{gap:8px}h2{font-size:16px}figcaption{font-size:13px}
+.controls{margin:12px 0;padding:9px 0}aside{margin-top:16px}#log{height:220px}
+}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:2px 14px;height:48px;font-size:15px;line-height:1.4}.bar a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.2em}main{padding-top:10px}.about{max-width:1160px;margin:0 auto;padding:0 4% 40px}.about p{font-size:16px;line-height:1.7;color:inherit;max-width:680px;margin:0 0 .9em}.about h2{margin:0 0 .4em;font-size:20px}
+</style>
+<nav class="bar" aria-label="メニュー"><a href="/">ホーム</a><a href="/en/tools/input-lab" lang="en">English</a></nav>
+<main>
+<header><h1>ゲームの操作テスト室</h1><small>記録はこのページの中だけに残ります。</small></header>
+<article>
+<section aria-label="動く見本">
+<nav aria-label="判定の切り替え"><button id="before" aria-pressed="true">直す前</button><button id="after" aria-pressed="false">直した後</button><small>切り替えると最初の位置へ</small></nav>
+<div class="scenes">
+<figure><h2>長押しジャンプ</h2><canvas id="air" width="240" height="160" aria-label="草地で跳ぶウサギ"></canvas>
+<figcaption><strong id="count"></strong><p id="rule"></p><p id="landing"></p></figcaption></figure>
+<figure><h2>斜め移動</h2><canvas id="field" width="240" height="160" aria-label="方眼の上を走るウサギ"></canvas>
+<figcaption><strong id="speed"></strong><p id="vector"></p><p id="diagonal"></p></figcaption></figure>
+</div>
+<div class="controls">
+<div class="cross"><button data-key="上">上</button><button data-key="左">左</button><button data-key="右">右</button><button data-key="下">下</button></div>
+<button id="jump" data-key="跳">ジャンプ</button>
+</div>
+<p>① ジャンプかスペースを1秒押して、離します。</p>
+<p>② 右を押したまま上を押し、上、右の順に離します。</p>
+<p>「直した後」でも同じ順で試しましょう。</p>
+<p>矢印キー・WASD・画面のボタンで試せます。</p>
+<p id="pad"></p>
+</section>
+<aside><div class="row"><h2>入力の記録</h2><button id="clear">記録を消す</button></div>
+<div id="live"></div>
+<small>新しい順・最新100件。msはミリ秒です。<br>「長押し中」は次の判定でも押していた印です。</small>
+<div id="log" tabindex="0" aria-label="操作の履歴"></div>
+<button id="copy">結果を文でコピー</button>
+<p id="notice" role="status"></p><textarea hidden readonly id="manual" aria-label="コピー用の結果"></textarea>
+</aside>
+</article>
+<footer>直す前は横と縦にそれぞれ毎秒100px進みます。直した後は斜めも毎秒100pxです。<br>
+括弧の中は横と縦の値です。右と下がプラスです。<br>
+時刻はこのページで入力を受け取った時点です。</footer>
+</main>
+<div class="about"><h2>この2つのまちがい</h2><p>ジャンプのボタンを「押しているか」だけで調べると、押したままで何度もとびます。「いま押し始めたか」を調べると、1回で止まります。</p><p>横と縦を別々に動かすと、ななめは 1.41倍の速さになります。2つを合わせた長さで割ると、どの向きも同じ速さになります。</p><p>「直す前」と「直した後」を切りかえて、同じ操作を試してください。キーボード、画面のボタン、コントローラーの記録が横に残り、写して使えます。記録は、この画面の外へは送りません。</p><p>このページは、AIと一緒に作りました。</p></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const keys=[...document.querySelectorAll('[data-key]')];
+const held=new Map(), historyRows=[];
+const blocked=new Set();
+let batch=null,landing='',diagonal='',revision=0;
+let fixed=false, jumps=0, start=null, x=120,y=80,last=performance.now(),trail=[];
+const active=k=>[...held.values()].some(v=>v.key===k);
+const mode=()=>fixed?'直した後':'直す前';
+function movement(){
+  const dx=+active('右')-active('左'),dy=+active('下')-active('上');
+  const length=Math.hypot(dx,dy), scale=fixed?Math.max(1,length):1;
+  return {dx:dx/scale,dy:dy/scale,rate:length/scale,
+    name:(dx>0?'右':dx<0?'左':'')+(dy>0?'下':dy<0?'上':'')||'停止'};
+}
+function describe(){
+  const m=movement();
+  return m.name+' '+m.rate.toFixed(2)+'倍 ('+m.dx.toFixed(2)+', '+m.dy.toFixed(2)+')';
+}
+function stamp(){
+  const d=new Date();
+  return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')+'.'+String(d.getMilliseconds()).padStart(3,'0');
+}
+const duration=(v,t)=>Math.round(t-v.time)+'ms';
+function record(action){
+  if(batch){batch.push(action);return}
+  revision++;
+  $('manual').hidden=true;$('manual').value='';$('notice').textContent='';
+  const m=movement();
+  if(m.dx && m.dy)diagonal=m.name+' '+m.rate.toFixed(2)+'倍';
+  const names=[...held.values()].map(v=>v.label);
+  const detail=(names.length>1?'同時押し '+names.join('＋')+' ／ ':'')+describe()+' ／ '+jumps+'回';
+  const title=stamp()+'　'+mode()+'　'+action;
+  historyRows.unshift(title+'。'+detail+'。');
+  const line=document.createElement('div'),sub=document.createElement('small');
+  line.textContent=title;sub.textContent=detail;line.append(sub);$('log').prepend(line);
+  if(historyRows.length>100){historyRows.pop();$('log').lastChild.remove()}
+}
+function leap(t){start=t;jumps++;record('ジャンプ')}
+function advance(t){
+  const m=movement(),dt=(t-last)/1000;
+  if(m.rate && dt>0){
+    trail.push({x,y,t});
+    x=(x+m.dx*100*dt%240+240)%240;y=(y+m.dy*100*dt%160+160)%160;
+  }
+  last=t;
+  while(trail.length && trail[0].t<t-500)trail.shift();
+  if(start!==null && t-start>=720){
+    start=null;
+    const repeat=!fixed && active('跳');
+    const result=!active('跳')?'離して着地':repeat?'着地してもう一度跳んだ':'着地しても跳ばず';
+    if(!landing||active('跳'))landing=result;
+    record(result);
+    if(repeat)leap(t);
+  }
+}
+function change(id,key,label,down,t=performance.now(),reason='離した'){
+  if(held.has(id)===down)return;
+  advance(t);
+  if(down){
+    const edge=key==='跳'&&!active('跳');
+    held.set(id,{key,label,time:t,long:false});
+    record(label+' 押し始め');
+    if(edge && start===null){landing='';leap(t)}
+    else if(edge)record('空中で押し直し');
+  }else{
+    const v=held.get(id);held.delete(id);
+    record(v.label+' '+reason+' '+duration(v,t));
+  }
+}
+function releaseAll(){
+  const t=performance.now();
+  for(const id of held.keys()){
+    if(/^[bs]\d+$/.test(id))blocked.add(id);
+    change(id,null,null,false,t,'中断');
+  }
+}
+function reset(after,clear){
+  releaseAll();dirty=true;fixed=after;jumps=0;start=null;x=120;y=80;trail=[];
+  revision++;landing='';diagonal='';
+  if(clear){historyRows.length=0;$('log').replaceChildren();$('manual').value='';$('manual').hidden=true;$('notice').textContent=''}
+  else record('見本を切り替え');
+  $('before').setAttribute('aria-pressed',!fixed);$('after').setAttribute('aria-pressed',fixed);
+  $('rule').textContent=fixed?'地上で押し始めた時だけ跳ぶ':'押したままなら着地で跳ぶ';
+}
+$('before').onclick=()=>{if(fixed)reset(false,false)};
+$('after').onclick=()=>{if(!fixed)reset(true,false)};
+$('clear').onclick=()=>reset(fixed,true);
+const bindings={ArrowUp:'上',KeyW:'上',ArrowDown:'下',KeyS:'下',ArrowLeft:'左',KeyA:'左',ArrowRight:'右',KeyD:'右',Space:'跳'};
+window.addEventListener('keydown',e=>{
+  if(!bindings[e.code]||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target===$('manual'))return;
+  e.preventDefault();
+  const name=e.code.startsWith('Arrow')?'矢印'+bindings[e.code]:e.code==='Space'?'スペース':e.code.slice(3);
+  if(!e.repeat)change(e.code,bindings[e.code],'キー '+name,true);
+});
+window.addEventListener('keyup',e=>change(e.code,null,null,false));
+for(const b of keys){
+  b.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();b.setPointerCapture(e.pointerId);
+    change('p'+e.pointerId,b.dataset.key,(e.pointerType==='touch'?'タッチ ':'画面 ')+b.textContent,true);
+  };
+  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>change('p'+e.pointerId,null,null,false,performance.now(),e.type==='pointerup'?'離した':'中断');
+  b.oncontextmenu=e=>e.preventDefault();
+}
+let paused=false;
+window.addEventListener('blur',()=>{paused=true;releaseAll()});
+window.addEventListener('focus',()=>paused=false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll()});
+function pads(t){
+  if(paused||document.hidden)return;
+  let list;
+  try{list=navigator.getGamepads?.()}catch{}
+  const pad=list&&Array.from(list).find(p=>p&&p.connected);
+  function sample(id,key,label,down){
+    if(!down)blocked.delete(id);
+    if(!blocked.has(id))change(id,key,label,down,t,pad?'離した':'切断');
+  }
+  batch=[];
+  const axis=pad?.axes||[],stick=[false,axis[1]<-.5,axis[1]>.5,axis[0]<-.5,axis[0]>.5];
+  ['跳','上','下','左','右'].forEach((key,i)=>{
+    const button=[0,12,13,14,15][i];
+    sample('b'+button,key,'パッド '+(i?key:'ジャンプ'),!!pad?.buttons[button]?.pressed);
+    if(i)sample('s'+i,key,'スティック '+key,stick[i]);
+  });
+  const actions=batch;batch=null;actions.forEach(record);
+  show('pad',!list?'この環境ではパッドを読めません。':blocked.size?'パッドのボタンやスティックを一度戻してください。':pad?'パッド接続中。十字・左スティック・ボタン0で操作。':'パッドは接続後にボタンを押してください。');
+}
+function show(id,s){if($(id).textContent!==s)$(id).textContent=s}
+function report(){
+  const t=performance.now();
+  return ['ゲームの操作テスト室　'+mode()+'。ジャンプ'+jumps+'回。'+describe()+'。',
+    ...(landing?[landing+'。']:[]),...(diagonal?['直近の斜め移動は'+diagonal+'。']:[]),
+    ...[...held.values()].map(v=>v.label+'を'+duration(v,t)+'押しています。'),
+    '記録（古い順・最新100件）',...historyRows.slice().reverse()].join('\n');
+}
+$('copy').onclick=async()=>{
+  const s=report(),version=revision;$('manual').hidden=true;
+  try{await navigator.clipboard.writeText(s);if(version===revision)$('notice').textContent='押した時点の結果をコピーしました。'}
+  catch{if(version!==revision)return;$('manual').value=s;$('manual').hidden=false;$('manual').select();$('notice').textContent='押した時点の文です。選んでコピーしてください。'}
+};
+const air=$('air').getContext('2d'),field=$('field').getContext('2d');
+function rect(c,color,...args){c.fillStyle=color;c.fillRect(...args)}
+const ink='#153f35',grass='#53936b',orange='#cd5124';
+const sprite=[
+ '..##..##....',
+ '..#w#.#w#...',
+ '..#wp##wp#..',
+ '..#wwwwww#..',
+ '.#wwwwwwww#.',
+ '.#wwww#w#w#.',
+ '..#wwwwwww##',
+ '..#ooooooo#.',
+ '##owwwww#...',
+ '#wwwwwwww#..',
+ '.##ww##ww#..',
+ '...##..##...'
+];
+function rabbit(c,x,y,size,left,step){
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(left?-size:size,size);
+  sprite.forEach((row,j)=>[...row].forEach((a,i)=>{
+    if(a!=='.')rect(c,({'#':ink,w:'#fffdf1',p:'#f6b088',o:orange})[a],i-6+(step&&j>=10?(i<6?-1:1):0),j-6,1,1);
+  }));c.restore();
+}
+function draw(t,m){
+  rect(air,'#ddecdf',0,0,240,160);
+  for(const [a,b] of [[18,35],[152,21],[197,55]]){
+    rect(air,'#fffdf3',a,b,36,5);rect(air,'#fffdf3',a+8,b-6,18,7);
+  }
+  for(let i=0;i<240;i+=8){
+    const h=Math.round(4*Math.sin(i/29)+Math.cos(i/16))*4;
+    rect(air,'#b2d5bc',i,96-h,8,64);
+    rect(air,'#86ba98',i,114+Math.round(Math.cos(i/23)*3)*4,8,60);
+  }
+  rect(air,grass,0,130,240,30);rect(air,ink,0,130,240,3);
+  for(let i=3;i<240;i+=19)rect(air,'#b2d5bc',i,137+(i%7)*2,6,2);
+  for(const a of [22,41,184,209]){
+    rect(air,ink,a,118,2,12);rect(air,'#fffdf1',a-4,115,10,5);rect(air,orange,a-1,116,4,3);
+  }
+  const u=start===null?0:(t-start)/720;
+  rabbit(air,120,112-304*u*(1-u),3,false,u>0);
+  rect(field,'#e0ede5',0,0,240,160);
+  for(let i=0;i<240;i+=20)rect(field,'#c2d9ca',i,0,1,160);
+  for(let i=0;i<160;i+=20)rect(field,'#c2d9ca',0,i,240,1);
+  for(const [a,b] of [[20,30],[199,16],[41,129],[212,118]]){
+    rect(field,grass,a,b,3,7);rect(field,grass,a+5,b-3,3,10);rect(field,grass,a+10,b+1,3,6);
+  }
+  for(const p of trail)rect(field,orange,Math.round(p.x)-2,Math.round(p.y)-2,4,4);
+  for(const a of [x-240,x,x+240])for(const b of [y-160,y,y+160])
+    if(a>-16&&a<256&&b>-16&&b<176)rabbit(field,a,b,2,m.dx<0,m.rate&&Math.floor(t/100)%2);
+}
+function frame(){
+  const t=performance.now();
+  advance(t);pads(t);
+  for(const v of held.values())if(!v.long&&t>v.time){v.long=true;record(v.label+' 長押し中')}
+  const m=movement();
+  show('count',jumps+'回・'+(start===null?'地上':'空中'));
+  show('landing',landing||'1秒押してみよう');
+  show('diagonal',diagonal?'直近の斜め　'+diagonal:'右と上を同時に押そう');
+  show('speed',m.name+'　'+m.rate.toFixed(2)+'倍');
+  show('vector',Math.round(m.rate*100)+'px/秒 ('+m.dx.toFixed(2)+', '+m.dy.toFixed(2)+')');
+  for(const b of keys){
+    const state=String(active(b.dataset.key));
+    if(b.getAttribute('aria-pressed')!==state)b.setAttribute('aria-pressed',state);
+  }
+  show('live',held.size?(held.size>1?'同時押し　':'押している間　')+[...held.values()].map(v=>v.label+' '+duration(v,t)).join(' ＋ '):'入力待ち');
+  if(start!==null||m.rate||trail.length||dirty)draw(t,m);
+  dirty=start!==null||!!m.rate||!!trail.length;requestAnimationFrame(frame);
+}
+window.render_game_to_text=()=>JSON.stringify({mode:mode(),jumps,landing,diagonal,airborne:start!==null,x,y,axes:'左上が原点。右と下が正',movement:movement(),input:$('live').textContent});
+let dirty=true;reset(false,true);frame();
+</script>
+</html>

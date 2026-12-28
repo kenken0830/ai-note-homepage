@@ -6,6 +6,34 @@ type Item = { href: string; image: string; title: string; text: string; alt: str
 const items: { ja: Item[]; en: Item[] } = {
   en: [
     {
+      href: "/en/play/fox-hat-bluff",
+      image: "/fox-hat-bluff/og.jpg",
+      title: "Fox Hat Bluff",
+      text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",
+      alt: "A fox magician holding two hats",
+    },
+    {
+      href: "/en/play/rice-ball-roll",
+      image: "/rice-ball-roll/og.jpg",
+      title: "Rice Ball Roll",
+      text: "One button. Jump the spikes and roll as many slopes as you can.",
+      alt: "A rice ball with a face jumping a red spike",
+    },
+    {
+      href: "/en/play/pop-the-flock",
+      image: "/pop-the-flock/og.jpg",
+      title: "Pop the Flock",
+      text: "Pop groups of bubbles on a woolly sheep for 30 seconds. The order you pop them in changes your score.",
+      alt: "A sheep covered in pink and blue bubbles",
+    },
+    {
+      href: "/en/play/star-fishing",
+      image: "/star-fishing/og.jpg",
+      title: "Star Fishing",
+      text: "A cat in a boat, a ring under the sea, and 15 stars in 30 seconds. Tap when one is in the middle.",
+      alt: "A cat fishing for a star from a small boat",
+    },
+    {
       href: "/en/what-if",
       image: "/what-if/watermelon-sun/og.jpg",
       title: "What if?",
@@ -21,6 +49,34 @@ const items: { ja: Item[]; en: Item[] } = {
     },
   ],
   ja: [
+    {
+      href: "/play/fox-hat-bluff",
+      image: "/fox-hat-bluff/og.jpg",
+      title: "キツネの手品",
+      text: "帽子にかくれたひよこを目で追うゲーム。キツネの目は、あてになりません。",
+      alt: "2つの帽子を持ったキツネの手品師",
+    },
+    {
+      href: "/play/rice-ball-roll",
+      image: "/rice-ball-roll/og.jpg",
+      title: "おにぎり坂",
+      text: "ボタンは1つ。トゲをとび越えて、何番目の坂まで行けますか。",
+      alt: "赤いトゲをとび越えるおにぎり",
+    },
+    {
+      href: "/play/pop-the-flock",
+      image: "/pop-the-flock/og.jpg",
+      title: "泡ひつじ",
+      text: "ひつじの泡を、同じ色でまとめて割る30秒のパズル。割る順番で点が変わります。",
+      alt: "桃色と水色の泡がついたひつじ",
+    },
+    {
+      href: "/play/star-fishing",
+      image: "/star-fishing/og.jpg",
+      title: "星つり夜ふかし",
+      text: "海を泳ぐ星を、輪のまん中で釣る30秒のゲーム。日替わりの色の星がまざっています。",
+      alt: "小さな船から星を釣るねこ",
+    },
     {
       href: "/en/what-if",
       image: "/what-if/watermelon-sun/og.jpg",

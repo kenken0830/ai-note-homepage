@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Game input lab: jump and diagonal speed, before and after the fix</title><meta name="description" content="Feel two common game bugs before and after the fix: a held jump button that repeats, and diagonal movement that is 1.41 times too fast. Free, no sign-up."><link rel="canonical" href="https://www.ai-compass-journal.com/en/tools/input-lab">
+<link rel="alternate" hreflang="en" href="https://www.ai-compass-journal.com/en/tools/input-lab"><link rel="alternate" hreflang="ja" href="https://www.ai-compass-journal.com/tools/input-lab"><link rel="alternate" hreflang="x-default" href="https://www.ai-compass-journal.com/en/tools/input-lab">
+<meta property="og:type" content="website"><meta property="og:title" content="Game input lab"><meta property="og:description" content="Feel two common game bugs before and after the fix: a held jump button that repeats, and diagonal movement that is 1.41 times too fast. Free, no sign-up."><meta property="og:url" content="https://www.ai-compass-journal.com/en/tools/input-lab"><meta property="og:image" content="https://www.ai-compass-journal.com/input-lab/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#faf9f4">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#163931;font:15px/1.6 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:26px 4%}
+header,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:15px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,3vw,32px);letter-spacing:.04em}h2{font-size:18px}
+small,footer,p{font-size:13px;color:#48615c}
+article{display:grid;grid-template-columns:1.65fr 1fr;gap:4%;margin:24px 0}
+section,aside,figure{min-width:0}
+button,textarea{font:inherit;color:inherit;border:1px solid #829991;border-radius:5px;background:white;padding:8px 13px}
+button{cursor:pointer;font-weight:bold;min-height:44px}
+button:hover{background:#e0eee5}button[aria-pressed=true],#copy{background:#154c3e;color:white;border-color:#154c3e}
+button:focus-visible{outline:3px solid #b84b22;outline-offset:2px}
+nav{justify-content:flex-start;margin-bottom:16px}nav small{margin-left:auto}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+canvas{display:block;width:100%;background:#dfede5;margin:7px 0;image-rendering:pixelated}
+figcaption{font-size:14px}strong{color:#12604a}
+#landing,#diagonal{display:block;color:#933916;font-weight:bold;min-height:1.6em}
+#vector{overflow-wrap:anywhere}
+.controls{margin:18px 0 12px;justify-content:space-evenly;background:#e7ebe5;padding:14px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cross{display:grid;grid-template-columns:repeat(3,50px);gap:3px}
+.controls button{height:48px;touch-action:none;font-size:14px;padding:0}
+.cross button:first-child,.cross button:last-child{grid-column:2}
+.cross button:nth-child(2){grid-column:1}
+.cross button:nth-child(3){grid-column:3}
+#jump{width:98px;height:98px;border-radius:50%;font-size:15px;border:2px solid #154c3e}
+.controls button[aria-pressed=true]{background:#ad431d;border-color:#ad431d;transform:translateY(2px)}
+#live{min-height:66px;font-weight:bold;padding:9px 0;overflow-wrap:anywhere}
+#live small{display:block;font-weight:400}
+aside .row{border-bottom:1px solid #afc2b9;padding-bottom:10px}
+#clear{font-size:13px}
+#log{height:300px;overflow:auto;margin:8px 0 14px;font-size:14px;overflow-wrap:anywhere}
+#log div{padding:7px 0;border-bottom:1px solid #ced8d1}
+#log small{display:block}#copy{width:100%}textarea{width:100%;height:160px}
+footer{border-top:1px solid #afc2b9;padding:12px 0}
+@media(max-width:800px){
+main{padding:14px 4%}article{display:block;margin:14px 0}header{gap:2px;padding-bottom:10px}
+nav{margin-bottom:10px}nav small{font-size:12px}nav button{padding:6px 9px}
+.scenes{gap:8px}h2{font-size:16px}figcaption{font-size:13px}
+.controls{margin:12px 0;padding:9px 0}aside{margin-top:16px}#log{height:220px}
+}
+h1{letter-spacing:0}button,small,figure,section,aside{min-width:0}main{overflow-wrap:anywhere}button{overflow-wrap:normal}
+#compare{border-left:3px solid #12604a;padding-left:10px;margin:10px 0;white-space:pre-line;font-size:14px;font-weight:bold}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:2px 14px;height:48px;font-size:15px;line-height:1.4}.bar a{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.2em}main{padding-top:10px}.about{max-width:1160px;margin:0 auto;padding:0 4% 40px}.about p{font-size:16px;line-height:1.7;color:inherit;max-width:680px;margin:0 0 .9em}.about h2{margin:0 0 .4em;font-size:20px}
+</style>
+<nav class="bar" aria-label="Menu"><a href="/en">Home</a><a href="/tools/input-lab" lang="ja">日本語</a></nav>
+<main>
+<header><h1>Game input lab</h1><small>The log stays on this page.</small></header>
+<article>
+<section aria-label="Live demos">
+<nav aria-label="Input rules"><button id="before" aria-pressed="true">Before</button><button id="after" aria-pressed="false">After</button><small>Switch to start a new run. Reset all clears both runs.</small></nav>
+<div class="scenes">
+<figure><h2>Hold to jump</h2><canvas id="air" width="240" height="160" aria-label="Rabbit jumping on grass"></canvas>
+<figcaption><strong id="count"></strong><p id="rule"></p><p id="landing"></p></figcaption></figure>
+<figure><h2>Diagonal speed</h2><canvas id="field" width="240" height="160" aria-label="Rabbit running on a grid"></canvas>
+<figcaption><strong id="speed"></strong><p id="vector"></p><p id="diagonal"></p></figcaption></figure>
+</div>
+<div class="controls">
+<div class="cross"><button data-key="Up">Up</button><button data-key="Left">Left</button><button data-key="Right">Right</button><button data-key="Down">Down</button></div>
+<button id="jump" data-key="Jump">Jump</button>
+</div>
+<p>1. Hold Jump or Space for a second. Release it.</p>
+<p>2. Hold Right and press Up. Release Up, then Right.</p>
+<p>Select After and repeat both tests.</p>
+<div id="compare" aria-live="polite"></div>
+<p>Use arrow keys, WASD or the buttons.</p>
+<p id="pad"></p>
+</section>
+<aside><div class="row"><h2>Input log</h2><button id="clear">Reset all</button></div>
+<div id="live"></div>
+<small>Latest 100 events, newest first. Times are in milliseconds.<br>Held means the input was still down at the next check.</small>
+<div id="log" tabindex="0" aria-label="Input history"></div>
+<button id="copy">Copy results</button>
+<p id="notice" role="status"></p><textarea hidden readonly id="manual" aria-label="Results to copy"></textarea>
+</aside>
+</article>
+<footer>Before, each axis runs at 100 px/s. After, diagonal speed is also 100 px/s.<br>
+Pairs show horizontal and vertical values. Right and down are positive.<br>
+Times show when this page received each input.</footer>
+</main>
+<div class="about"><h2>The two bugs</h2><p>If a game only asks “is jump down?”, holding the button makes the character bounce forever. Ask “was it pressed just now?” and one press gives one jump.</p><p>If a game adds horizontal and vertical movement separately, diagonals run 1.41 times too fast. Divide by the length of the combined direction and every direction moves at the same speed.</p><p>Switch between Before and After and repeat the same moves. The log records your keyboard, touch and gamepad input, and you can copy it into a bug report. Nothing is sent anywhere.</p><p>This page was made with AI.</p></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const keys=[...document.querySelectorAll('[data-key]')];
+const held=new Map(), historyRows=[];
+const blocked=new Set();
+let batch=null,landing='',diagonal='',revision=0;
+let fixed=false, jumps=0, start=null, x=120,y=80,last=performance.now(),trail=[];
+const active=k=>[...held.values()].some(v=>v.key===k);
+const mode=()=>fixed?'After':'Before';
+function movement(){
+  const dx=+active('Right')-active('Left'),dy=+active('Down')-active('Up');
+  const length=Math.hypot(dx,dy), scale=fixed?Math.max(1,length):1;
+  return {dx:dx/scale,dy:dy/scale,rate:length/scale,
+    name:(dx>0?'Right':dx<0?'Left':'')+(dx&&dy?' + ':'')+(dy>0?'Down':dy<0?'Up':'')||'Idle'};
+}
+function describe(){
+  const m=movement();
+  return m.name+' '+m.rate.toFixed(2)+'× ('+m.dx.toFixed(2)+', '+m.dy.toFixed(2)+')';
+}
+function stamp(){
+  const d=new Date();
+  return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')+'.'+String(d.getMilliseconds()).padStart(3,'0');
+}
+const duration=(v,t)=>Math.round(t-v.time)+'ms';
+const trials=new Map();
+function compare(){
+ show('compare',['Before','After'].map(key=>key+' · '+(trials.get(key)||'Try both tests')).join('\n'));
+}
+function record(action){
+  if(batch){batch.push(action);return}
+  revision++;
+  $('manual').hidden=true;$('manual').value='';$('notice').textContent='';
+  const m=movement();
+  if(m.dx && m.dy)diagonal=m.name+' '+m.rate.toFixed(2)+'×';
+  if(action!=='Mode changed'){
+    trials.set(mode(),'Jumps '+jumps+' · '+(diagonal||'Try Right + Up'));
+    compare();
+  }
+  const names=[...held.values()].map(v=>v.label);
+  const detail=(names.length>1?'Together '+names.join('+')+' / ':'')+describe()+' / '+'Jumps '+jumps+'';
+  const title=stamp()+'  '+mode()+'  '+action;
+  historyRows.unshift(title+'. '+detail+'. ');
+  const line=document.createElement('div'),sub=document.createElement('small');
+  line.textContent=title;sub.textContent=detail;line.append(sub);$('log').prepend(line);
+  if(historyRows.length>100){historyRows.pop();$('log').lastChild.remove()}
+}
+function leap(t){start=t;jumps++;record('Jump')}
+function advance(t){
+  const m=movement(),dt=(t-last)/1000;
+  if(m.rate && dt>0){
+    trail.push({x,y,t});
+    x=(x+m.dx*100*dt%240+240)%240;y=(y+m.dy*100*dt%160+160)%160;
+  }
+  last=t;
+  while(trail.length && trail[0].t<t-500)trail.shift();
+  if(start!==null && t-start>=720){
+    start=null;
+    const repeat=!fixed && active('Jump');
+    const result=!active('Jump')?'Released and landed':repeat?'Jumped again on landing':'Landed without another jump';
+    if(!landing||active('Jump'))landing=result;
+    record(result);
+    if(repeat)leap(t);
+  }
+}
+function change(id,key,label,down,t=performance.now(),reason='released'){
+  if(held.has(id)===down)return;
+  advance(t);
+  if(down){
+    const edge=key==='Jump'&&!active('Jump');
+    held.set(id,{key,label,time:t,long:false});
+    record(label+' pressed');
+    if(edge && start===null){landing='';leap(t)}
+    else if(edge)record('Pressed again in midair');
+  }else{
+    const v=held.get(id);held.delete(id);
+    record(v.label+' '+reason+' '+duration(v,t));
+  }
+}
+function releaseAll(){
+  const t=performance.now();
+  for(const id of held.keys()){
+    if(/^[bs]\d+$/.test(id))blocked.add(id);
+    change(id,null,null,false,t,'Interrupted');
+  }
+}
+function reset(after,clear){
+  releaseAll();dirty=true;fixed=after;jumps=0;start=null;x=120;y=80;trail=[];
+  if(clear){trials.clear();compare()}
+  revision++;landing='';diagonal='';
+  if(clear){historyRows.length=0;$('log').replaceChildren();$('manual').value='';$('manual').hidden=true;$('notice').textContent=''}
+  else record('Mode changed');
+  $('before').setAttribute('aria-pressed',!fixed);$('after').setAttribute('aria-pressed',fixed);
+  $('rule').textContent=fixed?'Press on the ground to jump':'Hold to jump again on landing';
+}
+$('before').onclick=()=>{if(fixed)reset(false,false)};
+$('after').onclick=()=>{if(!fixed)reset(true,false)};
+$('clear').onclick=()=>reset(fixed,true);
+const bindings={ArrowUp:'Up',KeyW:'Up',ArrowDown:'Down',KeyS:'Down',ArrowLeft:'Left',KeyA:'Left',ArrowRight:'Right',KeyD:'Right',Space:'Jump'};
+window.addEventListener('keydown',e=>{
+  if(!bindings[e.code]||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.target===$('manual'))return;
+  e.preventDefault();
+  const name=e.code.startsWith('Arrow')?'Arrow '+bindings[e.code]:e.code==='Space'?'Space':e.code.slice(3);
+  if(!e.repeat)change(e.code,bindings[e.code],'Key '+name,true);
+});
+window.addEventListener('keyup',e=>change(e.code,null,null,false));
+for(const b of keys){
+  b.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();b.setPointerCapture(e.pointerId);
+    change('p'+e.pointerId,b.dataset.key,(e.pointerType==='touch'?'Touch ':'Screen ')+b.textContent,true);
+  };
+  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>change('p'+e.pointerId,null,null,false,performance.now(),e.type==='pointerup'?'released':'Interrupted');
+  b.oncontextmenu=e=>e.preventDefault();
+}
+let paused=false;
+window.addEventListener('blur',()=>{paused=true;releaseAll()});
+window.addEventListener('focus',()=>paused=false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAll()});
+function pads(t){
+  if(paused||document.hidden)return;
+  let list;
+  try{list=navigator.getGamepads?.()}catch{}
+  const pad=list&&Array.from(list).find(p=>p&&p.connected);
+  function sample(id,key,label,down){
+    if(!down)blocked.delete(id);
+    if(!blocked.has(id))change(id,key,label,down,t,pad?'released':'Disconnected');
+  }
+  batch=[];
+  const axis=pad?.axes||[],stick=[false,axis[1]<-.5,axis[1]>.5,axis[0]<-.5,axis[0]>.5];
+  ['Jump','Up','Down','Left','Right'].forEach((key,i)=>{
+    const button=[0,12,13,14,15][i];
+    sample('b'+button,key,'Pad '+(i?key:'Jump'),!!pad?.buttons[button]?.pressed);
+    if(i)sample('s'+i,key,'Stick '+key,stick[i]);
+  });
+  const actions=batch;batch=null;actions.forEach(record);
+  show('pad',!list?'Gamepad unavailable.':blocked.size?'Release the buttons and center the stick.':pad?'Gamepad ready. Use the D-pad, left stick or button 0.':'Connect a gamepad and press a button.');
+}
+function show(id,s){if($(id).textContent!==s)$(id).textContent=s}
+function report(){
+  const t=performance.now();
+  return ['Game input lab  '+mode()+'. Jumps '+jumps+'. '+describe()+'. ',
+    ...(landing?[landing+'. ']:[]),...(diagonal?['Last diagonal '+diagonal+'. ']:[]),
+    ...[...held.values()].map(v=>v.label+' held for '+duration(v,t)+'.'),
+    $('compare').textContent,'Log (latest 100, oldest first)',...historyRows.slice().reverse()].join('\n');
+}
+$('copy').onclick=async()=>{
+  const s=report(),version=revision;$('manual').hidden=true;
+  try{await navigator.clipboard.writeText(s);if(version===revision)$('notice').textContent='Results copied.'}
+  catch{if(version!==revision)return;$('manual').value=s;$('manual').hidden=false;$('manual').select();$('notice').textContent='Select and copy this snapshot.'}
+};
+const air=$('air').getContext('2d'),field=$('field').getContext('2d');
+function rect(c,color,...args){c.fillStyle=color;c.fillRect(...args)}
+const ink='#153f35',grass='#53936b',orange='#cd5124';
+const sprite=[
+ '..##..##....',
+ '..#w#.#w#...',
+ '..#wp##wp#..',
+ '..#wwwwww#..',
+ '.#wwwwwwww#.',
+ '.#wwww#w#w#.',
+ '..#wwwwwww##',
+ '..#ooooooo#.',
+ '##owwwww#...',
+ '#wwwwwwww#..',
+ '.##ww##ww#..',
+ '...##..##...'
+];
+function rabbit(c,x,y,size,left,step){
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(left?-size:size,size);
+  sprite.forEach((row,j)=>[...row].forEach((a,i)=>{
+    if(a!=='.')rect(c,({'#':ink,w:'#fffdf1',p:'#f6b088',o:orange})[a],i-6+(step&&j>=10?(i<6?-1:1):0),j-6,1,1);
+  }));c.restore();
+}
+function draw(t,m){
+  rect(air,'#ddecdf',0,0,240,160);
+  for(const [a,b] of [[18,35],[152,21],[197,55]]){
+    rect(air,'#fffdf3',a,b,36,5);rect(air,'#fffdf3',a+8,b-6,18,7);
+  }
+  for(let i=0;i<240;i+=8){
+    const h=Math.round(4*Math.sin(i/29)+Math.cos(i/16))*4;
+    rect(air,'#b2d5bc',i,96-h,8,64);
+    rect(air,'#86ba98',i,114+Math.round(Math.cos(i/23)*3)*4,8,60);
+  }
+  rect(air,grass,0,130,240,30);rect(air,ink,0,130,240,3);
+  for(let i=3;i<240;i+=19)rect(air,'#b2d5bc',i,137+(i%7)*2,6,2);
+  for(const a of [22,41,184,209]){
+    rect(air,ink,a,118,2,12);rect(air,'#fffdf1',a-4,115,10,5);rect(air,orange,a-1,116,4,3);
+  }
+  const u=start===null?0:(t-start)/720;
+  rabbit(air,120,112-304*u*(1-u),3,false,u>0);
+  rect(field,'#e0ede5',0,0,240,160);
+  for(let i=0;i<240;i+=20)rect(field,'#c2d9ca',i,0,1,160);
+  for(let i=0;i<160;i+=20)rect(field,'#c2d9ca',0,i,240,1);
+  for(const [a,b] of [[20,30],[199,16],[41,129],[212,118]]){
+    rect(field,grass,a,b,3,7);rect(field,grass,a+5,b-3,3,10);rect(field,grass,a+10,b+1,3,6);
+  }
+  for(const p of trail)rect(field,orange,Math.round(p.x)-2,Math.round(p.y)-2,4,4);
+  for(const a of [x-240,x,x+240])for(const b of [y-160,y,y+160])
+    if(a>-16&&a<256&&b>-16&&b<176)rabbit(field,a,b,2,m.dx<0,m.rate&&Math.floor(t/100)%2);
+}
+function frame(){
+  const t=performance.now();
+  advance(t);pads(t);
+  for(const v of held.values())if(!v.long&&t>v.time){v.long=true;record(v.label+' held')}
+  const m=movement();
+  show('count','Jumps '+jumps+' · '+(start===null?'Grounded':'Airborne'));
+  show('landing',landing||'Hold Jump for one second');
+  show('diagonal',diagonal?'Last diagonal  '+diagonal:'Hold Right and Up');
+  show('speed',m.name+'  '+m.rate.toFixed(2)+'×');
+  show('vector',Math.round(m.rate*100)+'px/s ('+m.dx.toFixed(2)+', '+m.dy.toFixed(2)+')');
+  for(const b of keys){
+    const state=String(active(b.dataset.key));
+    if(b.getAttribute('aria-pressed')!==state)b.setAttribute('aria-pressed',state);
+  }
+  show('live',held.size?(held.size>1?'Together  ':'Holding  ')+[...held.values()].map(v=>v.label+' '+duration(v,t)).join(' + '):'Waiting for input');
+  if(start!==null||m.rate||trail.length||dirty)draw(t,m);
+  dirty=start!==null||!!m.rate||!!trail.length;requestAnimationFrame(frame);
+}
+window.render_game_to_text=()=>JSON.stringify({mode:mode(),jumps,landing,diagonal,airborne:start!==null,x,y,axes:'Origin at top left. Right and down are positive.',movement:movement(),input:$('live').textContent});
+let dirty=true;reset(false,true);frame();
+</script>
+</html>
