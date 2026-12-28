@@ -48,6 +48,8 @@ const ROUTE_CONFIG: Record<
   "/en/tools/product-photo": { priority: 0.7, changeFrequency: "monthly" },
   "/en/tools/card-check": { priority: 0.7, changeFrequency: "monthly" },
   "/en/works": { priority: 0.8, changeFrequency: "weekly" },
+  "/en/works/street-walks": { priority: 0.8, changeFrequency: "monthly" },
+  "/works/street-walks": { priority: 0.8, changeFrequency: "monthly" },
   "/en/works/yorube": { priority: 0.8, changeFrequency: "weekly" },
   "/works/yorube": {priority:0.8,changeFrequency:"weekly"},
   "/tools?lang=en": {priority:0.8,changeFrequency:"weekly"},

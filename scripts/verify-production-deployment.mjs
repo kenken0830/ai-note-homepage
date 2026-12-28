@@ -348,6 +348,8 @@ async function verifyOnce() {
   const englishLocations = sitemapLocations.filter((url) => url.startsWith(canonicalOrigin + "/en"));
   // 画像を端末の中だけで調べる無料の道具
   englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
+  // ブラウザで歩ける4つの街
+  englishPages.push("/en/works/street-walks");
   if (englishLocations.length !== englishPages.length) {
     throw checkError("/sitemap.xml", "SITEMAP_EN_COUNT", englishPages.length, englishLocations.length);
   }

@@ -1,4 +1,5 @@
 import { PlayableWorks } from "@/components/PlayableWorks";
+import { StreetWalksBand } from "@/components/StreetWalksPage";
 import { Section } from "@/components/Section";
 import { Studio } from "@/components/Studio";
 
@@ -16,6 +17,9 @@ export default function Page() {
   return (
     <main>
       <Studio works en />
+      <Section tone="soft">
+        <StreetWalksBand locale="en" />
+      </Section>
       <Section>
         <h2 className="text-3xl font-semibold text-stone-950">Games and 3D props</h2>
         <p className="mt-3 max-w-3xl leading-8 text-stone-600">Two games you can play on Roblox now, and a set of props for VRChat.</p>

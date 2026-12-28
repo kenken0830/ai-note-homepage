@@ -70,6 +70,11 @@ export const englishPages: EnglishPage[] = [
     text: "Compare a made-up draft with its source, choose what to fix, and see the reasons. Free, no sign-up.",
   },
   {
+    href: "/en/works/street-walks",
+    title: "Street Walks",
+    text: "Four small made-up streets you can walk in your browser. Go into the shops and pick things up.",
+  },
+  {
     href: "/en/works/yorube",
     title: "Yorube Mart kit",
     text: "What the FBX files include, what they leave out, and a layout sketch to try.",

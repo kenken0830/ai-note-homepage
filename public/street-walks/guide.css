@@ -1,0 +1,25 @@
+#guide{position:fixed;inset:0;z-index:2;pointer-events:none;color:#fff8e4;font:600 15px/1.35 Arial,'Yu Gothic',sans-serif;text-align:center;text-shadow:0 1px 5px #000c}
+#guide p{position:absolute;margin:0;transition:opacity .35s}
+#guide p.done{opacity:0}
+#guide svg{display:block;margin:0 auto 8px;width:98px;height:98px;color:inherit;overflow:visible}
+#guide .walkTip{bottom:24%;left:9%;width:98px}
+#guide .lookTip{bottom:24%;right:9%;width:98px}
+#guide .walkTip span,#guide .lookTip span{position:absolute;bottom:108px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#101d20e0;border-radius:20px;padding:7px 13px}
+#guide .walkTip svg,#guide .lookTip svg{margin:0}
+#guide .walkTip svg{animation:guideUp 1.5s ease-in-out infinite}
+#guide .lookTip svg{animation:guideSide 1.8s ease-in-out infinite}
+@keyframes guideUp{50%{transform:translateY(-14px)}}
+@keyframes guideSide{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+#guide.keys p{bottom:18%;width:auto;background:#101d20e0;border-radius:14px;padding:14px 20px;min-width:190px}
+#guide.keys .walkTip{left:auto;right:calc(50% + 10px)}
+#guide.keys .lookTip{right:auto;left:calc(50% + 10px)}
+#guide.keys span{position:static;transform:none;background:none;padding:0;display:block}
+#guide.keys svg{height:64px;margin:0 auto 10px;animation:none}
+#wait{position:fixed;inset:0;z-index:3;display:grid;place-content:center;margin:0;background:#1b2d31;color:#fff8e4;text-align:center;font:18px/1.7 Georgia,serif}
+#stop{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#122322;color:#fff8e4;text-align:center;font:17px/1.6 Arial,'Yu Gothic',sans-serif}
+#stop p{margin:0;max-width:30em}
+#stop button,#stop a{color:inherit;font:inherit;background:none;border:1px solid;border-radius:30px;padding:11px 20px;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffd15c!important;outline-offset:3px}
+@media(max-height:480px){#guide .walkTip,#guide .lookTip{bottom:22%}}
+@media(prefers-reduced-motion:reduce){#guide svg{animation:none!important}}
+.inside #guide,.shelf #guide,.detail #guide{display:none}

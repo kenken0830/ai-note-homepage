@@ -172,6 +172,8 @@ const englishLocations = [...builtSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => match[1]).filter((url) => url.startsWith(canonicalOrigin + "/en"));
 // 画像を端末の中だけで調べる無料の道具
 englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
+// ブラウザで歩ける4つの街
+englishPages.push("/en/works/street-walks");
 requireCondition(englishLocations.length === englishPages.length, "SITEMAP_EN_COUNT", `expected ${englishPages.length} English routes`);
 for (const route of englishPages) {
   const url = canonicalOrigin + route;

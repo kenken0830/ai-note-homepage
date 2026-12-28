@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Street Walks | Four made-up streets you can walk in your browser</title>
+<meta name="description" content="A morning bakery, a night market, a dusk lane in Japan and a snowy bookshop. Walk around and pick things up. Works on phones and computers.">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Street Walks"><meta property="og:description" content="Four made-up 3D streets you can walk in your browser."><meta property="og:url" content="https://www.ai-compass-journal.com/en/works/street-walks"><meta property="og:image" content="https://www.ai-compass-journal.com/works/street-walks/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="guide.css">
+<style>
+*{box-sizing:border-box}body{background:#293c42;color:#fff8e4;margin:0;font:15px Arial,sans-serif;overflow:hidden}canvas,main,#hud{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+main{display:flex;flex-direction:column;justify-content:center;padding:6vw;background:#11242599;overflow:auto}
+header,footer{position:absolute;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between}header{top:5%}footer{bottom:5%;font-size:13px}
+b,small{font:bold 11px Arial;letter-spacing:.2em;text-transform:uppercase}b{display:flex;align-items:center;gap:14px}svg{width:35px;color:#ffd599}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;background:none;border:none;pointer-events:auto}button{border:1px solid #fff8;border-radius:30px;padding:10px 18px;background:#11242188}
+h1{font:normal clamp(48px,7vw,110px)/1 Georgia,serif;margin:0 0 5vh;letter-spacing:-.05em}html[lang=ja] h1{font:normal clamp(36px,5vw,78px) 'Yu Mincho',serif}
+nav{width:min(425px,88vw);border-top:1px solid #fff7;max-height:48vh;overflow:auto}nav a{display:flex;align-items:center;gap:14px;border-bottom:1px solid #fff7;padding:21px 4px;font:clamp(19px,2.1vw,30px) Georgia,serif;transition:.25s}
+small{color:#ffda9c;letter-spacing:.1em}nav small:last-of-type{margin-left:auto}nav a:hover,button:hover{background:#fff2;padding-left:14px}
+#hud{pointer-events:none;display:none}body.walk main{display:none}body.walk #hud{display:block}#hud header{top:15px;left:3%;right:3%}#hint{position:absolute;bottom:0;width:100%;padding:12px;background:#122322ed;text-align:center;line-height:1.5;font-size:14px}#hint strong,#hint span{display:block}#hint strong{font-size:16px}#hint button{background:#ffd599;color:#122322;border:0;font-weight:bold;margin:0 0 8px;max-width:100%}#hint button:hover{background:#ffe6bf;padding-left:18px}footer a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:8px 0 8px 12px}
+#pad{display:none;position:absolute;bottom:24%;left:9%;width:98px;height:98px;border:2px solid #fff9;border-radius:100%;background:#0002}i{position:absolute;inset:30px;background:#fff9;border-radius:100%}
+@media(pointer:coarse){#pad{display:block}.inside #pad{display:none}}
+@media(max-width:650px){main{background:#102221aa;justify-content:flex-end;padding-bottom:16vh}nav a{gap:7px;font-size:17px}nav small{letter-spacing:0;white-space:nowrap}nav a{padding:16px 0}#hint{font-size:13px}#hint strong{font-size:15px}h1{margin-bottom:4vh}}
+@media(max-height:480px){main{justify-content:center;padding:0 6vw}nav a{padding:9px}h1,html[lang=ja] h1{font-size:32px;margin-bottom:10px}header{top:2%}footer{bottom:2%}#hud header{top:4px}button{padding:7px 12px}}
+@media(max-height:440px){nav a{padding:5px 2px;font-size:18px}nav{max-height:43vh}}
+
+#book{border:0;background:#fcf4de;color:#193e40;width:min(92vw,430px);padding:20px;text-align:center;max-height:92dvh}
+#book::backdrop{background:#10202ac9}
+#book canvas{position:static;width:auto;max-width:100%;height:min(47dvh,390px);object-fit:contain}#book #item{width:100%;height:auto;max-height:44dvh;cursor:grab}#book small{color:#6a4a20;letter-spacing:0;text-transform:none;font:13px Arial}#book #sample{font-weight:bold}
+#book h2{font:normal 26px Georgia,serif;margin:12px 0;overflow-wrap:anywhere}
+#book p{margin:8px;overflow-wrap:anywhere}
+#book button{background:#193e40;color:white;padding:11px 18px;border:0;border-radius:30px;display:inline-block;margin:4px}
+#book [hidden]{display:none}
+#book[open] canvas{animation:lift .23s ease-out}
+@keyframes lift{from{transform:translateY(10%) rotate(-6deg)}}
+</style>
+<canvas id="view"></canvas><p id="wait">Opening the street…<br>街をひらいています</p><script>addEventListener('error',e=>{const w=document.getElementById('wait');if(w&&e.target.tagName==='SCRIPT')w.innerText='Part of the page did not load. Please reload.\n読み込めない所がありました。読み直してください。'},true)</script>
+<main><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="17"/><path d="M20 0V40M0 20H40M30 7L24 24 10 33 16 16Z"/><path d="M30 7L20 20 16 16Z" fill="currentColor"/></svg>Street Walks</b><button class="lang"></button></header>
+<h1></h1><nav></nav><footer><span id="made"></span><a id="about"></a></footer></main>
+<div id="hud"><header><button id="back"></button><button class="lang"></button></header><div id="pad"><i></i></div><div id="hint" role="status"><button id="take" hidden></button><strong id="goal"></strong><span id="how"></span></div></div>
+<script src="three.js"></script><script src="guide.js"></script><script src="cities.js"></script><script src="walk.js"></script><script src="scene.js"></script><script src="bakery.js"></script><script src="food.js"></script><script src="market.js"></script><dialog id="book" aria-labelledby="title"><canvas id="cover" width="480" height="672" hidden></canvas><canvas id="item" width="700" height="560" hidden></canvas><small id="spin"></small><h2 id="title"></h2><p id="about-item"></p><p id="sample"></p><button id="return" autofocus></button></dialog>
+<script src="shop_data.js"></script><script src="winter.js"></script><script src="app.js"></script><script src="hold.js"></script></html>
