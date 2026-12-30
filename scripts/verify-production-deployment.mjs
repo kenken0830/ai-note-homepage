@@ -355,6 +355,7 @@ async function verifyOnce() {
   // 画像を端末の中だけで調べる無料の道具
   englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
   // ブラウザで遊べる小さなゲームと、操作のテスト室
+  englishPages.push("/en/play/snow-drop");
   englishPages.push("/en/play/fox-hat-bluff", "/en/play/rice-ball-roll", "/en/play/pop-the-flock", "/en/play/star-fishing", "/en/tools/input-lab");
   // ブラウザで歩ける4つの街
   englishPages.push("/en/works/street-walks");

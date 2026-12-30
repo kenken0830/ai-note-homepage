@@ -75,6 +75,11 @@ export const englishPages: EnglishPage[] = [
     text: "Paste your notes and an AI draft. See which numbers, dates, links and names changed. Free, no sign-up.",
   },
   {
+    href: "/en/play/snow-drop",
+    title: "Snow Drop",
+    text: "Drop the snow off three roofs without burying anyone below. Clean streaks score double, then triple.",
+  },
+  {
     href: "/en/play/fox-hat-bluff",
     title: "Fox Hat Bluff",
     text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",

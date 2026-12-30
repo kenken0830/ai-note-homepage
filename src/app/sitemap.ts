@@ -47,6 +47,8 @@ const ROUTE_CONFIG: Record<
   "/en/ai-company": { priority: 0.8, changeFrequency: "weekly" },
   "/en/tools/product-photo": { priority: 0.7, changeFrequency: "monthly" },
   "/en/tools/card-check": { priority: 0.7, changeFrequency: "monthly" },
+  "/en/play/snow-drop": { priority: 0.7, changeFrequency: "monthly" },
+  "/play/snow-drop": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/rice-ball-roll": { priority: 0.7, changeFrequency: "monthly" },

@@ -6,6 +6,13 @@ type Item = { href: string; image: string; title: string; text: string; alt: str
 const items: { ja: Item[]; en: Item[] } = {
   en: [
     {
+      href: "/en/play/snow-drop",
+      image: "/snow-drop/og.jpg",
+      title: "Snow Drop",
+      text: "Drop the snow off three roofs without burying anyone below. Clean streaks score double, then triple.",
+      alt: "Three snowy roofs and a person walking below",
+    },
+    {
       href: "/en/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
       title: "Fox Hat Bluff",
@@ -49,6 +56,13 @@ const items: { ja: Item[]; en: Item[] } = {
     },
   ],
   ja: [
+    {
+      href: "/play/snow-drop",
+      image: "/snow-drop/og.jpg",
+      title: "屋根の雪おろし",
+      text: "3つの屋根の雪を、下を歩く人に当てないように落とす45秒のゲームです。",
+      alt: "雪のつもった3つの屋根と、下を歩く人",
+    },
     {
       href: "/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
