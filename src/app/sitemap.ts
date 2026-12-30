@@ -54,6 +54,7 @@ const ROUTE_CONFIG: Record<
   "/en/play/gold-knot": { priority: 0.7, changeFrequency: "monthly" },
   "/en/tools/draft-check": { priority: 0.7, changeFrequency: "monthly" },
   "/tools/draft-check": { priority: 0.7, changeFrequency: "monthly" },
+  "/print/ota-shogakukin": { priority: 0.6, changeFrequency: "monthly" },
   "/en/works": { priority: 0.8, changeFrequency: "weekly" },
   "/en/works/street-walks": { priority: 0.8, changeFrequency: "monthly" },
   "/works/street-walks": { priority: 0.8, changeFrequency: "monthly" },

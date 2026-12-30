@@ -10,7 +10,7 @@ import { fields } from "@/data/comparisonLibrary";
  * - 価格、実測値、更新日はここに書かない。各ページのデータを正とする。
  */
 
-export type JobKind = "手順" | "比較" | "記事" | "計算ツール" | "設定ツール" | "点検ツール";
+export type JobKind = "手順" | "比較" | "記事" | "計算ツール" | "設定ツール" | "点検ツール" | "印刷する紙";
 
 export type JobEntry = {
   id: string;
@@ -177,6 +177,13 @@ export const calculators: JobEntry[] = [
     gain: "3つの質問に答えると、平均の信頼区間・z検定・t検定のどれを使うかと理由が分かります。",
     href: "/tools/statistics-formula",
     kind: "計算ツール",
+  },
+  {
+    id: "ota-shogakukin",
+    job: "大田区の高校進学の奨学金と、入学金の日を並べる",
+    gain: "一人8万円の給付型奨学金（申込は1月8日まで）の要点と、学校に払う日を書く欄が、A4で1枚に入ります。無料で印刷できます。",
+    href: "/print/ota-shogakukin",
+    kind: "印刷する紙",
   },
 ];
 
