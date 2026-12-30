@@ -16,6 +16,12 @@ const attempts = Number(args.get("--attempts") || 40);
 const intervalMs = Number(args.get("--interval-ms") || 15000);
 const baseOrigin = new URL(baseUrl).origin;
 
+// Without the expected commit, an older deployment would pass every check below.
+if (!/^[0-9a-f]{40}$/.test(expectedSha)) {
+  console.error("PRODUCTION_NOT_VERIFIED: --expected-sha=<40 hex commit> is required");
+  process.exit(2);
+}
+
 const expectedPublishedUseCaseSlugs = new Set([
   "rewrite-friendly-text",
   "ai-tool-principle-map",

@@ -20,7 +20,9 @@ function holdItem(i){
   if(holding.item)holding.item.removeFromParent()
   const tilt=group(holding.scene,0,0,0);tilt.rotation.x=.32
   holding.item=tilt
-  const inner=group(tilt,0,0,0,-.28);night?dessert(inner,i):loaf(inner,i)
+  const inner=group(tilt,0,0,0,-.28)
+  if(night)dessert(inner,i)
+  else loaf(inner,i)
   drawHeld()
  }
  $('#book').showModal()
