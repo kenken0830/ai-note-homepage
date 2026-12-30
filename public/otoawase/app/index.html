@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; worker-src blob:; connect-src 'none'">
+<title data-en="Otoawase | Voice &amp; music">音あわせ ｜ 声と曲を合わせる</title><meta name="robots" content="noindex"><link rel="canonical" href="https://www.ai-compass-journal.com/tools/otoawase">
+<link rel="stylesheet" href="style.css">
+<header><h1><svg width="39" height="36" viewBox="0 0 39 36" aria-hidden="true"><path stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M4 15v6M12 7v22M20 3v30M28 11v14M36 16v4"/></svg><strong data-en="Otoawase">音あわせ</strong></h1><button id="lang" lang="en">English</button></header>
+<main>
+<h2 data-en="What kind of video are you making?">どんな動画に合わせますか？</h2>
+<p id="hint" data-en="No files needed. Tap to hear 8 seconds of a 30-second demo.">動画も曲も不要です。場面を押すと30秒の曲を8秒試聴できます。</p>
+<div class="tracks" id="tracks"><button id="pick0" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="white" d="M9 6.5v11L18 12Z"/></svg><strong data-en="Talks">解説・トーク</strong><svg class="sample" viewBox="0 0 144 24" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" d="M1 1v22M4 1v22M7 3v18M10 4v16M13 4v16M16 4v16M19 5v14M22 6v12M25 7v10M28 8v8M31 8v8M34 8v8M37 9v6M40 8v8M43 8v8M46 10v4M49 10v4M52 10v4M55 2v20M58 3v18M61 2v20M64 2v20M67 5v14M70 5v14M73 5v14M76 6v12M79 8v8M82 8v8M85 8v8M88 9v6M91 9v6M94 8v8M97 9v6M100 10v4M103 10v4M106 10v4M109 2v20M112 2v20M115 2v20M118 4v16M121 3v18M124 5v14M127 6v12M130 5v14M133 7v10M136 7v10M139 8v8M142 10v4"/></svg><small data-en="Soft chords · 80 BPM">やさしい和音 · 80 BPM</small></button>
+<button id="pick1" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="white" d="M9 6.5v11L18 12Z"/></svg><strong data-en="Cooking &amp; how-to">料理・手順</strong><svg class="sample" viewBox="0 0 144 24" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" d="M1 2v20M4 4v16M7 4v16M10 4v16M13 7v10M16 7v10M19 9v6M22 2v20M25 7v10M28 4v16M31 7v10M34 5v14M37 10v4M40 9v6M43 10v4M46 2v20M49 4v16M52 6v12M55 5v14M58 7v10M61 7v10M64 8v8M67 1v22M70 6v12M73 5v14M76 6v12M79 6v12M82 10v4M85 9v6M88 10v4M91 1v22M94 3v18M97 4v16M100 4v16M103 6v12M106 7v10M109 8v8M112 1v22M115 6v12M118 3v18M121 6v12M124 5v14M127 10v4M130 8v8M133 10v4M136 2v20M139 5v14M142 10v4"/></svg><small data-en="Wood taps · 96 BPM">軽い木の音 · 96 BPM</small></button>
+<button id="pick2" aria-pressed="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path fill="white" d="M9 6.5v11L18 12Z"/></svg><strong data-en="Product demos">商品紹介</strong><svg class="sample" viewBox="0 0 144 24" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" d="M1 3v18M4 6v12M7 5v14M10 6v12M13 3v18M16 4v16M19 4v16M22 6v12M25 5v14M28 5v14M31 6v12M34 4v16M37 1v22M40 1v22M43 4v16M46 3v18M49 4v16M52 4v16M55 5v14M58 5v14M61 5v14M64 6v12M67 6v12M70 8v8M73 4v16M76 1v22M79 2v20M82 4v16M85 1v22M88 5v14M91 3v18M94 6v12M97 5v14M100 5v14M103 7v10M106 6v12M109 6v12M112 5v14M115 1v22M118 2v20M121 3v18M124 5v14M127 7v10M130 3v18M133 6v12M136 4v16M139 6v12M142 8v8"/></svg><small data-en="Bright keys · 112 BPM">明るい鍵盤 · 112 BPM</small></button>
+</div>
+<div class="row audition"><strong id="choice" role="status"></strong><button id="halt" hidden data-en="Stop preview">試聴を止める</button></div>
+<p id="terms"></p>
+<details id="draft"><summary data-en="About the three demo tracks">デモの3曲について</summary>
+<p data-en="They are here so you can hear how the tool works. For a video you publish, add music you have permission to use.">この道具の動きを聞くための曲です。公開する動画には、使う許可のある曲を入れてください。</p></details>
+<details id="help"><summary data-en="No track or no sound?">曲がない・音が出ないとき</summary>
+<p id="noFile" data-en="No music file? Pick a scene above. You can listen without a video.">曲がなければ上の場面を選びます。動画なしでも聞けます。</p>
+<p data-en="Check media volume, tab mute and headphones. Tap the scene again. If needed, reopen in a browser that supports Web Audio.">端末の音量、タブの消音、イヤホンの接続を確認。もう一度、場面を押してください。直らない時はWeb Audio対応のブラウザーで開きます。</p>
+<p data-en="For silent video, choose a recording with speech. If a file fails, try a WAV.">動画が無音なら、声の入った録音を選びます。読めない時はWAVを試してください。</p></details>
+<h2 data-en="Add a video or voice recording">動画か声の録音を入れる</h2>
+<div class="pair">
+<label class="file"><span>01</span> <strong data-en="Voice or video">声・動画</strong><input id="voice" type="file" required accept="audio/*,video/*"><b id="vname"></b></label>
+<label class="file"><span>02</span> <strong data-en="Choose your own music">手元の曲を選ぶ</strong><input id="music" type="file" required accept="audio/*"><b id="mname"></b></label>
+</div>
+<p data-en="Mixing starts automatically on this device. Only audio is saved.">選ぶとこの端末で自動調整します。保存するのは音だけです。</p>
+<section>
+<div class="row"><strong id="state" role="status"></strong><output id="time">0:00 / 0:00</output></div>
+<canvas id="wave" width="1600" height="148" aria-label="仕上げた音の波形"></canvas>
+<input type="range" id="seek" min="0" max="1" step=".01" value="0" aria-label="再生位置" disabled>
+<div class="row" id="controls"><button id="before" data-en="Play original" disabled>調整前を聞く</button><button id="after" data-en="Play mix" disabled>仕上がりを聞く</button><button id="pause" data-en="Pause" disabled>一時停止</button><button id="tail" data-en="Last 5 sec" disabled>最後の5秒</button><button id="save" class="primary" data-en="Save WAV" disabled>WAVを保存</button></div>
+</section>
+<details><summary data-en="Adjust music">曲の音量と戻り方を調整</summary>
+<div class="settings">
+<label><strong data-en="Music level">曲の音量</strong><select id="level"><option value="-18" data-en="Soft (−18 dB)">小さめ（−18 dB）</option><option value="-9" selected data-en="Normal (−9 dB)">標準（−9 dB）</option><option value="0" data-en="Original">そのまま</option></select></label>
+<label><strong data-en="Lower during speech">声がある時に下げる量</strong><select id="depth"><option value="6" data-en="Light (6 dB)">少し（6 dB）</option><option value="12" selected data-en="Normal (12 dB)">標準（12 dB）</option><option value="18" data-en="Strong (18 dB)">大きく（18 dB）</option></select></label>
+<label><strong data-en="Return time">曲が戻る速さ</strong><select id="release"><option value=".25" data-en="Fast (0.25 s)">速い（0.25秒）</option><option value=".8" selected data-en="Normal (0.8 s)">標準（0.8秒）</option><option value="2" data-en="Slow (2 s)">ゆっくり（2秒）</option></select></label>
+</div>
+<p data-en="Short tracks loop to match the voice. Noise can also lower the music.">声に合わせて短い曲は繰り返します。雑音でも曲が下がります。</p>
+<p data-en="The mix targets −15 LUFS and fades out over the last five seconds.">全体を−15 LUFSに近づけます。最後の5秒で音が消えます。</p>
+</details>
+<details><summary data-en="Save a music use record">使った曲の控えを残す</summary>
+<form id="record"><div class="pair">
+<label><strong data-en="Track">曲名</strong><input id="song" required maxlength="80"></label>
+<label><strong data-en="Video">使った動画</strong><input id="movie" required maxlength="80"></label>
+<label><strong data-en="Source or URL">入手先やアドレス</strong><input id="origin" required maxlength="180"></label>
+<label><strong data-en="License">許可の種類</strong><input id="license" required maxlength="100"></label>
+<label><strong data-en="Date used">使った日</strong><input id="date" type="date" required></label>
+<div class="row"><button value="paper" class="primary" data-en="Save A4 PNG">A4画像を保存</button><button value="csv" data-en="Save CSV">CSVを保存</button></div>
+</div><p data-en="Check the license at the source. Entries disappear when you close this page.">許可は入手先で確かめてください。画面を閉じると入力は消えます。</p>
+</form></details></main><footer><p data-en="The three demo tracks are generated by code, with no outside recordings.">デモの3曲は計算で作った音で、ほかの人の録音は入っていません。</p><p><a href="/tools/otoawase" data-en="About this tool">この道具の説明へ戻る</a></p></footer>
+<script src="lang.js"></script><script src="audio.js"></script><script src="tracks.js"></script><script src="ui.js"></script></html>

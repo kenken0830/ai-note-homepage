@@ -57,6 +57,7 @@ const ROUTE_CONFIG: Record<
   "/play/star-fishing": { priority: 0.7, changeFrequency: "monthly" },
   "/en/tools/input-lab": { priority: 0.7, changeFrequency: "monthly" },
   "/tools/input-lab": { priority: 0.7, changeFrequency: "monthly" },
+  "/tools/otoawase": { priority: 0.7, changeFrequency: "monthly" },
   "/en/what-if": { priority: 0.8, changeFrequency: "monthly" },
   "/en/what-if/ocean-drain": { priority: 0.7, changeFrequency: "monthly" },
   "/en/what-if/paper-moon": { priority: 0.7, changeFrequency: "monthly" },

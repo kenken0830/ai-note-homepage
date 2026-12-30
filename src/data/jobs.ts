@@ -172,6 +172,13 @@ export const calculators: JobEntry[] = [
     kind: "計算ツール",
   },
   {
+    id: "otoawase",
+    job: "話している間だけ、曲を小さくする",
+    gain: "声の録音と曲を入れると、話し声に合わせて曲が下がります。できた音はWAVで保存できます。ファイルは外へ送りません。",
+    href: "/tools/otoawase",
+    kind: "計算ツール",
+  },
+  {
     id: "payment-check",
     job: "請求額と入金額を照らし合わせる",
     gain: "2列で貼ると、未入金・一部入金・入金済みと残額が分かります。入力は送信も保存もしません。",
