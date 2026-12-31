@@ -95,6 +95,11 @@ export const englishPages: EnglishPage[] = [
     text: "One space elephant points its trunk the wrong way. Find it to win more time.",
   },
   {
+    href: "/en/play/carry-chairs-quietly",
+    title: "Carry Chairs Quietly",
+    text: "Hold to tiptoe across a snoring giant with a chair on your head. Stop before the snore does.",
+  },
+  {
     href: "/en/play/fox-hat-bluff",
     title: "Fox Hat Bluff",
     text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",

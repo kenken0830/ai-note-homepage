@@ -34,6 +34,13 @@ const items: { ja: Item[]; en: Item[] } = {
       alt: "Four small elephants in space helmets",
     },
     {
+      href: "/en/play/carry-chairs-quietly",
+      image: "/carry-chairs-quietly/og.jpg",
+      title: "Carry Chairs Quietly",
+      text: "Hold to tiptoe across a snoring giant with a chair on your head. Stop before the snore does.",
+      alt: "A dormouse carrying an armchair over a sleeping giant",
+    },
+    {
       href: "/en/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
       title: "Fox Hat Bluff",
@@ -104,6 +111,13 @@ const items: { ja: Item[]; en: Item[] } = {
       title: "ゾウの鼻さがし",
       text: "宇宙の子ゾウの中から、鼻が反対を向いた1頭を探します。見つけると時間が増えます。",
       alt: "宇宙のヘルメットに入った4頭の子ゾウ",
+    },
+    {
+      href: "/play/carry-chairs-quietly",
+      image: "/carry-chairs-quietly/og_ja.jpg",
+      title: "そっと椅子運び",
+      text: "いびきをかく巨人の上を、椅子をかついで進みます。いびきが終わる前に止まってください。",
+      alt: "眠る巨人の上で椅子をかつぐヤマネ",
     },
     {
       href: "/play/fox-hat-bluff",
