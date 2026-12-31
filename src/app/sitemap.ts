@@ -49,6 +49,8 @@ const ROUTE_CONFIG: Record<
   "/en/tools/card-check": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/snow-drop": { priority: 0.7, changeFrequency: "monthly" },
   "/play/snow-drop": { priority: 0.7, changeFrequency: "monthly" },
+  "/en/play/sudsy-paws": { priority: 0.7, changeFrequency: "monthly" },
+  "/play/sudsy-paws": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/rice-ball-roll": { priority: 0.7, changeFrequency: "monthly" },

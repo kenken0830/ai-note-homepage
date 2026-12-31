@@ -13,6 +13,13 @@ const items: { ja: Item[]; en: Item[] } = {
       alt: "Three snowy roofs and a person walking below",
     },
     {
+      href: "/en/play/sudsy-paws",
+      image: "/sudsy-paws/og.jpg",
+      title: "Sudsy Paws",
+      text: "Rub the mud off a cat in one wipe, and keep your finger out of his eyes.",
+      alt: "An orange cat in a bath with mud on his face",
+    },
+    {
       href: "/en/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
       title: "Fox Hat Bluff",
@@ -58,10 +65,17 @@ const items: { ja: Item[]; en: Item[] } = {
   ja: [
     {
       href: "/play/snow-drop",
-      image: "/snow-drop/og.jpg",
+      image: "/snow-drop/og_ja.jpg",
       title: "屋根の雪おろし",
       text: "3つの屋根の雪を、下を歩く人に当てないように落とす45秒のゲームです。",
       alt: "雪のつもった3つの屋根と、下を歩く人",
+    },
+    {
+      href: "/play/sudsy-paws",
+      image: "/sudsy-paws/og_ja.jpg",
+      title: "ねこの顔あらい",
+      text: "ねこの顔の泥を、1筆でなぞって落とす40秒のゲーム。目にさわると、その顔は1点だけです。",
+      alt: "顔に泥がついた、おふろのねこ",
     },
     {
       href: "/play/fox-hat-bluff",

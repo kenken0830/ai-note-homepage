@@ -80,6 +80,11 @@ export const englishPages: EnglishPage[] = [
     text: "Drop the snow off three roofs without burying anyone below. Clean streaks score double, then triple.",
   },
   {
+    href: "/en/play/sudsy-paws",
+    title: "Sudsy Paws",
+    text: "Rub the mud off a cat in one wipe, and keep your finger out of his eyes.",
+  },
+  {
     href: "/en/play/fox-hat-bluff",
     title: "Fox Hat Bluff",
     text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",

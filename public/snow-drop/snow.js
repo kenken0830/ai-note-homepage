@@ -23,7 +23,7 @@ COAT.forEach(([coat,sk],j)=>{
 // ルール: 歩く人は左右に行き来する。雪は押してから 0.68 秒で落ちる。幅は元のゲームと同じ
 let mode='ready',s,clock=0;
 const JOIN=[0,9,24];
-function fresh(){s={t:0,points:0,clear:0,hits:0,run:0,top:0,roof:[0,1,2].map(()=>({at:-9,out:0,full:true})),kids:JOIN.map((a,i)=>({from:a,v:.62+.1*i+Math.random()*.14,p:Math.random()*4.68,row:i===1?1:0,hit:-9})),pop:null}}
+function fresh(){s={t:0,end:TIME,guide:novice('snow'),points:0,clear:0,hits:0,run:0,top:0,roof:[0,1,2].map(()=>({at:-9,out:0,full:true})),kids:JOIN.map((a,i)=>({from:a,v:.62+.1*i+rng()*.14,p:rng()*4.68,row:i===1?1:0,hit:-9})),pop:null}}
 const wave=u=>{u=((u%4.68)+4.68)%4.68;return u<2.34?u-1.17:3.51-u};
 // 後から来る人は、端から歩いて入る
 function kidX(k,t){const a=t-k.from;if(a<0)return null;const v=k.v*(1+.006*t),x=wave(k.p+a*v),in1=Math.max(0,1-a/1.4);return k.from?x+(x<0?-1:1)*in1*3:x}
@@ -33,7 +33,7 @@ function land(i,when){
  const r=s.roof[i],hit=s.kids.filter(k=>{const x=kidX(k,when);return x!==null&&Math.abs(x-(i-1))<=RAD});
  r.out=hit.length?2:1;
  if(hit.length){hit.forEach(k=>k.hit=when);s.hits+=hit.length;s.run=0;s.pop={i,t:s.t,x:0};tone(170,0,.25,.16,80,'triangle')}
- else{s.run++;s.top=Math.max(s.top,s.run);const g=mult(s.run);s.points+=g;s.clear++;s.pop={i,t:s.t,x:g};tone(440+Math.min(10,s.run)*40,0,.1,.09,300)}
+ else{if(s.guide)s.guide=false;s.run++;s.top=Math.max(s.top,s.run);const g=mult(s.run);s.points+=g;s.clear++;s.pop={i,t:s.t,x:g};tone(440+Math.min(10,s.run)*40,0,.1,.09,300)}
 }
 const span=()=>mode!=='play'&&W<H?18.5:12.6,gapOf=()=>Math.min(5.2,span()*W/H/2)*.646;
 function scene(){
@@ -54,13 +54,13 @@ const btn=[...document.querySelectorAll('#cols button')],fill=$('#meter i'),gain
 function start(){mode='play';fresh();btn[1].focus({preventScroll:true})}
 function finish(){
  mode='over';
- fin({key:'snow',name:L('屋根の雪おろし','Snow Drop'),h:L('おしまい！','Shift over!'),score:s.points,big:L(`${s.points}点`,pl(s.points,'point')),sub:L(`雪は${s.clear}こ。頭にのせたのは${s.hits}回。続けて${s.top}こ。`,`${pl(s.clear,'clean drop')}, ${s.hits} snowy hat${s.hits===1?'':'s'}, best streak ${s.top}.`),stars:[15,35,65],share:L(`屋根の雪を${s.clear}こおろして${s.points}点。通る人の頭に${s.hits}回のせた。`,`I scored ${s.points} in Snow Drop and buried ${s.hits} hat${s.hits===1?'':'s'}. Your turn.`),pic:[scene(),12.6,'#729ACA',0]});
+ fin({key:'snow',name:L('屋根の雪おろし','Snow Drop'),h:L('おしまい！','Shift over!'),score:s.points,big:L(`${s.points}点`,pl(s.points,'point')),sub:L(`雪は${s.clear}こ。${s.hits?`頭にのせたのは${s.hits}回。`:'一度も当てませんでした。'}続けて${s.top}こ。`,`${pl(s.clear,'clean drop')}, ${s.hits?pl(s.hits,'snowy hat'):'nobody hit'}, best streak ${s.top}.`),stars:[15,35,65],share:L(`屋根の雪を${s.clear}こおろして${s.points}点。${s.hits?`通る人の頭に${s.hits}回のせた。`:'通る人には一度も当てなかった。'}`,`I scored ${s.points} in Snow Drop and ${s.hits?`buried ${pl(s.hits,'hat')}`:'hit nobody'}. Your turn.`),pic:[scene(),12.6,'#729ACA',0]});
 }
 function step(dt){
  clock+=dt;
  if(mode==='play'){
-  s.t=Math.min(TIME,s.t+dt);s.roof.forEach((r,i)=>{if(!r.full&&!r.out&&s.t>=r.at+FALL)land(i,r.at+FALL);if(r.out&&s.t>=r.at+FALL+GROW){r.full=true;r.out=0;r.at=-9}});
-  if(s.t>=TIME)finish()
+  if(s.guide){if(today&&s.roof.every(r=>r.full))dt=0;s.end+=dt;s.kids.forEach(k=>{if(k.from)k.from+=dt})}s.t=Math.min(s.end,s.t+dt);s.roof.forEach((r,i)=>{if(!r.full&&!r.out&&s.t>=r.at+FALL)land(i,r.at+FALL);if(r.out&&s.t>=r.at+FALL+GROW){r.full=true;r.out=0;r.at=-9}});
+  if(s.t>=s.end)finish()
  }else if(mode==='ready'){ // 見本: 人のいない屋根を落とす
   const r=s.roof,u=clock%2.6;s.t=clock;if(u<dt+.001){const x=kidX(s.kids[0],clock+FALL);s.demo=x>0?0:2;r.forEach(v=>{v.full=true;v.out=0;v.at=-9});r[s.demo].full=false;r[s.demo].at=clock}
   if(s.demo!==undefined&&u>=FALL)r[s.demo].out=1;if(s.demo!==undefined&&u>=FALL+GROW){r[s.demo].full=true;r[s.demo].out=0}
@@ -69,9 +69,10 @@ function step(dt){
 }
 function draw(){
  const play=mode==='play',l=scene();if(mode==='ready'&&s.demo!==undefined&&clock%2.6<.6)l.push(...finger((s.demo-1)*gapOf(),2.6,8,true,1.3));
+ if(play&&s.guide&&s.roof.every(r=>r.full)){const x=kidX(s.kids[0],s.t+FALL);l.push(...finger((x>0?-1:1)*gapOf(),2.6,8,clock%.9<.45,1.3))}
  const up=play?-1:W<H?-4.3:-1.6;paint(l,span(),'#729ACA',up);
  $('.hud').hidden=$('.pads').hidden=!play;gain.hidden=!play||!s.pop||s.t-s.pop.t>.7;if(!play)return;
- const lo=TIME-s.t,m=mult(s.run+1),k=H/span();hud(L(`${Math.ceil(lo)}秒`,`${Math.ceil(lo)}s`),m>1?L(`${m}倍`,`x${m}`):s.hits&&!s.run?L('ごめん！','Sorry!'):L(`あと${5-s.run}こで2倍`,`${5-s.run} to x2`),s.points);
+ const lo=s.end-s.t-1e-6,m=mult(s.run+1),k=H/span();hud(L(`${Math.ceil(lo)}秒`,`${Math.ceil(lo)}s`),s.guide?L('屋根をタッチ','Tap the roof'):m>1?L(`${m}倍`,`x${m}`):s.hits&&!s.run?L('ごめん！','Sorry!'):L(`あと${5-s.run}こで2倍`,`${5-s.run} to x2`),s.points);
  fill.style.width=lo/TIME*100+'%';const g=gapOf()*k;
  btn.forEach((e,i)=>{e.style.width=Math.max(62,g*.86)+'px';e.disabled=false;e.className=s.roof[i].full?'':'off'});$('#cols').style.gap=Math.max(6,g-Math.max(62,g*.86))+'px';
  if(!gain.hidden){gain.textContent=s.pop.x?'+'+s.pop.x:L('ぽすっ','Plop');gain.style.left=W/2+(s.pop.i-1)*g+'px';gain.className=s.pop.x?'':'bad'}
@@ -79,7 +80,7 @@ function draw(){
 btn.forEach((e,i)=>{e.onpointerdown=v=>{v.preventDefault();tap(i)};e.onclick=v=>{if(!v.detail)tap(i)}});
 cv.onpointerdown=e=>{if(mode!=='play')return;const g=gapOf()*H/span(),i=Math.round((e.clientX-cv.getBoundingClientRect().left-W/2)/g)+1;if(i>=0&&i<3)tap(i)};
 onkeydown=e=>{if(mode!=='play'||e.repeat)return;const i={1:0,2:1,3:2,ArrowLeft:0,ArrowDown:1,ArrowUp:1,ArrowRight:2}[e.key];if(i!==undefined){e.preventDefault();tap(i)}};
-fresh();onGo(start);
-card({h:L('屋根の雪おろし','Snow Drop'),sub:L('屋根をタッチして雪を落とします。下を歩く人に当てないで。続けて成功すると、点が2倍、3倍。45秒です。','Tap a roof to drop its snow, but not on anyone walking below. Clean drops in a row are worth double, then triple. 45 seconds.'),go:L('遊ぶ','Play')});
+fresh();onGo(start);looks('snow',[15,35,65],[{c:'#ADF0FF'},{c:'#FFB7D5',m:{ADF0FF:'FFB7D5',FFFEF6:'FFF0F6'}},{c:'#B9F27C',m:{ADF0FF:'8FD94A',FFFEF6:'DFF9BE',F98930:'E8468A'}},{c:'#FFC94D',m:{ADF0FF:'F5A81C',FFFEF6:'FFE58A',F98930:'D8432F'}}]);
+card({h:L('屋根の雪おろし','Snow Drop'),sub:L('雪を落とそう。人には当てないで！','Drop the snow. Miss the people!'),go:L('遊ぶ','Play')});
 window.state=()=>({mode,...s,mult:mult(s.run),best:store.get('snow')});
-loop(step);
+loop(step);showStart('snow');
