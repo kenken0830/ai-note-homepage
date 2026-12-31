@@ -20,6 +20,13 @@ const items: { ja: Item[]; en: Item[] } = {
       alt: "An orange cat in a bath with mud on his face",
     },
     {
+      href: "/en/play/sock-snap",
+      image: "/sock-snap/og.jpg",
+      title: "Sock Snap",
+      text: "A clothes-peg crocodile has a sock in his mouth. Tap the one that is different, fast.",
+      alt: "A green clothes-peg crocodile holding a blue sock",
+    },
+    {
       href: "/en/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
       title: "Fox Hat Bluff",
@@ -76,6 +83,13 @@ const items: { ja: Item[]; en: Item[] } = {
       title: "ねこの顔あらい",
       text: "ねこの顔の泥を、1筆でなぞって落とす40秒のゲーム。目にさわると、その顔は1点だけです。",
       alt: "顔に泥がついた、おふろのねこ",
+    },
+    {
+      href: "/play/sock-snap",
+      image: "/sock-snap/og_ja.jpg",
+      title: "くつ下ワニ",
+      text: "ワニがくわえたくつ下と、違う柄を早く選ぶゲーム。口が閉じたら終わりです。",
+      alt: "青いくつ下をくわえた緑のワニ",
     },
     {
       href: "/play/fox-hat-bluff",

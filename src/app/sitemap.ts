@@ -51,6 +51,8 @@ const ROUTE_CONFIG: Record<
   "/play/snow-drop": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/sudsy-paws": { priority: 0.7, changeFrequency: "monthly" },
   "/play/sudsy-paws": { priority: 0.7, changeFrequency: "monthly" },
+  "/en/play/sock-snap": { priority: 0.7, changeFrequency: "monthly" },
+  "/play/sock-snap": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/play/fox-hat-bluff": { priority: 0.7, changeFrequency: "monthly" },
   "/en/play/rice-ball-roll": { priority: 0.7, changeFrequency: "monthly" },

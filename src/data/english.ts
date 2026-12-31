@@ -85,6 +85,11 @@ export const englishPages: EnglishPage[] = [
     text: "Rub the mud off a cat in one wipe, and keep your finger out of his eyes.",
   },
   {
+    href: "/en/play/sock-snap",
+    title: "Sock Snap",
+    text: "A clothes-peg crocodile has a sock in his mouth. Tap the one that is different, fast.",
+  },
+  {
     href: "/en/play/fox-hat-bluff",
     title: "Fox Hat Bluff",
     text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",
