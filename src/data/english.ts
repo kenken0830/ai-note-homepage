@@ -90,6 +90,11 @@ export const englishPages: EnglishPage[] = [
     text: "A clothes-peg crocodile has a sock in his mouth. Tap the one that is different, fast.",
   },
   {
+    href: "/en/play/spot-the-odd-trunk",
+    title: "Spot the Odd Trunk",
+    text: "One space elephant points its trunk the wrong way. Find it to win more time.",
+  },
+  {
     href: "/en/play/fox-hat-bluff",
     title: "Fox Hat Bluff",
     text: "A chick hides under one of two hats. Follow it while the fox tries to fool you.",

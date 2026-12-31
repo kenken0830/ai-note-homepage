@@ -27,6 +27,13 @@ const items: { ja: Item[]; en: Item[] } = {
       alt: "A green clothes-peg crocodile holding a blue sock",
     },
     {
+      href: "/en/play/spot-the-odd-trunk",
+      image: "/spot-the-odd-trunk/og.jpg",
+      title: "Spot the Odd Trunk",
+      text: "One space elephant points its trunk the wrong way. Find it to win more time.",
+      alt: "Four small elephants in space helmets",
+    },
+    {
       href: "/en/play/fox-hat-bluff",
       image: "/fox-hat-bluff/og.jpg",
       title: "Fox Hat Bluff",
@@ -90,6 +97,13 @@ const items: { ja: Item[]; en: Item[] } = {
       title: "くつ下ワニ",
       text: "ワニがくわえたくつ下と、違う柄を早く選ぶゲーム。口が閉じたら終わりです。",
       alt: "青いくつ下をくわえた緑のワニ",
+    },
+    {
+      href: "/play/spot-the-odd-trunk",
+      image: "/spot-the-odd-trunk/og_ja.jpg",
+      title: "ゾウの鼻さがし",
+      text: "宇宙の子ゾウの中から、鼻が反対を向いた1頭を探します。見つけると時間が増えます。",
+      alt: "宇宙のヘルメットに入った4頭の子ゾウ",
     },
     {
       href: "/play/fox-hat-bluff",
