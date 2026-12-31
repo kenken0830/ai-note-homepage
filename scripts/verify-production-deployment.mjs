@@ -355,6 +355,32 @@ async function verifyOnce() {
   // 画像を端末の中だけで調べる無料の道具
   englishPages.push("/en/tools/product-photo", "/en/tools/card-check");
   // ブラウザで遊べる小さなゲームと、操作のテスト室
+  englishPages.push("/en/play/pump-whale");
+  englishPages.push("/en/play/wind-hamster");
+  englishPages.push("/en/play/island-flags");
+  englishPages.push("/en/play/alpaca-loom");
+  englishPages.push("/en/play/dragon-scales");
+  englishPages.push("/en/play/beat-buddies");
+  englishPages.push("/en/play/prism-flutter");
+  englishPages.push("/en/play/tongue-trail");
+  englishPages.push("/en/play/shadow-snack");
+  englishPages.push("/en/play/hippo-relay");
+  englishPages.push("/en/play/pie-pals");
+  englishPages.push("/en/play/twin-freight");
+  englishPages.push("/en/play/moon-bunny");
+  englishPages.push("/en/play/bird-balance");
+  englishPages.push("/en/play/moth-rain");
+  englishPages.push("/en/play/duck-dock");
+  englishPages.push("/en/play/planet-spool");
+  englishPages.push("/en/play/moon-to-sun");
+  englishPages.push("/en/play/battery-skate");
+  englishPages.push("/en/play/snow-cat-snap");
+  englishPages.push("/en/play/crab-leap");
+  englishPages.push("/en/play/puff-brake");
+  englishPages.push("/en/play/wing-twins");
+  englishPages.push("/en/play/panda-pocket");
+  englishPages.push("/en/play/thunder-laundry");
+  englishPages.push("/en/play/giraffe-bridge");
   englishPages.push("/en/play/snow-drop");
   englishPages.push("/en/play/sudsy-paws");
   englishPages.push("/en/play/sock-snap");

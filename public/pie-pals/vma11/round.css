@@ -1,0 +1,23 @@
+﻿#keys button{position:absolute;translate:-50% -50%;background:transparent;border:none;cursor:pointer;border-radius:50%;padding:0;touch-action:none}
+#keys button:disabled{cursor:default}
+#play.start .card{top:10px;bottom:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(94%,520px);padding:9px 12px}
+.start .card h1{font-size:clamp(19px,5.3vw,31px);margin:0}
+.start .card p:empty{display:none}
+.start .btn{font-size:17px;padding:6px 16px;min-height:44px}
+.hud{font-size:clamp(16px,4.7vmin,26px);padding:6px 14px}
+.card .btn{min-height:44px}
+@media(max-width:420px){.bar{padding:2px 5px;font-size:14px}.card{padding:12px}.card .btn{font-size:16px;padding:7px 13px}.card h1{font-size:24px}}
+@media(max-height:480px){#play.start .card{top:3px;padding:3px 10px}.start .card h1{font-size:23px}.hud{padding:3px 16px}.card{padding:6px 12px}.card h1{font-size:21px}.card .big{font-size:21px}.card p{font-size:15px;margin-bottom:4px}}
+
+
+.bar{max-width:680px;margin:auto}.bar button,.bar a{font-weight:700}
+.bar button:disabled{opacity:.58}.bar [aria-pressed=true]#daily{background:var(--ink);color:var(--bg);border-radius:12px}
+#next{display:flex;align-items:center;gap:6px;justify-content:center;min-height:44px;font-weight:bold}
+#next img{width:64px;height:34px;border-radius:7px}
+.card p{line-height:1.25;margin-bottom:5px}.card .btn{font-size:16px;padding:6px 13px;min-height:44px}
+.card:not([hidden]){max-height:98%;overflow:auto}.start .card h1{font-size:clamp(17px,5vw,29px)}
+#play:fullscreen{background:var(--bg);height:100%;max-height:none}
+@media(max-height:480px){.card:not([hidden]){bottom:3px}.card:not([hidden]) h1{font-size:18px}.card .big{font-size:18px}.card p{font-size:14px}.hud{font-size:17px}}
+.card:not([hidden]):has(#next:not([hidden])){padding:8px 12px}.card:has(#next:not([hidden])) h1{font-size:21px}.card:has(#next:not([hidden])) .big{font-size:21px}.card:has(#next:not([hidden])) p{font-size:14px}@media(max-width:370px){.bar{font-size:12px}.bar button,.bar a{padding:0 3px}}
+
+.start #sub{font-size:12px;white-space:nowrap;margin:0}.start .btn{white-space:nowrap}.txt h2{margin-top:1em}#keys button{border-radius:8px}@media(max-width:360px){.start .card h1{font-size:15px}.start .card .btn{padding:4px 9px}.start #sub{font-size:11px}}

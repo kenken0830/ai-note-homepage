@@ -75,6 +75,136 @@ export const englishPages: EnglishPage[] = [
     text: "Paste your notes and an AI draft. See which numbers, dates, links and names changed. Free, no sign-up.",
   },
   {
+    href: "/en/play/pump-whale",
+    title: "Whale Pump",
+    text: "Pump the gold handle up and down",
+  },
+  {
+    href: "/en/play/wind-hamster",
+    title: "Hamster Spin",
+    text: "Spin the wheel along the arrows",
+  },
+  {
+    href: "/en/play/island-flags",
+    title: "Island Flags",
+    text: "Plant flags and claim two crowns",
+  },
+  {
+    href: "/en/play/alpaca-loom",
+    title: "Alpaca Loom",
+    text: "Weave three rows to match the pattern",
+  },
+  {
+    href: "/en/play/dragon-scales",
+    title: "Dragon Bites",
+    text: "Feed the dragon three matching scales",
+  },
+  {
+    href: "/en/play/beat-buddies",
+    title: "Beat Buddies",
+    text: "Hold a drum. Release as rings meet",
+  },
+  {
+    href: "/en/play/prism-flutter",
+    title: "Prism Flutter",
+    text: "Tap each wing as it turns gold",
+  },
+  {
+    href: "/en/play/tongue-trail",
+    title: "Tongue Trail",
+    text: "Link nearby bugs to reach gold",
+  },
+  {
+    href: "/en/play/shadow-snack",
+    title: "Shadow Snack",
+    text: "Grab when the paw covers the fruit",
+  },
+  {
+    href: "/en/play/hippo-relay",
+    title: "Hippo Relay",
+    text: "Pass water. Pour into the open mouth",
+  },
+  {
+    href: "/en/play/pie-pals",
+    title: "Pie Pals",
+    text: "Tap a pie away from the paw",
+  },
+  {
+    href: "/en/play/twin-freight",
+    title: "Twin Freight",
+    text: "Fill both cars to six",
+  },
+  {
+    href: "/en/play/moon-bunny",
+    title: "Gem Bunny",
+    text: "Remember the gems. Tap in order",
+  },
+  {
+    href: "/en/play/bird-balance",
+    title: "Bird Balance",
+    text: "Tap the plate with fewer birds",
+  },
+  {
+    href: "/en/play/moth-rain",
+    title: "Rain Garden",
+    text: "Water the mushroom under the moth",
+  },
+  {
+    href: "/en/play/duck-dock",
+    title: "Duck Splash",
+    text: "Tap the duck when the channels line up",
+  },
+  {
+    href: "/en/play/planet-spool",
+    title: "Planet Peel",
+    text: "Tap the bright end, then the spool",
+  },
+  {
+    href: "/en/play/moon-to-sun",
+    title: "Moon to Sun",
+    text: "Tap the middle moon of three",
+  },
+  {
+    href: "/en/play/battery-skate",
+    title: "Battery Skate",
+    text: "Pick a lane with more charge",
+  },
+  {
+    href: "/en/play/snow-cat-snap",
+    title: "Snow Cat Snap",
+    text: "Tap the camera on gold",
+  },
+  {
+    href: "/en/play/crab-leap",
+    title: "Crab Leap",
+    text: "Swipe the crab toward the pearl",
+  },
+  {
+    href: "/en/play/puff-brake",
+    title: "Puff Brake",
+    text: "Hold to inflate. Release at the gold ring",
+  },
+  {
+    href: "/en/play/wing-twins",
+    title: "Wing Twins",
+    text: "Pick two butterflies with matching wings",
+  },
+  {
+    href: "/en/play/panda-pocket",
+    title: "Panda Pocket",
+    text: "Slide the golden pocket under each falling star.",
+  },
+  {
+    href: "/en/play/thunder-laundry",
+    title: "Thunder Laundry",
+    text: "Tap drums 1, 2, 3 to chase away the rain.",
+  },
+  {
+    href: "/en/play/giraffe-bridge",
+    title: "Giraffe Bridge",
+    text: "Tap twice to line up the giraffes and help the calf cross.",
+  },
+  {
     href: "/en/play/snow-drop",
     title: "Snow Drop",
     text: "Drop the snow off three roofs without burying anyone below. Clean streaks score double, then triple.",
